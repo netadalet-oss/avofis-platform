@@ -5,7 +5,6 @@ import com.vaadin.flow.component.orderedlayout.*;
 import com.vaadin.flow.component.select.Select;
 import com.vaadin.flow.router.Route;
 import jakarta.annotation.security.RolesAllowed;
-import org.larenlex.core.UiBlueprint;
 import java.util.*;
 
 /** A visible design illustration; never turns a selected role into an authenticated principal. */
@@ -17,8 +16,7 @@ public class RoleDesignView extends VerticalLayout {
         "legal","Hukukî denetçi", "finance","Finans yöneticisi",
         "partner","İş ortağı", "institution","Kurum işlem masası");
     private final VerticalLayout pane = new VerticalLayout();
-    public RoleDesignView(CatalogService data, BlueprintService blueprints) {
-        UiBlueprint map = blueprints.get();
+    public RoleDesignView(CatalogService data) {
         setWidthFull();addClassName("shell");
         add(new Anchor("/", "← LarenLex"), new H1("Nihai ürün · 9 rolün çalışma ekranı"));
         var disclaimer = new Paragraph("TASARIM ÖNİZLEMESİ: seçilen rol, kimlik doğrulama veya yönetici yetkisi " +
@@ -27,15 +25,15 @@ public class RoleDesignView extends VerticalLayout {
         Select<String> role = new Select<>();role.setLabel("Arayüzü görüntüle");
         role.setItems(List.of("visitor","applicant","professional","manager","admin","legal","finance","partner","institution"));
         role.setItemLabelGenerator(r -> LABELS.get(r));role.setValue("visitor");
-        role.addValueChangeListener(e -> paint(data,map,e.getValue()));
-        add(role,pane);paint(data,map,role.getValue());
+        role.addValueChangeListener(e -> paint(data,e.getValue()));
+        add(role,pane);paint(data,role.getValue());
     }
-    private void paint(CatalogService data,UiBlueprint map,String role) {
+    private void paint(CatalogService data,String role) {
         pane.removeAll();pane.add(new H2(LABELS.getOrDefault(role,role)+" · çalışma masası"));
         Div cards = new Div();cards.addClassName("modules");
         int count=0;
         for(var module:data.all("modules")) {
-            String id=module.get("id");if(!map.visibleDesignModules(role).contains(id))continue;
+            String id=module.get("id");if(!GoldExperiencePreviewView.visibleDesignModules(role).contains(id))continue;
             count++;
             Div cell=new Div();cell.addClassName("card");cell.add(new H3(id+" · "+module.get("name")),
                 new Paragraph(module.get("description")),new Anchor("/module-design/"+id,"Dört alt ekranı görüntüle"));

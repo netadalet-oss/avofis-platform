@@ -10,7 +10,7 @@ import com.vaadin.flow.router.Route;
 import jakarta.annotation.security.RolesAllowed;
 
 /** Non-persistent no-charge simulation; captures no person, case, ID or payment data. */
-@Route("triage-design") @RolesAllowed("ADMIN")
+@Route("admin-triage-design") @RolesAllowed("ADMIN")
 public class FreeTriageDesignView extends VerticalLayout {
     public FreeTriageDesignView() {
         addClassName("shell");
@@ -27,8 +27,8 @@ public class FreeTriageDesignView extends VerticalLayout {
         Button evaluate=new Button("Ücretsiz değerlendirme senaryosunu göster",e -> {
             var d=ScopeGate.assess(new ScopeGate.Request(country.getValue(),service.getValue(),
                 "Ruhsatlı temsil".equals(service.getValue()),authority.getValue(),
-                conflict.getValue(),false,partner.getValue()));
-            verdict.setText(d.result()+" · ücret: 0 € · "+d.explanation()+
+                conflict.getValue(),partner.getValue()));
+            verdict.setText(d.result()+" · ücret: 0 € · "+d.reason()+
                 " · gerçek sözleşme/ödeme: BLOCKED");
         });
         add(country,service,authority,conflict,partner,evaluate,verdict);

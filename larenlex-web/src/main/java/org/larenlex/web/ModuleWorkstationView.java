@@ -5,7 +5,6 @@ import com.vaadin.flow.component.orderedlayout.*;
 import com.vaadin.flow.component.tabs.*;
 import com.vaadin.flow.router.*;
 import jakarta.annotation.security.RolesAllowed;
-import org.larenlex.core.UiBlueprint;
 import java.util.*;
 
 /** Public-safe structural rendering of the same 25x4 UX blueprint.
@@ -14,12 +13,10 @@ import java.util.*;
 @Route("module-design") @RolesAllowed("ADMIN")
 public class ModuleWorkstationView extends VerticalLayout implements HasUrlParameter<String> {
     private final CatalogService catalog;
-    private final UiBlueprint matrix;
     private final VerticalLayout pane = new VerticalLayout();
 
-    public ModuleWorkstationView(CatalogService catalog, BlueprintService blueprint) {
+    public ModuleWorkstationView(CatalogService catalog) {
         this.catalog = catalog;
-        this.matrix = blueprint.get();
         addClassName("shell");
         setWidthFull();
     }
@@ -34,21 +31,21 @@ public class ModuleWorkstationView extends VerticalLayout implements HasUrlParam
             "Rol seçimi erişim izni vermez; özel dosya, hukukî yayın, ödeme ve kurum işlemi BLOCKED.");
         note.getStyle().set("color", "#f0d56d");
         add(note);
-        var sections = matrix.screens(moduleId);
+        var sections = ScreenBlueprint.sections(moduleId);
         Tabs tabs = new Tabs();
-        for (var s : sections) tabs.add(new Tab(s.name()));
+        for (var s : sections) tabs.add(new Tab(s));
         tabs.setWidthFull();
         tabs.addSelectedChangeListener(e -> {
             if(e.getSelectedIndex() >= 0 && e.getSelectedIndex() < sections.size())
-                showSection(moduleId, sections.get(e.getSelectedIndex()));
+                showSection(moduleId, sections.get(e.getSelectedIndex()), e.getSelectedIndex());
         });
         add(tabs, pane);
-        showSection(moduleId, sections.get(0));
+        showSection(moduleId, sections.get(0), 0);
     }
-    private void showSection(String id, UiBlueprint.Screen screen) {
+    private void showSection(String id, String screen, int index) {
         pane.removeAll();
-        pane.add(new H2(screen.name()),
-          new Paragraph("Modül ekranı " + (screen.index()+1) + "/4 · " + id +
+        pane.add(new H2(screen),
+          new Paragraph("Modül ekranı " + (index+1) + "/4 · " + id +
               " · W1 kaynak ve tasarım görünümü. Gerçek işlem kabul edilmedi."));
         String source = switch(id) {
             case "M02", "M15", "M13" -> "cards";
@@ -57,7 +54,9 @@ public class ModuleWorkstationView extends VerticalLayout implements HasUrlParam
             case "M10", "M20", "M23" -> "projects";
             default -> "";
         };
-        if (!source.isEmpty()) {
+        if (!source.isEmpty() && !catalog.available(source)) {
+            pane.add(new Paragraph("Kaynak envanteri bu dalda bağlı değil. Gerçek kayıt sayısı doğrulanmadı."));
+        } else if (!source.isEmpty()) {
             int count = catalog.all(source).size();
             pane.add(new H3("Özgün v86 envanteri · " + count),
                 new Anchor("/catalog", "Kaynak ve SHA-256 kaydını ara"));
