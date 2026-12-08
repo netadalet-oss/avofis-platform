@@ -34,7 +34,7 @@ public class ModuleScreensView extends VerticalLayout implements HasUrlParameter
   };
   if(!catalogGroup.isBlank()){
    panel.add(new Paragraph("v86 kaynak metaveri grubu: "+catalogGroup+
-     "; özgün tam metin ve müşteri kayıtları kapalı."),new Anchor("/catalog","Aranabilir katalogu aç"));
+     "; özgün tam metin ve müşteri kayıtları kapalı."),new Anchor("/catalog?group="+catalogGroup,"Aranabilir katalogu aç"));
   }else{
    panel.add(new Paragraph("Gerçek işlem, ödeme, kurum bağlantısı ve hukukî yayın onayı yok: BLOCKED."));
   }

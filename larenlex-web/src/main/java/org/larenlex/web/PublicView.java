@@ -18,13 +18,13 @@ public class PublicView extends VerticalLayout {
   this.services=services;
   setWidthFull();addClassName("shell");addClassName("public-home");
   var brand=new Anchor("/","LarenLex");brand.getStyle().set("font-size","24px").set("font-weight","750");
-  HorizontalLayout nav=new HorizontalLayout(brand,new Anchor("/services","Hizmetler"),
-     new Anchor("/portal/index.html#/is-ver","İş Ver / Teklif Al"),
+  HorizontalLayout nav=new HorizontalLayout(brand,new Anchor("/services","Hizmetler"),new Anchor("/triage","Ücretsiz ön inceleme"),
+     new Anchor("/portal/index.html#/is-ver","İş Ver / Teklif Al (önizleme)"),
      new Anchor("/portal/index.html#/rehber","Hukuk Rehberi"),
      new Anchor("/portal/index.html#/haberler","Haberler"),
      new Anchor("/portal/index.html#/makaleler","Makaleler"),
      new Anchor("/portal/index.html#/forum","Forum"),
-     new Anchor("/portal/index.html#/dosyalarim","Dosyalarım"));
+     new Anchor("/login","Güvenli giriş"));
   nav.setWidthFull();nav.getStyle().set("align-items","center").set("flex-wrap","wrap")
      .set("gap","16px").set("padding","15px 0");
   add(nav);

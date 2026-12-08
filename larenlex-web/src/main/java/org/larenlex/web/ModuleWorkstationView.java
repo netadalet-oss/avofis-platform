@@ -59,7 +59,7 @@ public class ModuleWorkstationView extends VerticalLayout implements HasUrlParam
         } else if (!source.isEmpty()) {
             int count = catalog.all(source).size();
             pane.add(new H3("Özgün v86 envanteri · " + count),
-                new Anchor("/catalog", "Kaynak ve SHA-256 kaydını ara"));
+                new Anchor("/catalog?group="+source, "Kaynak ve SHA-256 kaydını ara"));
             for (var item : catalog.all(source).stream().limit(5).toList()) {
                 Div card = new Div();card.addClassName("card");
                 card.add(new Span(item.getOrDefault("id", item.getOrDefault("name", "Kaynak"))),
