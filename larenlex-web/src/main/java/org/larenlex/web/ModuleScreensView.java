@@ -20,7 +20,7 @@ public class ModuleScreensView extends VerticalLayout implements HasUrlParameter
    new Paragraph("W1 tasarımı; gerçek rol yetkilendirmesi veya özel dosya erişimi değildir."));
   Tabs tabs=new Tabs();
   for(String label:sections)tabs.add(new Tab(label));
-  tabs.addSelectedChangeListener(e->{int i=e.getSelectedIndex();if(i>=0&&i<4)show(moduleId,sections.get(i),i);});
+  tabs.addSelectedChangeListener(e->{int i=e.getSource().getSelectedIndex();if(i>=0&&i<4)show(moduleId,sections.get(i),i);});
   add(tabs,panel);show(moduleId,sections.get(0),0);
  }
  private void show(String moduleId,String section,int index){

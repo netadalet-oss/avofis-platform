@@ -36,8 +36,8 @@ public class ModuleWorkstationView extends VerticalLayout implements HasUrlParam
         for (var s : sections) tabs.add(new Tab(s));
         tabs.setWidthFull();
         tabs.addSelectedChangeListener(e -> {
-            if(e.getSelectedIndex() >= 0 && e.getSelectedIndex() < sections.size())
-                showSection(moduleId, sections.get(e.getSelectedIndex()), e.getSelectedIndex());
+            if(e.getSource().getSelectedIndex() >= 0 && e.getSource().getSelectedIndex() < sections.size())
+                showSection(moduleId, sections.get(e.getSource().getSelectedIndex()), e.getSource().getSelectedIndex());
         });
         add(tabs, pane);
         showSection(moduleId, sections.get(0), 0);
