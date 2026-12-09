@@ -14,7 +14,7 @@ public class CatalogView extends VerticalLayout implements BeforeEnterObserver {
  private final Paragraph status=new Paragraph();
  private final Select<String> groups=new Select<>();private final TextField filter=new TextField("Arama");
  public CatalogView(CatalogService data){this.data=data;addClassName("shell");
-  add(new Anchor("/","← Portal"),new H1("v86 kaynak envanteri"),new Paragraph("Yetkili iç envanter. Belge bütünlüğü hukukî onay anlamına gelmez; özel içerik kamuya açılmaz."));
+  add(new Anchor("/","← Portal"),new Anchor("/admin-form-data-control","Form, veri ve kontrol çalışma alanı"),new H1("v86 kaynak envanteri"),new Paragraph("Yetkili iç envanter. Belge bütünlüğü hukukî onay anlamına gelmez; özel içerik kamuya açılmaz."));
   groups.setLabel("Kaynak türü");groups.setItems("cards","forms","controls","references","projects");groups.setValue("cards");
   table.addColumn(m->m.getOrDefault("id",m.getOrDefault("source_part",""))).setHeader("Kimlik").setAutoWidth(true);
   table.addColumn(m->m.getOrDefault("title",m.getOrDefault("name",""))).setHeader("Başlık / belge").setFlexGrow(3);

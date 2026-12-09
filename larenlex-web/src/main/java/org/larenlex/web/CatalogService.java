@@ -6,6 +6,7 @@ import java.nio.file.*;
 import org.springframework.stereotype.Service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.larenlex.core.PrivateInventory;
+import org.larenlex.core.FormDataControl;
 import org.springframework.beans.factory.annotation.Value;
 
 /** Read-only source metadata. Never invent missing attachment records. */
@@ -14,6 +15,7 @@ public class CatalogService {
  private final List<Map<String,String>> modules;
  private final List<Map<String,String>> cards;
  private final PrivateInventory inventory;
+ private final FormDataControl formDataControl;
  public CatalogService(String root,V86ServiceCatalog source)throws IOException{this(root,source,"","");}
  @Autowired
  public CatalogService(@Value("${larenlex.catalog-dir:data}") String root,V86ServiceCatalog source,
@@ -33,7 +35,9 @@ public class CatalogService {
     "sha256",s.sourceSha256(),"forms",String.valueOf(s.formCount()),"controls",String.valueOf(s.controlCount()))).toList();
   if(privateDir.isBlank()&&!pin.isBlank())throw new IOException("private inventory directory missing");
   if(!privateDir.isBlank()){var hashes=new HashMap<String,String>();source.all().forEach(s->hashes.put(s.id(),s.sourceSha256()));inventory=PrivateInventory.load(Path.of(privateDir),pin,hashes);}else inventory=null;
+  formDataControl=inventory==null?null:new FormDataControl(Path.of(privateDir),inventory);
  }
+ public Optional<FormDataControl> formDataControl(){return Optional.ofNullable(formDataControl);}
  public List<String[]> modules(){return modules.stream().map(m->new String[]{m.get("id"),m.get("name"),m.get("description")}).toList();}
  public boolean available(String group){return "modules".equals(group)||"cards".equals(group)||(inventory!=null&&Set.of("forms","controls","references").contains(Objects.toString(group,"")));}
  public List<Map<String,String>> all(String group){
