@@ -1,0 +1,40 @@
+name: AVOfis persistent CMS audit acceptance
+on:
+  push:
+    branches:
+      - work/larenlex-functional-recovery-20261208
+    paths:
+      - 'larenlex-2026/recovery/admin-cms-audit-20261210/**'
+      - '.github/workflows/avofis-cms-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:17.6
+        env:
+          POSTGRES_PASSWORD: local_ci_only
+          POSTGRES_DB: avofis_audit_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Restore synthetic role fixture, MFA restrictions and audit
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          for file in larenlex-2026/recovery/admin-mfa-20261210/fixture.sql larenlex-2026/recovery/admin-mfa-20261210/candidate-mfa.sql larenlex-2026/recovery/admin-cms-audit-20261210/candidate-audit.sql larenlex-2026/recovery/admin-cms-audit-20261210/acceptance.sql; do
+            docker exec -i "$PG_CONTAINER" psql -U postgres -d avofis_audit_ci -v ON_ERROR_STOP=1 < "$file"
+          done
