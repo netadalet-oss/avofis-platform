@@ -20,8 +20,8 @@ CREATE TABLE avofis_guest_private.requests(
  case_number text UNIQUE CHECK(case_number ~ '^AV-[0-9A-F]{24}$'),
  claim_hash bytea UNIQUE, claim_expires timestamptz,
  claimed_by uuid REFERENCES auth.users(id),
- CHECK(state='RECEIVED' OR (approved_by IS NOT NULL AND approved_at IS NOT NULL AND amount_cents IS NOT NULL AND scope IS NOT NULL AND invite_hash IS NOT NULL AND invite_expires IS NOT NULL)),
- CHECK(state NOT IN ('FORM_ACCEPTED','PAID','CLAIMED') OR (form_accepted_at IS NOT NULL AND form_name IS NOT NULL AND form_details IS NOT NULL)),
+ CHECK(state='RECEIVED' OR (approved_by IS NOT NULL AND approved_at IS NOT NULL AND amount_cents IS NOT NULL AND scope IS NOT NULL)),
+ CHECK(state NOT IN ('FORM_ACCEPTED','PAID','CLAIMED') OR (form_accepted_at IS NOT NULL AND form_name IS NOT NULL AND form_details IS NOT NULL AND invite_hash IS NOT NULL AND invite_expires IS NOT NULL)),
  CHECK(state NOT IN ('PAID','CLAIMED') OR case_number IS NOT NULL),
  CHECK(state<>'CLAIMED' OR claimed_by IS NOT NULL)
 );
@@ -31,7 +31,8 @@ CREATE TABLE avofis_guest_private.outbox(
  id uuid PRIMARY KEY DEFAULT gen_random_uuid(), request_id uuid NOT NULL REFERENCES avofis_guest_private.requests(id),
  event text NOT NULL CHECK(event IN ('RECEIPT','INVITATION','TRACKING')),
  created_at timestamptz NOT NULL DEFAULT clock_timestamp(),
- status text NOT NULL DEFAULT 'PENDING' CHECK(status IN ('PENDING','DELIVERED','FAILED')),
+ status text NOT NULL DEFAULT 'PENDING' CHECK(status IN ('PENDING','SENDING','PROVIDER_ACCEPTED','DELIVERED','FAILED')),
+ lease_id uuid,lease_until timestamptz,attempts integer NOT NULL DEFAULT 0 CHECK(attempts BETWEEN 0 AND 5),sealed_token text CHECK(length(sealed_token)<=512),provider_id text CHECK(length(provider_id)<=180),accepted_at timestamptz,
  UNIQUE(request_id,event)
 );
 CREATE TABLE avofis_guest_private.audit(
@@ -73,15 +74,14 @@ BEGIN
  (SELECT o.status FROM avofis_guest_private.outbox o WHERE o.request_id=r.id AND o.event='INVITATION')
  FROM avofis_guest_private.requests r ORDER BY r.created_at DESC,r.id DESC LIMIT 50 OFFSET greatest(0,least(coalesce(p_offset,0),100000));
 END $fn$;
-CREATE FUNCTION public.avofis_guest_preapprove(p_id uuid,p_amount_cents integer,p_scope text) RETURNS text
+CREATE FUNCTION public.avofis_guest_preapprove(p_id uuid,p_amount_cents integer,p_scope text) RETURNS uuid
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $fn$
-DECLARE token text:=replace(gen_random_uuid()::text,'-','')||replace(gen_random_uuid()::text,'-','');
 BEGIN
  IF NOT avofis_intake_private.is_admin() THEN RAISE EXCEPTION 'administrator MFA required' USING ERRCODE='42501';END IF;
- UPDATE avofis_guest_private.requests SET state='INVITED',amount_cents=p_amount_cents,scope=btrim(p_scope),approved_by=auth.uid(),approved_at=clock_timestamp(),invite_hash=sha256(convert_to(token,'UTF8')),invite_expires=clock_timestamp()+interval '7 days' WHERE id=p_id AND state='RECEIVED';
+ UPDATE avofis_guest_private.requests SET state='INVITED',amount_cents=p_amount_cents,scope=btrim(p_scope),approved_by=auth.uid(),approved_at=clock_timestamp() WHERE id=p_id AND state='RECEIVED';
  IF NOT FOUND THEN RAISE EXCEPTION 'not in review' USING ERRCODE='40001';END IF;
  INSERT INTO avofis_guest_private.outbox(request_id,event) VALUES(p_id,'INVITATION');
- INSERT INTO avofis_guest_private.audit(request_id,action,actor) VALUES(p_id,'PREAPPROVED',auth.uid());RETURN token;
+ INSERT INTO avofis_guest_private.audit(request_id,action,actor) VALUES(p_id,'PREAPPROVED',auth.uid());RETURN p_id;
 END $fn$;
 CREATE FUNCTION public.avofis_guest_offer(p_token text) RETURNS TABLE(subject text,scope text,amount_cents integer,currency text,form_accepted boolean,payment_available boolean)
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $fn$
@@ -121,3 +121,33 @@ REVOKE ALL ON FUNCTION public.avofis_guest_submit(uuid,text,text,text,text),publ
 GRANT EXECUTE ON FUNCTION public.avofis_guest_submit(uuid,text,text,text,text) TO service_role;
 GRANT EXECUTE ON FUNCTION public.avofis_guest_admin_list(integer),public.avofis_guest_preapprove(uuid,integer,text),public.avofis_guest_claim(text,text),public.avofis_guest_my_cases() TO authenticated;
 GRANT EXECUTE ON FUNCTION public.avofis_guest_offer(text),public.avofis_guest_accept_form(text,text,text,boolean) TO anon,authenticated;
+
+-- Worker only: durable lease, stable encrypted token across retries, no plaintext token in storage.
+CREATE FUNCTION public.avofis_guest_mail_lease(p_lease uuid,p_token_hash text,p_sealed text)
+RETURNS TABLE(job_id uuid,event text,recipient text,amount_cents integer,case_number text,sealed_token text)
+LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $fn$
+DECLARE job avofis_guest_private.outbox%ROWTYPE; r avofis_guest_private.requests%ROWTYPE;
+BEGIN
+ IF p_lease IS NULL OR p_token_hash IS NULL OR p_token_hash !~ '^[0-9a-f]{64}$' OR p_sealed IS NULL OR length(p_sealed) NOT BETWEEN 50 AND 512 THEN RAISE EXCEPTION 'invalid lease';END IF;
+ UPDATE avofis_guest_private.outbox o SET status='FAILED',lease_id=NULL,lease_until=NULL
+ WHERE o.status IN ('PENDING','SENDING') AND (o.lease_until IS NULL OR o.lease_until<clock_timestamp()) AND (o.attempts>=5 OR o.created_at<clock_timestamp()-interval '23 hours');
+ SELECT * INTO job FROM avofis_guest_private.outbox o WHERE o.status IN ('PENDING','SENDING') AND (o.lease_until IS NULL OR o.lease_until<clock_timestamp()) AND o.attempts<5 AND o.created_at>=clock_timestamp()-interval '23 hours' AND o.event IN ('RECEIPT','INVITATION') ORDER BY o.created_at,o.id LIMIT 1 FOR UPDATE SKIP LOCKED;
+ IF NOT FOUND THEN RETURN;END IF;
+ SELECT * INTO r FROM avofis_guest_private.requests x WHERE x.id=job.request_id FOR UPDATE;
+ IF job.event='INVITATION' AND job.sealed_token IS NULL THEN
+  IF r.state<>'INVITED' OR r.invite_hash IS NOT NULL THEN RAISE EXCEPTION 'invalid invitation state';END IF;
+  UPDATE avofis_guest_private.requests SET invite_hash=decode(p_token_hash,'hex'),invite_expires=clock_timestamp()+interval '7 days' WHERE id=r.id;
+  job.sealed_token:=p_sealed;
+ END IF;
+ UPDATE avofis_guest_private.outbox o SET status='SENDING',lease_id=p_lease,lease_until=clock_timestamp()+interval '2 minutes',attempts=o.attempts+1,sealed_token=job.sealed_token WHERE o.id=job.id;
+ RETURN QUERY SELECT job.id,job.event,r.email,r.amount_cents,r.case_number,job.sealed_token;
+END $fn$;
+CREATE FUNCTION public.avofis_guest_mail_complete(p_job uuid,p_lease uuid,p_provider_id text) RETURNS boolean
+LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $fn$
+BEGIN
+ IF p_provider_id IS NULL OR length(p_provider_id) NOT BETWEEN 1 AND 180 THEN RETURN false;END IF;
+ UPDATE avofis_guest_private.outbox SET status='PROVIDER_ACCEPTED',provider_id=p_provider_id,accepted_at=clock_timestamp(),lease_id=NULL,lease_until=NULL,sealed_token=NULL WHERE id=p_job AND status='SENDING' AND lease_id=p_lease;
+ RETURN FOUND;
+END $fn$;
+REVOKE ALL ON FUNCTION public.avofis_guest_mail_lease(uuid,text,text),public.avofis_guest_mail_complete(uuid,uuid,text) FROM PUBLIC,anon,authenticated;
+GRANT EXECUTE ON FUNCTION public.avofis_guest_mail_lease(uuid,text,text),public.avofis_guest_mail_complete(uuid,uuid,text) TO service_role;

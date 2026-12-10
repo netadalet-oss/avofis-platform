@@ -1,0 +1,8 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createWorker,seal,unseal} from './mail-worker.mjs';
+const key='ab'.repeat(32),token='cd'.repeat(32),id='00000000-0000-4000-8000-000000000001';
+test('invite encryption roundtrip and authentication',()=>{const v=seal(token,key);assert.ok(!v.includes(token));assert.equal(unseal(v,key),token);assert.throws(()=>unseal(v,'ef'.repeat(32)));});
+test('disabled worker does not send',async()=>assert.deepEqual(await createWorker()(),{status:'disabled'}));
+test('only fixed email, fixed amount, stable idempotency key and accepted not delivered',async()=>{let calls=0,sends=[];const work=createWorker({enabled:'true',key,rpc:async(name,p)=>{calls++;if(name==='avofis_guest_mail_lease')return [{job_id:id,event:'INVITATION',recipient:'fixture@example.invalid',amount_cents:1234,sealed_token:seal(token,key)}];assert.equal(name,'avofis_guest_mail_complete');assert.equal(p.p_job,id);assert.equal(p.p_provider_id,'fixture-provider-id');return true;},send:async d=>{sends.push(d);return {id:'fixture-provider-id'};}});assert.deepEqual(await work(),{status:'provider_accepted'});assert.equal(calls,2);assert.equal(sends[0].idempotencyKey,'avofis-guest-'+id);assert.ok(sends[0].text.includes(token));assert.ok(sends[0].text.includes('12,34'));});
+test('failed transport leaves leased job without false completion',async()=>{let n=0;const work=createWorker({enabled:'true',key,rpc:async()=>{n++;return [{job_id:id,event:'RECEIPT',recipient:'fixture@example.invalid'}];},send:async()=>{throw Error('fixture outage');}});await assert.rejects(work(),/fixture outage/);assert.equal(n,1);});
