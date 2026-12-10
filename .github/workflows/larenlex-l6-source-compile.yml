@@ -32,6 +32,7 @@ jobs:
       - name: Evidence boundary
         run: echo 'Not A5.18 provenance, real A2 acceptance, A6 devices or A7 release.'
   android-java-compile:
+    needs: [source-tests]
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -140,38 +141,25 @@ jobs:
           retention-days: 30
       - name: Evidence boundary
         run: echo 'Unsigned APK packaging is not installable, signed, device-tested, legally approved or published.'
-  android-debug-package:
-    name: Temporary debug-signed APK for installation inspection (not release)
-    needs: [source-tests, android-java-compile]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          persist-credentials: false
-      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
-        with:
-          distribution: temurin
-          java-version: '17'
-      - name: Verify existing SDK (no license prompt)
-        shell: bash
-        run: |
-          set -euo pipefail
-          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
-          test -f "$SDK/platforms/android-36/android.jar"
-          test -x "$SDK/build-tools/36.0.0/apksigner"
-          test -x "$SDK/build-tools/36.0.0/aapt"
-      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a
-        with:
-          gradle-version: '8.11.1'
-          cache-read-only: false
-          cache-cleanup: never
       - name: Build debug-only APK with temporary runner debug certificate
         shell: bash
         working-directory: larenlex-android/l6/android
         run: |
           set -euo pipefail
-          gradle --no-daemon --console=plain --max-workers=2 :app:assembleDebug
+          # Reuse the exact same runner's resolved dependencies from compile and release packaging.
+          # Try offline first. If an additional debug-only artifact is missing, fetch normally once.
+          log="${RUNNER_TEMP}/larenlex-debug-offline.log"
+          if ! gradle --offline --no-daemon --console=plain --max-workers=2 :app:assembleDebug > "$log" 2>&1; then
+            cat "$log"
+            if grep -Eiq 'No cached version|No cached resource|not available for offline mode|offline mode' "$log"; then
+              echo 'Only missing cached dependency triggers one online build.'
+              gradle --no-daemon --console=plain --max-workers=2 :app:assembleDebug
+            else
+              echo 'Offline build failed for a non-cache reason; no fallback.'; exit 1
+            fi
+          else
+            cat "$log"
+          fi
           APK=app/build/outputs/apk/debug/app-debug.apk
           test -s "$APK"
           unzip -tqq "$APK"
@@ -179,6 +167,7 @@ jobs:
           SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
           "$SDK/build-tools/36.0.0/aapt" dump badging "$APK" | grep -F "package: name='nl.larenlex.app'"
           "$SDK/build-tools/36.0.0/aapt" dump badging "$APK" | grep -F "application-label:'LarenLex'"
+          "$SDK/build-tools/36.0.0/aapt" dump badging "$APK" | grep -F "targetSdkVersion:'36'"
           "$SDK/build-tools/36.0.0/apksigner" verify --verbose "$APK"
           "$SDK/build-tools/36.0.0/apksigner" verify --print-certs "$APK" > debug-cert-report.txt
           grep -F 'CN=Android Debug' debug-cert-report.txt
