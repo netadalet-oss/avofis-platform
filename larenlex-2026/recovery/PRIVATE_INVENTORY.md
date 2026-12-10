@@ -1,5 +1,0 @@
-# Private source recovery — 2026-12-09
-
-External, operator-controlled private inventory only. Configure larenlex.private-inventory-dir and larenlex.private-inventory-sha256 with a verified directory and its pinned SHA256SUMS.txt digest. Never put this bundle in static resources, public GitHub or public Vercel. Default is disconnected; invalid or incomplete configured inventory fails startup.
-
-Source verification: 554 original v86 card hashes, 2670 physical files, 2671 document entries including one unresolved XLSX P4/294, 4530 URL and 520 ECLI relations, 625 historical allocation rows. References remain UNVERIFIED/BLOCKED. No legal approval, real Auth E2E, full Maven build or production migration is claimed. Historical project files still open. Java 21 standalone loader passed 7 assertions using actual recovered sources; full Spring/Vaadin application test pending. This change only binds metadata into existing ADMIN catalogue; it does not serve original private document bodies or fetch candidate URLs.
