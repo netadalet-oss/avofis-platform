@@ -60,5 +60,5 @@ jobs:
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP/avofis-admin"
-          node --experimental-strip-types --test tests/readiness.test.mjs
+          node --experimental-strip-types --test tests/readiness.test.mjs tests/admin-device-mfa.test.mjs
           npm run build
