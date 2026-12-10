@@ -1,0 +1,12 @@
+{
+  "name": "llx-stripe-sandbox-contract",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test service.test.mjs"
+  },
+  "dependencies": {
+    "pg": "8.23.1",
+    "stripe": "23.2.0"
+  }
+}
