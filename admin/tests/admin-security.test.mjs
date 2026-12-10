@@ -1,0 +1,6 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {safeAdminNext,verifiedAdmin,mergeHero} from '../src/lib/admin-security.ts';
+test('allowlisted admin route only',()=>{assert.equal(safeAdminNext('/dashboard'),'/dashboard');for(const v of ['https://evil.invalid','//evil.invalid','javascript:alert(1)','/cms?next=evil','/../cms','/private',null])assert.equal(safeAdminNext(v),'/cms');});
+test('role from verified app metadata, not client metadata',()=>{const u={id:'synthetic',email_confirmed_at:'2026-12-10',app_metadata:{role:'admin'}};assert(verifiedAdmin(u));assert(!verifiedAdmin({...u,app_metadata:{},user_metadata:{role:'admin'}}));assert(!verifiedAdmin({...u,is_anonymous:true}));assert(!verifiedAdmin({...u,email_confirmed_at:null}));assert(!verifiedAdmin({...u,app_metadata:{role:'user'}}));});
+test('hero merge preserves all unknown original data and never mutates input',()=>{const base={hero:{title:'old',subtitle:'old2',image:'keep'},other:{a:1}};const merged=mergeHero(base,'new','new2');assert.deepEqual(merged,{hero:{title:'new',subtitle:'new2',image:'keep'},other:{a:1}});assert.equal(base.hero.title,'old');assert.throws(()=>mergeHero(['invalid'],'x','y'));assert.throws(()=>mergeHero({hero:'invalid'},'x','y'));});

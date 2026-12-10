@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
+import { mergeHero, verifiedAdmin } from "@/lib/admin-security";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
@@ -33,6 +34,8 @@ export default function Page() {
   const [message, setMessage] = useState("");
   const [authChecking, setAuthChecking] = useState(true);
   const [isAuthorized, setIsAuthorized] = useState(false);
+  const heroBase = useRef<{id:string;content:unknown}|null>(null);
+  const settingsBase = useRef<Record<string,{id:string;value:unknown}>>({});
 
   useEffect(() => {
     let isMounted = true;
@@ -71,9 +74,7 @@ export default function Page() {
 
     // User-editable user_metadata and unverified profile roles are not authority.
     const { data: { user }, error: identityError } = await supabase.auth.getUser();
-    const role = user?.app_metadata?.role;
-    const allowed = !identityError && user?.id === session.user.id &&
-      (role === "admin" || role === "super_admin");
+    const allowed = !identityError && user?.id === session.user.id && verifiedAdmin(user);
 
     if (!allowed) {
       if (isMounted) {
@@ -102,10 +103,11 @@ export default function Page() {
   async function loadHero() {
     const { data } = await supabase
       .from("pages")
-      .select("content")
+      .select("id,content")
       .eq("slug", "home")
       .single();
 
+    heroBase.current = data ? {id:data.id,content:data.content} : null;
     if (data?.content?.hero) {
       setHeroTitle(data.content.hero.title || "");
       setHeroSubtitle(data.content.hero.subtitle || "");
@@ -115,10 +117,11 @@ export default function Page() {
   async function loadNavigation() {
     const { data } = await supabase
       .from("site_settings")
-      .select("value")
+      .select("id,value")
       .eq("key", "navigation")
       .single();
 
+    if(data)settingsBase.current["navigation"]={id:data.id,value:data.value};else delete settingsBase.current["navigation"];
     if (data?.value && Array.isArray(data.value)) {
       setNavigation(data.value);
     }
@@ -127,10 +130,11 @@ export default function Page() {
   async function loadModules() {
     const { data } = await supabase
       .from("site_settings")
-      .select("value")
+      .select("id,value")
       .eq("key", "modules")
       .single();
 
+    if(data)settingsBase.current["modules"]={id:data.id,value:data.value};else delete settingsBase.current["modules"];
     if (data?.value && Array.isArray(data.value)) {
       setModules(data.value);
     }
@@ -139,10 +143,11 @@ export default function Page() {
   async function loadFooter() {
     const { data } = await supabase
       .from("site_settings")
-      .select("value")
+      .select("id,value")
       .eq("key", "footer")
       .single();
 
+    if(data)settingsBase.current["footer"]={id:data.id,value:data.value};else delete settingsBase.current["footer"];
     if (data?.value && Array.isArray(data.value)) {
       setFooterColumns(data.value);
     }
@@ -157,7 +162,7 @@ export default function Page() {
   }
 
   function openPortal() {
-    window.open("https://avofis.com", "_blank");
+    window.open("https://avofis.com", "_blank", "noopener,noreferrer");
   }
 
   async function signOut() {
@@ -166,6 +171,7 @@ export default function Page() {
   }
 
   async function loadDefaults() {
+    if(!window.confirm("Yerel düzenleyicideki alanları varsayılan değerlerle değiştirmek istiyor musunuz? Veritabanına yazılmaz."))return;
     try {
       setSaving(true);
       setMessage("");
@@ -269,191 +275,61 @@ export default function Page() {
         },
       ];
 
-      const { error: heroError } = await supabase
-        .from("pages")
-        .upsert(
-          {
-            slug: "home",
-            content: {
-              hero: {
-                title: defaultHeroTitle,
-                subtitle: defaultHeroSubtitle,
-              },
-            },
-          },
-          { onConflict: "slug" }
-        );
-
-      if (heroError) {
-        setMessage(`Varsayılan hero yüklenemedi: ${heroError.message}`);
-        return;
-      }
-
-      const { error: navigationError } = await supabase
-        .from("site_settings")
-        .upsert(
-          {
-            key: "navigation",
-            value: defaultNavigation,
-          },
-          { onConflict: "key" }
-        );
-
-      if (navigationError) {
-        setMessage(`Varsayılan menü yüklenemedi: ${navigationError.message}`);
-        return;
-      }
-
-      const { error: modulesError } = await supabase
-        .from("site_settings")
-        .upsert(
-          {
-            key: "modules",
-            value: defaultModules,
-          },
-          { onConflict: "key" }
-        );
-
-      if (modulesError) {
-        setMessage(`Varsayılan modüller yüklenemedi: ${modulesError.message}`);
-        return;
-      }
-
-      const { error: footerError } = await supabase
-        .from("site_settings")
-        .upsert(
-          {
-            key: "footer",
-            value: defaultFooter,
-          },
-          { onConflict: "key" }
-        );
-
-      if (footerError) {
-        setMessage(`Varsayılan footer yüklenemedi: ${footerError.message}`);
-        return;
-      }
-
       setHeroTitle(defaultHeroTitle);
       setHeroSubtitle(defaultHeroSubtitle);
       setNavigation(defaultNavigation);
       setModules(defaultModules);
       setFooterColumns(defaultFooter);
 
-      setMessage("Varsayılan içerikler başarıyla yüklendi.");
+      setMessage("Varsayılan içerikler yalnız yerel düzenleyiciye alındı. Veritabanına yazılmadı.");
     } finally {
       setSaving(false);
     }
+  }
+
+  async function requireVerifiedAdmin() {
+    const {data:{user},error}=await supabase.auth.getUser();
+    if(error||!verifiedAdmin(user)){setIsAuthorized(false);throw new Error("Yönetici yetkisi doğrulanmadı.");}
   }
 
   async function saveHero() {
-    try {
-      setSaving(true);
-      setMessage("");
-
-      const { error } = await supabase
-        .from("pages")
-        .upsert(
-          {
-            slug: "home",
-            content: {
-              hero: {
-                title: heroTitle,
-                subtitle: heroSubtitle,
-              },
-            },
-          },
-          { onConflict: "slug" }
-        );
-
-      if (error) {
-        setMessage(`Hero kaydedilemedi: ${error.message}`);
-        return;
-      }
-
-      setMessage("Hero başarıyla kaydedildi.");
-    } finally {
-      setSaving(false);
-    }
+    if(saving||!heroBase.current)return setMessage("Önce mevcut sayfayı yeniden yükleyin.");
+    if(!window.confirm("Ana sayfa başlık ve alt başlık değişiklikleri kaydedilsin mi?"))return;
+    setSaving(true);setMessage("");
+    try{
+      await requireVerifiedAdmin();
+      const base=heroBase.current;
+      if(!base)throw new Error("Kaynak kayıt bulunamadı.");
+      const content=mergeHero(base.content,heroTitle,heroSubtitle);
+      const query=supabase.from("pages").update({content}).eq("id",base.id);
+      const guarded=base.content===null?query.is("content",null):query.eq("content",JSON.stringify(base.content));
+      const {data,error}=await guarded.select("id,content").maybeSingle();
+      if(error||!data)throw new Error("Kayıt değişmiş veya erişim reddedilmiş; yeniden yükleyin.");
+      heroBase.current={id:data.id,content:data.content};
+      setMessage("Hero kaydedildi. Diğer içerik alanları korundu.");
+    }catch(error){setMessage(error instanceof Error?error.message:"Kayıt reddedildi.");}
+    finally{setSaving(false);}
   }
-
-  async function saveNavigation() {
-    try {
-      setSaving(true);
-      setMessage("");
-
-      const { error } = await supabase
-        .from("site_settings")
-        .upsert(
-          {
-            key: "navigation",
-            value: navigation,
-          },
-          { onConflict: "key" }
-        );
-
-      if (error) {
-        setMessage(`Menü kaydedilemedi: ${error.message}`);
-        return;
-      }
-
-      setMessage("Menü başarıyla kaydedildi.");
-    } finally {
-      setSaving(false);
-    }
+  async function saveSetting(key:string,value:unknown,label:string){
+    if(saving||!settingsBase.current[key])return setMessage("Önce mevcut ayarı yeniden yükleyin.");
+    if(!window.confirm(label+" değişiklikleri kaydedilsin mi?"))return;
+    setSaving(true);setMessage("");
+    try{
+      await requireVerifiedAdmin();
+      const base=settingsBase.current[key];
+      if(!base)throw new Error("Kaynak kayıt bulunamadı.");
+      const query=supabase.from("site_settings").update({value}).eq("id",base.id);
+      const guarded=base.value===null?query.is("value",null):query.eq("value",JSON.stringify(base.value));
+      const {data,error}=await guarded.select("id,value").maybeSingle();
+      if(error||!data)throw new Error("Kayıt değişmiş veya erişim reddedilmiş; yeniden yükleyin.");
+      settingsBase.current[key]={id:data.id,value:data.value};
+      setMessage(label+" kaydedildi.");
+    }catch(error){setMessage(error instanceof Error?error.message:"Kayıt reddedildi.");}
+    finally{setSaving(false);}
   }
-
-  async function saveModules() {
-    try {
-      setSaving(true);
-      setMessage("");
-
-      const { error } = await supabase
-        .from("site_settings")
-        .upsert(
-          {
-            key: "modules",
-            value: modules,
-          },
-          { onConflict: "key" }
-        );
-
-      if (error) {
-        setMessage(`Modüller kaydedilemedi: ${error.message}`);
-        return;
-      }
-
-      setMessage("Modüller başarıyla kaydedildi.");
-    } finally {
-      setSaving(false);
-    }
-  }
-
-  async function saveFooter() {
-    try {
-      setSaving(true);
-      setMessage("");
-
-      const { error } = await supabase
-        .from("site_settings")
-        .upsert(
-          {
-            key: "footer",
-            value: footerColumns,
-          },
-          { onConflict: "key" }
-        );
-
-      if (error) {
-        setMessage(`Footer kaydedilemedi: ${error.message}`);
-        return;
-      }
-
-      setMessage("Footer başarıyla kaydedildi.");
-    } finally {
-      setSaving(false);
-    }
-  }
+  async function saveNavigation(){return saveSetting("navigation",navigation,"Menü");}
+  async function saveModules(){return saveSetting("modules",modules,"Modüller");}
+  async function saveFooter(){return saveSetting("footer",footerColumns,"Footer");}
 
   function updateNav(index: number, field: "label" | "href", value: string) {
     const copy = [...navigation];
@@ -601,7 +477,7 @@ export default function Page() {
                 disabled={saving}
                 className="rounded-xl bg-orange-600 px-5 py-3 text-white disabled:opacity-60"
               >
-                {saving ? "Yükleniyor..." : "Varsayılan Verileri Yükle"}
+                {saving ? "Yükleniyor..." : "Varsayılanları Yerel Düzenleyiciye Al"}
               </button>
             </div>
 
