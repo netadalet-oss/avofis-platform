@@ -6,7 +6,7 @@ CREATE TABLE public.avofis_readiness_drafts(
  revision integer NOT NULL DEFAULT 1 CHECK(revision>0),
  updated_at timestamptz NOT NULL DEFAULT clock_timestamp(),
  PRIMARY KEY(owner_id,field_key),
- CHECK(length(value)<=180 AND value !~ '[[:cntrl:]]' AND value !~* '(^|[^a-z0-9_])([srp]k_(live|test)_|whsec_|sb_secret_)|postgres(ql)?://|-----BEGIN |Bearer[[:space:]]+|eyJ[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.'),
+ CHECK(length(value)<=180 AND value !~ '[[:cntrl:]]' AND value !~* '(^|[^a-z0-9_])([srp]k_(live|test)_|whsec_|sb_secret_)|postgres(ql)?://|-----BEGIN |Bearer[[:space:]]+|eyJ[A-Za-z0-9_-]+[.][A-Za-z0-9_-]+[.]'),
  CHECK(CASE
    WHEN field_key IN ('stripe_account','stripe_api_key','stripe_webhook','stripe_tax','neon_runtime','supabase_auth','java_runtime','institution_api','email_provider','android_sign','play_console','backup_restore','missing_sources','legal_acceptance','admin_users','admin_roles','admin_media','admin_forum','admin_cases','admin_statutes','admin_careers','admin_notifications','admin_analytics','admin_menus','m01','m02','m03','m04','m05','m06','m07','m08','m09','m10','m11','m12','m13','m14','m15','m16','m17','m18','m19','m20','m21','m22','m23','m24','m25') THEN value IN ('','missing','working','prepared','review')
    WHEN field_key IN ('company_name','company_street','company_postcode','company_city') THEN true
