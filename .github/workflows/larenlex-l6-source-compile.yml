@@ -111,76 +111,7 @@ jobs:
           unzip -tqq "$AAB"
           unzip -Z1 "$AAB" | grep -Fxq 'base/manifest/AndroidManifest.xml'
           unzip -Z1 "$AAB" | grep -Fxq 'base/dex/classes.dex'
-          if unzip -Z1 "$AAB" | grep -Eiq '^META-INF/[^/]+\.(RSA|DSA|EC)
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: larenlex-l6-unsigned-not-installable
-          path: |
-            larenlex-android/l6/android/app/build/outputs/apk/release/app-release-unsigned.apk
-            larenlex-android/l6/android/unsigned-apk-sha256.txt
-            larenlex-android/l6/android/unsigned-apk-provenance.txt
-          if-no-files-found: error
-          retention-days: 30
-      - name: Evidence boundary
-        run: echo 'Unsigned APK packaging is not installable, signed, device-tested, legally approved or published.'
-  android-debug-package:
-    name: Temporary debug-signed APK for installation inspection (not release)
-    needs: [source-tests, android-java-compile]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          persist-credentials: false
-      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
-        with:
-          distribution: temurin
-          java-version: '17'
-      - name: Verify existing SDK (no license prompt)
-        shell: bash
-        run: |
-          set -euo pipefail
-          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
-          test -f "$SDK/platforms/android-36/android.jar"
-          test -x "$SDK/build-tools/36.0.0/apksigner"
-          test -x "$SDK/build-tools/36.0.0/aapt"
-      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a
-        with:
-          gradle-version: '8.11.1'
-          cache-read-only: false
-          cache-cleanup: never
-      - name: Build debug-only APK with temporary runner debug certificate
-        shell: bash
-        working-directory: larenlex-android/l6/android
-        run: |
-          set -euo pipefail
-          gradle --no-daemon --console=plain --max-workers=2 :app:assembleDebug
-          APK=app/build/outputs/apk/debug/app-debug.apk
-          test -s "$APK"
-          unzip -tqq "$APK"
-          unzip -Z1 "$APK" | grep -Fqx classes.dex
-          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
-          "$SDK/build-tools/36.0.0/aapt" dump badging "$APK" | grep -F "package: name='nl.larenlex.app'"
-          "$SDK/build-tools/36.0.0/aapt" dump badging "$APK" | grep -F "application-label:'LarenLex'"
-          "$SDK/build-tools/36.0.0/apksigner" verify --verbose "$APK"
-          "$SDK/build-tools/36.0.0/apksigner" verify --print-certs "$APK" > debug-cert-report.txt
-          grep -F 'CN=Android Debug' debug-cert-report.txt
-          sha256sum "$APK" | tee debug-apk-sha256.txt
-          printf 'source_commit=%s\nrun_id=%s\nrun_attempt=%s\npackage=nl.larenlex.app\nbuild=debug-only\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > debug-apk-provenance.txt
-          echo 'DEBUG-ONLY APK. Do not use with actual client data or production accounts.'
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: larenlex-l6-debug-installable-not-release
-          path: |
-            larenlex-android/l6/android/app/build/outputs/apk/debug/app-debug.apk
-            larenlex-android/l6/android/debug-apk-sha256.txt
-            larenlex-android/l6/android/debug-apk-provenance.txt
-            larenlex-android/l6/android/debug-cert-report.txt
-          if-no-files-found: error
-          retention-days: 30
-      - name: Evidence boundary
-        run: echo 'Debug signing only. No production keystore, store upload, A6 device run, legal or A7 acceptance.'
-; then
+          if unzip -Z1 "$AAB" | grep -Eiq '^META-INF/[^/]+\.(RSA|DSA|EC)$'; then
             echo 'Unexpected signature; stop'; exit 1
           fi
           SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
