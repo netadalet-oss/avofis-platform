@@ -24,3 +24,16 @@ CREATE TABLE llx_payment_sandbox.events(
  recorded_at timestamptz NOT NULL DEFAULT clock_timestamp()
 );
 REVOKE ALL ON ALL TABLES IN SCHEMA llx_payment_sandbox FROM PUBLIC;
+
+-- Independent audit of state transitions recovered by authenticated provider readback.
+CREATE TABLE llx_payment_sandbox.reconciliations(
+ id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+ order_id uuid NOT NULL REFERENCES llx_payment_sandbox.orders(id),
+ actor_id uuid NOT NULL,
+ previous_status text NOT NULL CHECK(previous_status IN ('APPROVED','STARTING','OPEN','PENDING','FAILED','EXPIRED','PAID')),
+ resulting_status text NOT NULL CHECK(resulting_status IN ('APPROVED','STARTING','OPEN','PENDING','FAILED','EXPIRED','PAID')),
+ stripe_session_id text NOT NULL,
+ recorded_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+ CHECK(previous_status<>resulting_status)
+);
+REVOKE ALL ON llx_payment_sandbox.reconciliations FROM PUBLIC;

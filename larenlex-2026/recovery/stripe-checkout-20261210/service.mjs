@@ -23,7 +23,7 @@ export function createPaymentService({pool,stripe,webhookSecret,origin,mode}){
    if(s.status==='expired')return 'EXPIRED';
    if(row.status==='EXPIRED')return 'EXPIRED';
    if(s.status==='complete')return 'PENDING';
-   if(s.status==='open')return 'OPEN';
+   if(s.status==='open')return row.status==='PENDING'?'PENDING':'OPEN';
    fail('UNKNOWN_PROVIDER_STATUS');
  }
  async function persist(c,row,s){
@@ -41,7 +41,7 @@ export function createPaymentService({pool,stripe,webhookSecret,origin,mode}){
      if(terminal.has(row.status)||row.stripe_session_id)return {done:true,row};
      if(!row.approved_at||row.tax_policy!=='SYNTHETIC_GROSS_ONLY')fail('NOT_APPROVED');
      if(!row.checkout_params){
-       const params={mode:'payment',line_items:[{price_data:{currency:row.currency,unit_amount:row.amount_cents,product_data:{name:'LarenLex — sandbox test service'}},quantity:1}],client_reference_id:row.id,metadata:{llx_order_id:row.id},success_url:origin+'/formlar',cancel_url:origin+'/formlar',automatic_tax:{enabled:false}};
+       const params={mode:'payment',ui_mode:'hosted_page',adaptive_pricing:{enabled:false},integration_identifier:'avofis_sandbox_qvmdkrxp',line_items:[{price_data:{currency:row.currency,unit_amount:row.amount_cents,product_data:{name:'LarenLex — sandbox test service'}},quantity:1}],client_reference_id:row.id,metadata:{llx_order_id:row.id},success_url:origin+'/formlar',cancel_url:origin+'/formlar',automatic_tax:{enabled:false}};
        const r=await c.query('UPDATE '+S+'.orders SET status=\'STARTING\',checkout_params=$2,started_at=clock_timestamp() WHERE id=$1 RETURNING *',[id,JSON.stringify(params)]);row=r.rows[0];
      }
      // Stripe may prune idempotency keys after 24 hours. Never blindly recreate unknown old requests.
@@ -54,6 +54,20 @@ export function createPaymentService({pool,stripe,webhookSecret,origin,mode}){
    return tx(async c=>{const row=await lock(c,id);owned(row,subject);checkSession(row,s);
       // A webhook may have committed before the create response. Retrieve current truth under lock.
       const current=await stripe.checkout.sessions.retrieve(s.id);return view(await persist(c,row,current));});
+ }
+ // Recovery is never allowed to create a Checkout session, attach a client-supplied ID,
+ // or interpret a browser redirect as a paid result. The authenticated owner can refresh
+ // only an already linked session; a signed webhook remains the normal fulfillment path.
+ async function reconcile(principal,id){
+   const subject=requireOwner(principal,id);
+   return tx(async c=>{
+     const row=await lock(c,id);owned(row,subject);
+     if(!row.stripe_session_id||!row.checkout_params||!row.started_at)fail('RECONCILIATION_REQUIRED');
+     const current=await stripe.checkout.sessions.retrieve(row.stripe_session_id);
+     const updated=await persist(c,row,current);
+     if(updated.status!==row.status)await c.query('INSERT INTO '+S+'.reconciliations(order_id,actor_id,previous_status,resulting_status,stripe_session_id) VALUES($1,$2,$3,$4,$5)',[row.id,subject,row.status,updated.status,updated.stripe_session_id]);
+     return view(updated);
+   });
  }
  async function webhook(raw,signature){
    if(!Buffer.isBuffer(raw)||raw.length>1024*1024||typeof signature!=='string')fail('INVALID_WEBHOOK');
@@ -73,5 +87,5 @@ export function createPaymentService({pool,stripe,webhookSecret,origin,mode}){
      return {processed:true,status:updated.status};
    });
  }
- return {get,start,webhook};
+ return {get,start,reconcile,webhook};
 }

@@ -43,6 +43,9 @@ test('real HTTP + restricted PostgreSQL + Stripe SDK signed event, mock provider
    assert.equal((await fetch(order+'/checkout',{method:'POST',headers:{Authorization:'Bearer other'}})).status,404);
    assert.equal(providerCalls,0);
   });
+  await t.test('reconcile without linked session fails and does not create new charge',async()=>{
+   const r=await fetch(order+'/reconcile',{method:'POST',headers:auth});assert.equal(r.status,409);assert.equal(providerCalls,0);
+  });
   await t.test('actual HTTP checkout persists approved amount and reuses result',async()=>{
    const r=await fetch(order+'/checkout',{method:'POST',headers:auth,body:'{}'});assert.equal(r.status,200);const v=await r.json();assert.equal(v.status,'OPEN');assert.equal(v.amountCents,1234);
    assert.equal((await fetch(order+'/checkout',{method:'POST',headers:auth})).status,200);assert.equal(providerCalls,1);
@@ -51,9 +54,23 @@ test('real HTTP + restricted PostgreSQL + Stripe SDK signed event, mock provider
   await t.test('invalid signature changes no persisted record',async()=>{
    assert.equal((await webhook('evt_bad_signature',false)).status,400);assert.equal((await admin.query('SELECT count(*)::int n FROM llx_payment_sandbox.events')).rows[0].n,0);
   });
-  await t.test('signed complete-unpaid pending, then paid, deduplicate and preserve status',async()=>{
+  await t.test('provider readback repairs lost webhook state, without creating or trusting input',async()=>{
+   assert.equal((await fetch(order+'/reconcile',{method:'POST',headers:{Authorization:'Bearer other'}})).status,404);
+   assert.equal((await fetch(order+'/reconcile',{method:'POST',headers:auth,body:JSON.stringify({stripe_session_id:'cs_test_fake'})})).status,400);
    session.status='complete';
-   let r=await webhook('evt_pending');assert.equal(r.status,200);assert.equal((await r.json()).status,'PENDING');
+   let r=await fetch(order+'/reconcile',{method:'POST',headers:auth});assert.equal(r.status,200);assert.equal((await r.json()).status,'PENDING');
+   // Older open provider response cannot regress a completed but pending payment.
+   session.status='open';r=await fetch(order+'/reconcile',{method:'POST',headers:auth});assert.equal((await r.json()).status,'PENDING');
+   session.status='complete';session.payment_status='paid';
+   r=await fetch(order+'/reconcile',{method:'POST',headers:auth});assert.equal((await r.json()).status,'PAID');
+   assert.equal(providerCalls,1);
+   const audit=(await admin.query('SELECT previous_status,resulting_status FROM llx_payment_sandbox.reconciliations ORDER BY recorded_at')).rows;
+   assert.deepEqual(audit,[{previous_status:'OPEN',resulting_status:'PENDING'},{previous_status:'PENDING',resulting_status:'PAID'}]);
+   await assert.rejects(runtime.query('DELETE FROM llx_payment_sandbox.reconciliations'),e=>e.code==='42501');
+  });
+  await t.test('signed delayed events after reconciliation cannot regress paid state',async()=>{
+   session.status='complete';session.payment_status='unpaid';
+   let r=await webhook('evt_pending');assert.equal(r.status,200);assert.equal((await r.json()).status,'PAID');
    session.payment_status='paid';r=await webhook('evt_paid');assert.equal(r.status,200);assert.equal((await r.json()).status,'PAID');
    r=await webhook('evt_paid');assert.equal((await r.json()).duplicate,true);
    const v=await (await fetch(order,{headers:auth})).json();assert.equal(v.status,'PAID');assert.equal(v.checkoutUrl,null);

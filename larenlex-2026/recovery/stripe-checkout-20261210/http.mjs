@@ -56,17 +56,17 @@ export function createPaymentHttpServer({service,verifyBearer,checkoutEnabled=fa
     const raw=await rawBody(req);
     return send(res,200,await service.webhook(raw,req.headers['stripe-signature']));
    }
-   const m=/^\/api\/payments\/orders\/([0-9a-f-]+)(\/checkout)?$/i.exec(url.pathname);
+   const m=/^\/api\/payments\/orders\/([0-9a-f-]+)(\/(?:checkout|reconcile))?$/i.exec(url.pathname);
    if(!m||!UUID.test(m[1]))throw new HttpError(404,'NOT_FOUND');
    if(m[2]?req.method!=='POST':req.method!=='GET')throw new HttpError(405,'METHOD_NOT_ALLOWED');
    const auth=/^Bearer ([A-Za-z0-9._-]+)$/.exec(req.headers.authorization||'');
    const principal=auth?await verifyBearer(auth[1]):null;
    if(!principal||principal.verified!==true||principal.anonymous!==false)throw new HttpError(401,'DENIED');
    if(m[2]){
-    if(!checkoutEnabled)throw new HttpError(503,'SANDBOX_CHECKOUT_DISABLED');
+    if(m[2].toLowerCase()==='/checkout'&&!checkoutEnabled)throw new HttpError(503,'SANDBOX_CHECKOUT_DISABLED');
     const raw=await rawBody(req,2048);
     if(raw.length&&raw.toString('utf8').trim()!=='{}')throw new HttpError(400,'ORDER_ID_ONLY');
-    return send(res,200,await service.start(principal,m[1]));
+    return send(res,200,await (m[2].toLowerCase()==='/reconcile'?service.reconcile(principal,m[1]):service.start(principal,m[1])));
    }
    return send(res,200,await service.get(principal,m[1]));
   }catch(e){if(!res.headersSent&&!res.destroyed)errorResponse(res,e);}
