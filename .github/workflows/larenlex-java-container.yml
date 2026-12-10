@@ -1,0 +1,36 @@
+name: LarenLex public Java container smoke
+on:
+  push:
+    branches:
+      - work/larenlex-functional-recovery-20261208
+    paths:
+      - 'larenlex-web/Dockerfile'
+      - 'larenlex-web/Dockerfile.vercel'
+      - 'larenlex-web/.dockerignore'
+      - 'larenlex-web/src/main/resources/application-public-preview.properties'
+      - '.github/workflows/larenlex-java-container.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-container:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build container from explicit Java source context
+        run: docker build --file larenlex-web/Dockerfile.vercel --tag llx-public-ci:local larenlex-web
+      - name: Start non-root container with no database credentials
+        run: |
+          set -euo pipefail
+          docker run -d --name llx-public-ci --cap-drop=ALL --security-opt=no-new-privileges -p 127.0.0.1:8080:8080 llx-public-ci:local
+          trap 'docker logs llx-public-ci; docker rm -f llx-public-ci >/dev/null' EXIT
+          test "$(docker exec llx-public-ci id -u)" = 10001
+          for n in $(seq 1 90); do
+            if curl -fsS --max-time 2 'http://127.0.0.1:8080/api/public/v1/services?limit=1' >/dev/null; then break; fi
+            sleep 2
+          done
+          python3 larenlex-web/staging/runtime_http_acceptance.py http://127.0.0.1:8080
+          docker image inspect llx-public-ci:local --format='{{.Id}} {{.Config.User}}'

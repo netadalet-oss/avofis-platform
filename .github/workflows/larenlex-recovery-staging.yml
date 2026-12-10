@@ -44,4 +44,13 @@ jobs:
           LLX_DRAFT_TEST_USER: llx_draft_runtime
           LLX_DRAFT_TEST_PASSWORD: local_runtime_fixture_only
           LLX_DRAFT_TEST_DATABASE: llx_draft_stage_ci
-        run: mvn -B -ntp test
+        run: |
+          set -euo pipefail
+          if mvn -B -ntp test > "$RUNNER_TEMP/llx-mvn.log" 2>&1; then
+            cat "$RUNNER_TEMP/llx-mvn.log"
+          else
+            cat "$RUNNER_TEMP/llx-mvn.log"
+            grep -Eq 'HTTP Status: 429|status code: 429|Too Many Requests' "$RUNNER_TEMP/llx-mvn.log" || exit 1
+            sleep 20
+            mvn -B -ntp -U test
+          fi
