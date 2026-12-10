@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test service.test.mjs"
+    "test": "node --test service.test.mjs http.test.mjs",
+    "start": "node server.mjs"
   },
   "dependencies": {
     "pg": "8.23.1",
