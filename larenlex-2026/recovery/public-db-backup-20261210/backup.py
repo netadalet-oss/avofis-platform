@@ -11,29 +11,11 @@ tables=[
  ('ll_public_form_library','path',1015),
  ('ll_public_control_library','path',1101)]
 base='https://lsqfczxxziavhspngbwd.supabase.co'
-with urllib.request.urlopen('https://avofis.com/workbench-config.mjs',timeout=30) as r:
-    config=r.read(4096).decode('utf-8')
-assert re.search(r"URL_BASE\s*=\s*['\"]"+re.escape(base)+r"['\"]",config)
-key=re.search(r"PUBLIC_KEY\s*=\s*['\"]([A-Za-z0-9._-]+)['\"]",config).group(1)
-assert key.startswith('sb_publishable_') or key.startswith('eyJ')
-if key.startswith('eyJ'):
-    import base64
-    claims=json.loads(base64.urlsafe_b64decode(key.split('.')[1]+'==='))
-    assert claims.get('role')=='anon'
-headers={'apikey':key,'Accept':'application/json','Prefer':'count=exact'}
-if key.startswith('eyJ'):headers['Authorization']='Bearer '+key
+capture=pathlib.Path(sys.argv[2])
 def canonical(data):return json.dumps(data,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False).encode('utf-8')
 def sha(data):return hashlib.sha256(data).hexdigest()
-def get_rows(table,pk,expected):
-    rows=[];offset=0
-    while offset<expected:
-        query=urllib.parse.urlencode({'select':'*','order':pk+'.asc','limit':100,'offset':offset})
-        req=urllib.request.Request(base+'/rest/v1/'+table+'?'+query,headers=headers)
-        with urllib.request.urlopen(req,timeout=60) as r:
-            assert r.headers.get('Content-Range','').split('/')[-1]==str(expected),table+' count drift'
-            batch=json.load(r)
-        assert isinstance(batch,list) and batch and len(batch)<=100
-        rows.extend(batch);offset+=len(batch)
+def get_rows(table,pk,expected,pass_no=1):
+    rows=json.loads((capture/(str(pass_no)+'-'+table+'.json')).read_bytes())
     assert len(rows)==expected and len({r[pk] for r in rows})==expected,table
     return sorted(rows,key=lambda r:r[pk])
 def psql(db,sql):
@@ -53,7 +35,7 @@ for table,pk,expected in tables:
     print(table,expected,manifest[table]['sha256'],flush=True)
 # Second full capture prevents accepting silently changed public content.
 for table,pk,expected in tables:
-    assert sha(canonical(get_rows(table,pk,expected)))==manifest[table]['sha256'],table+' changed between captures'
+    assert sha(canonical(get_rows(table,pk,expected,2)))==manifest[table]['sha256'],table+' changed between captures'
 schema=pathlib.Path(__file__).with_name('schema.sql').read_text()
 # Only referenced primary keys of nonpublic dependencies; no private source columns.
 psql('llx_public_ci',"CREATE TABLE public.ll_services(service_id text PRIMARY KEY);\n"+schema)
