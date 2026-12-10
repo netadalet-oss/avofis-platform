@@ -38,6 +38,21 @@ jobs:
           for file in larenlex-2026/recovery/admin-mfa-20261210/fixture.sql larenlex-2026/recovery/admin-mfa-20261210/candidate-mfa.sql larenlex-2026/recovery/customer-intake-20261210/fixture-users.sql larenlex-2026/recovery/customer-intake-20261210/migration.sql larenlex-2026/recovery/customer-intake-20261210/acceptance.sql; do
             docker exec -i "$PG_CONTAINER" psql -U postgres -d avofis_intake_ci -v ON_ERROR_STOP=1 < "$file"
           done
+  customer-contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Validate customer contract and syntax
+        run: |
+          set -euo pipefail
+          cd larenlex-2026/recovery/customer-intake-20261210
+          node --check build.mjs
+          node --check workbench.mjs
+          node --check customer.mjs
+          node --test customer.test.mjs
   admin-build:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
