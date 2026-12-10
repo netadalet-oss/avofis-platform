@@ -17,6 +17,8 @@ public class SecurityConfig {
   http.securityMatcher("/api/public/v1/services","/api/public/v1/services/**","/portal/**")
     .authorizeHttpRequests(a -> a.requestMatchers(HttpMethod.GET,"/**").permitAll()
        .requestMatchers(HttpMethod.HEAD,"/**").permitAll().anyRequest().denyAll())
+    .exceptionHandling(e -> e.authenticationEntryPoint((request,response,error) -> response.setStatus(401))
+       .accessDeniedHandler((request,response,error) -> response.setStatus(403)))
     .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
     .requestCache(c -> c.disable());
   return http.build();

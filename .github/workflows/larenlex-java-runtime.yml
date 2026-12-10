@@ -66,7 +66,7 @@ jobs:
             if ! kill -0 "$server" 2>/dev/null; then cat "$RUNNER_TEMP/larenlex-runtime/server.log"; exit 1; fi
             sleep 2
           done
-          python3 staging/runtime_http_acceptance.py http://127.0.0.1:8080 | tee "$RUNNER_TEMP/larenlex-runtime/http-acceptance.json"
+          if ! python3 staging/runtime_http_acceptance.py http://127.0.0.1:8080 | tee "$RUNNER_TEMP/larenlex-runtime/http-acceptance.json"; then tail -n 150 "$RUNNER_TEMP/larenlex-runtime/server.log"; exit 1; fi
           grep -q 'Started LarenLexApplication' "$RUNNER_TEMP/larenlex-runtime/server.log"
       - name: Verify Flyway and runtime role security
         env:
