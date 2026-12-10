@@ -12,9 +12,9 @@ def audit(apk=None):
     debug=(APP/'src/debug/AndroidManifest.xml').read_text(encoding='utf-8')
     static={
       'package_id':bool(re.search(r"applicationId\s+['\"]nl\.larenlex\.app['\"]",gradle)),
-      'target_sdk_35':bool(re.search(r'targetSdk\s+35\b',gradle)),
+      'target_sdk_36':bool(re.search(r'targetSdk\s+36\b',gradle)),
       'min_sdk_26':bool(re.search(r'minSdk\s+26\b',gradle)),
-      'compile_sdk_35':bool(re.search(r'compileSdk\s+35\b',gradle)),
+      'compile_sdk_36':bool(re.search(r'compileSdk\s+36\b',gradle)),
       'java_17':bool(re.search(r'JavaVersion\.VERSION_17',gradle)),
       'release_manifest_no_internet':'android.permission.INTERNET' not in manifest,
       'debug_only_internet':'android.permission.INTERNET' in debug,
