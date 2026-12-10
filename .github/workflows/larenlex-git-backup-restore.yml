@@ -1,0 +1,33 @@
+name: LarenLex Git backup and isolated restore
+on:
+  push:
+    branches:
+      - work/larenlex-functional-recovery-20261208
+    paths:
+      - '.github/workflows/larenlex-git-backup-restore.yml'
+      - 'larenlex-2026/recovery/git-backup-restore/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  backup-restore:
+    if: github.repository == 'netadalet-oss/avofis-platform'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Backup public Git heads and tags; prove restore
+        shell: bash
+        run: |
+          bash larenlex-2026/recovery/git-backup-restore/backup-restore.sh \
+            https://github.com/netadalet-oss/avofis-platform.git \
+            "$RUNNER_TEMP/larenlex-git-backup"
+      - name: Upload verified bundle and restore evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: larenlex-git-verified-backup
+          path: ${{ runner.temp }}/larenlex-git-backup/
+          if-no-files-found: error
+          retention-days: 30
