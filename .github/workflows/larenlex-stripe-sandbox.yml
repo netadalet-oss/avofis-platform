@@ -38,3 +38,16 @@ jobs:
         env:
           LLX_TEST_DB: postgresql://postgres:local_ci_only@127.0.0.1:5432/llx_stripe_ci
         run: npm test
+      - name: Create isolated HTTP test DB and restricted runtime role
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          docker exec "$PG_CONTAINER" psql -U postgres -v ON_ERROR_STOP=1 -c "CREATE ROLE llx_payment_runtime LOGIN PASSWORD 'local_runtime_ci_only' NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS"
+          docker exec "$PG_CONTAINER" createdb -U postgres llx_stripe_http_ci
+      - name: Full local HTTP and PostgreSQL runtime acceptance (mock provider)
+        working-directory: larenlex-2026/recovery/stripe-checkout-20261210
+        env:
+          LLX_HTTP_TEST_DB: postgresql://postgres:local_ci_only@127.0.0.1:5432/llx_stripe_http_ci
+          LLX_HTTP_RUNTIME_DB: postgresql://llx_payment_runtime:local_runtime_ci_only@127.0.0.1:5432/llx_stripe_http_ci
+        run: node --test e2e.test.mjs
