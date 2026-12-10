@@ -18,3 +18,16 @@ export function mergeHero(content:unknown,title:string,subtitle:string):Record<s
  const hero=base.hero===undefined?{}:objectValue(base.hero);
  return {...base,hero:{...hero,title,subtitle}};
 }
+
+/** Role source is the existing server-protected profiles row, never user_metadata. */
+export function verifiedProfileAdmin(user:unknown,profile:unknown):boolean{
+ if(!user||typeof user!=="object"||!profile||typeof profile!=="object")return false;
+ const u=user as {id?:unknown,email_confirmed_at?:unknown,is_anonymous?:unknown};
+ const p=profile as {id?:unknown,role?:unknown};
+ return typeof u.id==="string"&&u.id.length>0&&p.id===u.id&&typeof u.email_confirmed_at==="string"&&u.email_confirmed_at.length>0&&u.is_anonymous!==true&&(p.role==="admin"||p.role==="super_admin");
+}
+export function adminAccessState(user:unknown,profile:unknown,aal:unknown):"signed-out"|"denied"|"mfa"|"ready"{
+ if(!user)return "signed-out";
+ if(!verifiedProfileAdmin(user,profile))return "denied";
+ return aal==="aal2"?"ready":"mfa";
+}

@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
-import { mergeHero, verifiedAdmin } from "@/lib/admin-security";
+import { mergeHero } from "@/lib/admin-security";
+import { readAdminAccess } from "@/lib/admin-auth";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
@@ -72,9 +73,7 @@ export default function Page() {
       return;
     }
 
-    // User-editable user_metadata and unverified profile roles are not authority.
-    const { data: { user }, error: identityError } = await supabase.auth.getUser();
-    const allowed = !identityError && user?.id === session.user.id && verifiedAdmin(user);
+    const allowed = (await readAdminAccess()).state === "ready";
 
     if (!allowed) {
       if (isMounted) {
@@ -288,8 +287,7 @@ export default function Page() {
   }
 
   async function requireVerifiedAdmin() {
-    const {data:{user},error}=await supabase.auth.getUser();
-    if(error||!verifiedAdmin(user)){setIsAuthorized(false);throw new Error("Yönetici yetkisi doğrulanmadı.");}
+    if((await readAdminAccess()).state!=="ready"){setIsAuthorized(false);throw new Error("Yönetici yetkisi veya MFA doğrulanmadı.");}
   }
 
   async function saveHero() {
