@@ -18,7 +18,7 @@ CREATE TABLE avofis_intake_private.offer_flow(
 CREATE TABLE avofis_intake_private.offer_messages(
  id uuid PRIMARY KEY DEFAULT gen_random_uuid(), intake_id uuid NOT NULL REFERENCES avofis_intake_private.offer_flow(intake_id),
  sender text NOT NULL CHECK(sender IN ('CUSTOMER','ADMIN')), actor uuid NOT NULL,
- kind text NOT NULL CHECK(kind IN ('PRICE','INSTALLMENTS','QUESTION','REPLY')),
+ kind text NOT NULL CHECK(kind IN ('MESSAGE','REPLY')),
  body text NOT NULL CHECK(char_length(btrim(body)) BETWEEN 3 AND 2000),created_at timestamptz NOT NULL DEFAULT clock_timestamp()
 );
 CREATE TABLE avofis_intake_private.offer_notices(
@@ -55,7 +55,7 @@ CREATE FUNCTION avofis_intake_private.offer_welcome() RETURNS trigger
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$
 BEGIN
  INSERT INTO avofis_intake_private.offer_flow(intake_id,owner_id,phase) VALUES(NEW.id,NEW.owner_id,'RECEIVED');
- PERFORM avofis_intake_private.offer_notice(NEW.id,'WELCOME','welcome','AVOfis — Hoş geldiniz','Başvurunuz için teşekkür ederiz. Talebinizi inceleyeceğiz. Uygun bulunursa kullanıcı kodunuz, kişiye özel formunuz ve ücret teklifiniz bildirilecektir. Ödeme öncesinde soru, karşı teklif veya taksit talebi iletebilirsiniz. Dosya numarası yalnız doğrulanmış ödeme sonrasında oluşturulur. Sonuçları doğrulanmış hesabınızdan izleyin: https://avofis.com/dosyalarim . Bu mesaj sözleşme veya ödeme onayı değildir.');
+ PERFORM avofis_intake_private.offer_notice(NEW.id,'WELCOME','welcome','AVOfis — Hoş geldiniz','Başvurunuz için teşekkür ederiz. Talebinizi inceleyeceğiz. Uygun bulunursa kullanıcı kodunuz, kişiye özel formunuz ve ücret teklifiniz bildirilecektir. Hesabınızdaki mesaj alanından ek mesaj gönderebilir, ek bilgi alabilir veya soru sorabilirsiniz. Dosya numarası yalnız doğrulanmış ödeme sonrasında oluşturulur. Sonuçları doğrulanmış hesabınızdan izleyin: https://avofis.com/dosyalarim . Bu mesaj sözleşme veya ödeme onayı değildir.');
  RETURN NEW;
 END $$;
 CREATE TRIGGER avofis_offer_welcome AFTER INSERT ON public.avofis_intake FOR EACH ROW EXECUTE FUNCTION avofis_intake_private.offer_welcome();
@@ -89,7 +89,7 @@ BEGIN
   IF (SELECT count(DISTINCT value) FROM jsonb_array_elements(p_fields))<>jsonb_array_length(p_fields) THEN RAISE EXCEPTION 'duplicate form labels';END IF;
   code:=coalesce(f.user_code,'USR-'||upper(substr(replace(gen_random_uuid()::text,'-',''),1,24)));
   UPDATE avofis_intake_private.offer_flow SET phase='OFFERED',decision=btrim(p_reason),user_code=code,amount_cents=p_amount,form_labels=p_fields,form_answers=NULL,offer_version=n,updated_at=clock_timestamp() WHERE intake_id=p_id;
-  PERFORM avofis_intake_private.offer_notice(p_id,'OFFER','decision-'||n,'AVOfis — Olumlu ön değerlendirme','Talebiniz ön değerlendirmede uygun bulundu. Kullanıcı kodunuz: '||code||'. Teklif tutarı: '||to_char(p_amount::numeric/100,'FM9999999990.00')||' EUR. Kişiye özel formunuzu ve ödeme bilgilerini https://avofis.com/dosyalarim adresinde doğrulanmış hesabınız ve parolanızla açın. Ödeme öncesi soru, karşı teklif veya taksit talebi iletebilirsiniz. Gerçek ödeme şu anda kapalıdır.');
+  PERFORM avofis_intake_private.offer_notice(p_id,'OFFER','decision-'||n,'AVOfis — Olumlu ön değerlendirme','Talebiniz ön değerlendirmede uygun bulundu. Kullanıcı kodunuz: '||code||'. Teklif tutarı: '||to_char(p_amount::numeric/100,'FM9999999990.00')||' EUR. Kişiye özel formunuzu ve ödeme bilgilerini https://avofis.com/dosyalarim adresinde doğrulanmış hesabınız ve parolanızla açın. Hesabınızdaki mesaj alanından ek mesaj gönderebilir, ek bilgi alabilir veya soru sorabilirsiniz. Gerçek ödeme şu anda kapalıdır.');
  END IF;
  INSERT INTO avofis_intake_private.offer_events(intake_id,actor,event) VALUES(p_id,auth.uid(),CASE WHEN p_accept THEN 'OFFERED' ELSE 'REJECTED' END);
  RETURN jsonb_build_object('phase',CASE WHEN p_accept THEN 'OFFERED' ELSE 'REJECTED' END,'user_code',code,'version',n);
@@ -119,14 +119,14 @@ BEGIN
  INSERT INTO avofis_intake_private.offer_events(intake_id,actor,event) VALUES(f.intake_id,auth.uid(),'FORM_READY');
  RETURN true;
 END $$;
-CREATE FUNCTION public.avofis_offer_message(p_code text,p_kind text,p_body text) RETURNS boolean
+CREATE FUNCTION public.avofis_offer_message(p_code text,p_body text) RETURNS boolean
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$
 DECLARE f avofis_intake_private.offer_flow%ROWTYPE;
 BEGIN
- IF NOT avofis_intake_private.password_session() OR p_kind NOT IN ('PRICE','INSTALLMENTS','QUESTION') OR coalesce(length(btrim(p_body)),0) NOT BETWEEN 3 AND 2000 THEN RETURN false;END IF;
+ IF NOT avofis_intake_private.password_session() OR coalesce(length(btrim(p_body)),0) NOT BETWEEN 3 AND 2000 THEN RETURN false;END IF;
  SELECT * INTO f FROM avofis_intake_private.offer_flow WHERE owner_id=auth.uid() AND user_code=p_code AND phase IN ('OFFERED','FORM_READY') FOR UPDATE;
  IF NOT FOUND OR (SELECT count(*) FROM avofis_intake_private.offer_messages WHERE intake_id=f.intake_id AND sender='CUSTOMER' AND created_at>clock_timestamp()-interval '24 hours')>=20 THEN RETURN false;END IF;
- INSERT INTO avofis_intake_private.offer_messages(intake_id,sender,actor,kind,body) VALUES(f.intake_id,'CUSTOMER',auth.uid(),p_kind,btrim(p_body));
+ INSERT INTO avofis_intake_private.offer_messages(intake_id,sender,actor,kind,body) VALUES(f.intake_id,'CUSTOMER',auth.uid(),'MESSAGE',btrim(p_body));
  RETURN true;
 END $$;
 CREATE FUNCTION public.avofis_offer_admin_read(p_id uuid) RETURNS jsonb
@@ -177,6 +177,6 @@ BEGIN
  UPDATE avofis_intake_private.offer_notices SET status='PROVIDER_ACCEPTED',provider_id=p_provider,lease=NULL,lease_until=NULL WHERE id=p_id AND lease=p_lease AND status='SENDING';RETURN FOUND;
 END $$;
 REVOKE ALL ON FUNCTION avofis_intake_private.offer_notice(uuid,text,text,text,text),avofis_intake_private.offer_welcome(),avofis_intake_private.password_session(),avofis_intake_private.complete_test_payment(uuid,integer,integer,text) FROM PUBLIC,anon,authenticated;
-REVOKE ALL ON FUNCTION public.avofis_offer_decide(uuid,integer,boolean,text,integer,jsonb),public.avofis_my_offer_status(),public.avofis_offer_open(text,text),public.avofis_offer_form(text,integer,jsonb),public.avofis_offer_message(text,text,text),public.avofis_offer_admin_read(uuid),public.avofis_offer_admin_reply(uuid,text),public.avofis_offer_notice_lease(uuid),public.avofis_offer_notice_complete(uuid,uuid,text) FROM PUBLIC,anon,authenticated;
-GRANT EXECUTE ON FUNCTION public.avofis_offer_decide(uuid,integer,boolean,text,integer,jsonb),public.avofis_my_offer_status(),public.avofis_offer_open(text,text),public.avofis_offer_form(text,integer,jsonb),public.avofis_offer_message(text,text,text),public.avofis_offer_admin_read(uuid),public.avofis_offer_admin_reply(uuid,text) TO authenticated;
+REVOKE ALL ON FUNCTION public.avofis_offer_decide(uuid,integer,boolean,text,integer,jsonb),public.avofis_my_offer_status(),public.avofis_offer_open(text,text),public.avofis_offer_form(text,integer,jsonb),public.avofis_offer_message(text,text),public.avofis_offer_admin_read(uuid),public.avofis_offer_admin_reply(uuid,text),public.avofis_offer_notice_lease(uuid),public.avofis_offer_notice_complete(uuid,uuid,text) FROM PUBLIC,anon,authenticated;
+GRANT EXECUTE ON FUNCTION public.avofis_offer_decide(uuid,integer,boolean,text,integer,jsonb),public.avofis_my_offer_status(),public.avofis_offer_open(text,text),public.avofis_offer_form(text,integer,jsonb),public.avofis_offer_message(text,text),public.avofis_offer_admin_read(uuid),public.avofis_offer_admin_reply(uuid,text) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.avofis_offer_notice_lease(uuid),public.avofis_offer_notice_complete(uuid,uuid,text) TO service_role;

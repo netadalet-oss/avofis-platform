@@ -17,7 +17,7 @@ SELECT public.check_true(public.avofis_offer_open(current_setting('fixture.offer
 SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000002","aal":"aal1","is_anonymous":false,"amr":[{"method":"password"}]}',false);
 SELECT public.check_true(public.avofis_offer_open(current_setting('fixture.offer_code'),NULL)->>'phase'='OFFERED','owner with password and code opens offer');
 SELECT public.check_true(public.avofis_offer_open(current_setting('fixture.offer_code'),NULL)->>'test_number' IS NULL,'no number before payment');
-SELECT public.check_true(public.avofis_offer_message(current_setting('fixture.offer_code'),'INSTALLMENTS','Request installment terms'),'prepayment message');
+SELECT public.check_true(public.avofis_offer_message(current_setting('fixture.offer_code'),'Fixture additional message'),'unclassified additional message');
 SELECT public.check_true(public.avofis_offer_form(current_setting('fixture.offer_code'),1,'["Fixture name","Fixture answer"]'),'form accepted without message reply');
 SELECT public.expect_denied($q$SELECT avofis_intake_private.complete_test_payment('00000000-0000-4000-8000-000000000099',1,1234,'fixture_test_receipt_12345')$q$,'customer cannot confirm test payment');
 RESET ROLE;
