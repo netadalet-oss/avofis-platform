@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {resendAdapter} from './notice-resend.mjs';
+import {createNoticeWorker} from './notice-worker.mjs';
+const id='00000000-0000-4000-8000-000000000033';
+const msg={to:'fixture@example.invalid',subject:'AVOfis welcome',text:'Synthetic message',idempotencyKey:'avofis-offer-'+id};
+test('disabled by default; no key or fetch required',()=>assert.equal(resendAdapter({fetchImpl:()=>assert.fail()}),null));
+test('requires sender on approved AVOfis domain and configured key',()=>{assert.throws(()=>resendAdapter({enabled:true,key:'re_fixture',from:'someone@example.invalid'}));assert.throws(()=>resendAdapter({enabled:true,from:'notice@avofis.com'}));});
+test('fixed TLS endpoint, no redirects and stable idempotency key',async()=>{let calls=0;const send=resendAdapter({enabled:true,key:'re_fixture',from:'notice@avofis.com',fetchImpl:async(url,opts)=>{calls++;assert.equal(url,'https://api.resend.com/emails');assert.equal(opts.redirect,'error');assert.equal(opts.headers['Idempotency-Key'],msg.idempotencyKey);assert.deepEqual(JSON.parse(opts.body),{from:'notice@avofis.com',to:[msg.to],subject:msg.subject,text:msg.text});return Response.json({id:'fixture-email-id'});}});assert.deepEqual(await send(msg),{id:'fixture-email-id'});assert.equal(calls,1);});
+test('provider rejection and missing response ID fail without success claim',async()=>{for(const fetchImpl of [async()=>new Response('{}',{status:429}),async()=>Response.json({})]){const send=resendAdapter({enabled:true,key:'re_fixture',from:'notice@avofis.com',fetchImpl});await assert.rejects(send(msg));}});
+test('worker records accepted only after response ID; no delivery assertion',async()=>{let n=0;const send=resendAdapter({enabled:true,key:'re_fixture',from:'notice@avofis.com',fetchImpl:async()=>Response.json({id:'fixture-email-id'})});const run=createNoticeWorker({enabled:'true',rpc:async(method,params)=>{n++;if(method.endsWith('_lease'))return [{job_id:id,channel:'email',recipient:msg.to,subject:msg.subject,body:msg.text}];assert.equal(params.p_provider,'fixture-email-id');return true;},providers:{email:send}});assert.deepEqual(await run(),{status:'provider_accepted',channel:'email'});assert.equal(n,2);});
