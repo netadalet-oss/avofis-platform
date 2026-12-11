@@ -1,0 +1,19 @@
+name: AVOfis offer notice worker acceptance
+on:
+  push:
+    branches:
+      - work/avofis-menu-activation-20261211
+    paths:
+      - 'larenlex-2026/recovery/offer-payment-flow-20261211/notice-*.mjs'
+      - '.github/workflows/avofis-offer-notice.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  worker:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: node --test larenlex-2026/recovery/offer-payment-flow-20261211/notice-worker.test.mjs
