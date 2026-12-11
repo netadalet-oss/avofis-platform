@@ -36,3 +36,39 @@ jobs:
           for file in larenlex-2026/recovery/sandbox-offer-fulfillment-20261211/fixture.sql larenlex-2026/recovery/stripe-checkout-20261210/schema.sql larenlex-2026/recovery/stripe-checkout-20261210/restricted-runtime-grants.sql larenlex-2026/recovery/sandbox-offer-fulfillment-20261211/migration.sql larenlex-2026/recovery/sandbox-offer-fulfillment-20261211/acceptance.sql; do
             docker exec -i "$PG_CONTAINER" psql -U postgres -d offer_payment_ci -v ON_ERROR_STOP=1 < "$file"
           done
+  http:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17.6
+        env:
+          POSTGRES_PASSWORD: local_ci_only
+          POSTGRES_DB: offer_payment_ci
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Real local HTTP, restricted PostgreSQL, SDK signed test webhook and mock provider
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+          PG_PORT: ${{ job.services.postgres.ports[5432] }}
+        run: |
+          set -euo pipefail
+          docker exec "$PG_CONTAINER" psql -U postgres -d offer_payment_ci -v ON_ERROR_STOP=1 -c "CREATE ROLE llx_payment_runtime LOGIN PASSWORD 'runtime_ci_only' NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS"
+          mkdir -p "$RUNNER_TEMP/offer-http"
+          cp larenlex-2026/recovery/stripe-checkout-20261210/{package.json,schema.sql,restricted-runtime-grants.sql,service.mjs,http.mjs} "$RUNNER_TEMP/offer-http/"
+          cp larenlex-2026/recovery/sandbox-offer-fulfillment-20261211/migration.sql "$RUNNER_TEMP/offer-http/offer-fulfillment.sql"
+          cp larenlex-2026/recovery/sandbox-offer-fulfillment-20261211/http-e2e.test.mjs "$RUNNER_TEMP/offer-http/"
+          cd "$RUNNER_TEMP/offer-http"
+          npm install --ignore-scripts --no-audit --no-fund
+          export LLX_HTTP_TEST_DB="postgresql://postgres:local_ci_only@127.0.0.1:$PG_PORT/offer_payment_ci"
+          export LLX_HTTP_RUNTIME_DB="postgresql://llx_payment_runtime:runtime_ci_only@127.0.0.1:$PG_PORT/offer_payment_ci"
+          node --test http-e2e.test.mjs

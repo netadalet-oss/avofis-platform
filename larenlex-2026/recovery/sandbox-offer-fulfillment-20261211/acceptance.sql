@@ -9,19 +9,26 @@ SELECT public.expect_denied($q$INSERT INTO llx_payment_sandbox.test_cases(order_
 SELECT public.assert_true(llx_payment_sandbox.read_test_case('00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000002') IS NULL,'unpaid order has no number');
 UPDATE llx_payment_sandbox.orders SET status='PENDING',stripe_session_id='cs_test_fixture',checkout_params='{"client_reference_id":"00000000-0000-4000-8000-000000000001","metadata":{"llx_order_id":"00000000-0000-4000-8000-000000000001"}}',started_at=now() WHERE id='00000000-0000-4000-8000-000000000001';
 INSERT INTO llx_payment_sandbox.events(event_id,order_id) VALUES('evt_pending_fixture','00000000-0000-4000-8000-000000000001');
+SELECT public.assert_true(llx_payment_sandbox.fulfill_test_case('00000000-0000-4000-8000-000000000001','evt_pending_fixture','cs_test_fixture') IS NULL,'pending order cannot fulfill');
 SELECT public.assert_true(llx_payment_sandbox.read_test_case('00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000002') IS NULL,'pending webhook cannot issue number');
 UPDATE llx_payment_sandbox.orders SET status='PAID',stripe_session_id='cs_live_fixture' WHERE id='00000000-0000-4000-8000-000000000001';
-SELECT public.expect_denied($q$INSERT INTO llx_payment_sandbox.events(event_id,order_id) VALUES('evt_live_fixture','00000000-0000-4000-8000-000000000001')$q$,'live session rejected');
+INSERT INTO llx_payment_sandbox.events(event_id,order_id) VALUES('evt_live_fixture','00000000-0000-4000-8000-000000000001');
+SELECT public.expect_denied($q$SELECT llx_payment_sandbox.fulfill_test_case('00000000-0000-4000-8000-000000000001','evt_live_fixture','cs_live_fixture')$q$,'live session rejected');
 UPDATE llx_payment_sandbox.orders SET stripe_session_id='cs_test_fixture' WHERE id='00000000-0000-4000-8000-000000000001';
 SELECT public.assert_true(llx_payment_sandbox.read_test_case('00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000002') IS NULL,'paid status alone cannot issue number');
+SELECT public.expect_denied($q$SELECT llx_payment_sandbox.fulfill_test_case('00000000-0000-4000-8000-000000000001','evt_missing','cs_test_fixture')$q$,'missing event rejected');
 INSERT INTO llx_payment_sandbox.events(event_id,order_id) VALUES('evt_paid_fixture','00000000-0000-4000-8000-000000000001');
+SELECT public.assert_true(llx_payment_sandbox.read_test_case('00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000002') IS NULL,'event alone does not issue number');
+SELECT llx_payment_sandbox.fulfill_test_case('00000000-0000-4000-8000-000000000001','evt_paid_fixture','cs_test_fixture');
 SELECT llx_payment_sandbox.read_test_case('00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000002') AS case_number \gset
 SELECT public.assert_true(:'case_number' ~ '^TEST-[0-9A-F]{24}$','paid sandbox event produces test number');
 SELECT public.assert_true(llx_payment_sandbox.read_test_case('00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000003') IS NULL,'other owner cannot read number');
 INSERT INTO llx_payment_sandbox.events(event_id,order_id) VALUES('evt_second_fixture','00000000-0000-4000-8000-000000000001');
+SELECT llx_payment_sandbox.fulfill_test_case('00000000-0000-4000-8000-000000000001','evt_second_fixture','cs_test_fixture');
 SELECT public.assert_true(llx_payment_sandbox.read_test_case('00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000002')=:'case_number','subsequent event preserves original test number');
 UPDATE llx_payment_sandbox.orders SET status='PAID',stripe_session_id='cs_test_unlinked',checkout_params='{"client_reference_id":"00000000-0000-4000-8000-000000000005","metadata":{"llx_order_id":"00000000-0000-4000-8000-000000000005"}}',started_at=now() WHERE id='00000000-0000-4000-8000-000000000005';
 INSERT INTO llx_payment_sandbox.events(event_id,order_id) VALUES('evt_unlinked_fixture','00000000-0000-4000-8000-000000000005');
+SELECT public.assert_true(llx_payment_sandbox.fulfill_test_case('00000000-0000-4000-8000-000000000005','evt_unlinked_fixture','cs_test_unlinked') IS NULL,'unlinked event cannot fulfill');
 SELECT public.assert_true(llx_payment_sandbox.read_test_case('00000000-0000-4000-8000-000000000005','00000000-0000-4000-8000-000000000002') IS NULL,'unlinked historical provider event cannot create case');
 RESET ROLE;
 SELECT public.assert_true((SELECT count(*) FROM llx_payment_sandbox.test_cases)=1,'exactly one test case');

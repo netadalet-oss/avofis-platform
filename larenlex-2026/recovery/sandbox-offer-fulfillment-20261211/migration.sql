@@ -30,30 +30,31 @@ BEGIN
  RETURN NEW;
 END $fn$;
 CREATE TRIGGER llx_guard_offer_link BEFORE INSERT ON llx_payment_sandbox.offer_links FOR EACH ROW EXECUTE FUNCTION llx_payment_sandbox.guard_offer_link();
-CREATE FUNCTION llx_payment_sandbox.fulfill_test_case() RETURNS trigger
+CREATE FUNCTION llx_payment_sandbox.fulfill_test_case(p_order uuid,p_event text,p_session text) RETURNS text
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $fn$
-DECLARE o llx_payment_sandbox.orders%ROWTYPE; l llx_payment_sandbox.offer_links%ROWTYPE;
+DECLARE o llx_payment_sandbox.orders%ROWTYPE; l llx_payment_sandbox.offer_links%ROWTYPE; n text;
 BEGIN
- SELECT * INTO l FROM llx_payment_sandbox.offer_links WHERE order_id=NEW.order_id;
- IF NOT FOUND THEN RETURN NEW; END IF;
- SELECT * INTO o FROM llx_payment_sandbox.orders WHERE id=NEW.order_id FOR UPDATE;
+ SELECT * INTO l FROM llx_payment_sandbox.offer_links WHERE order_id=p_order;
+ IF NOT FOUND THEN RETURN NULL; END IF;
+ SELECT * INTO o FROM llx_payment_sandbox.orders WHERE id=p_order FOR UPDATE;
  IF NOT FOUND OR o.owner_id<>l.owner_id OR o.amount_cents<>l.amount_cents OR o.currency<>l.currency THEN RAISE EXCEPTION 'bound order mismatch'; END IF;
- IF o.status<>'PAID' THEN RETURN NEW; END IF;
- IF o.stripe_session_id IS NULL OR left(o.stripe_session_id,8)<>'cs_test_' OR o.checkout_params IS NULL OR o.started_at IS NULL
+ IF o.status<>'PAID' THEN RETURN NULL; END IF;
+ IF p_session IS NULL OR left(p_session,8)<>'cs_test_' OR o.stripe_session_id IS DISTINCT FROM p_session OR o.checkout_params IS NULL OR o.started_at IS NULL
  OR o.checkout_params->>'client_reference_id' IS DISTINCT FROM o.id::text
  OR o.checkout_params->'metadata'->>'llx_order_id' IS DISTINCT FROM o.id::text
- OR NEW.event_id !~ '^evt_[A-Za-z0-9_]+$' THEN RAISE EXCEPTION 'verified sandbox order required'; END IF;
+ OR p_event IS NULL OR p_event !~ '^evt_[A-Za-z0-9_]+$'
+ OR NOT EXISTS(SELECT 1 FROM llx_payment_sandbox.events WHERE event_id=p_event AND order_id=p_order) THEN RAISE EXCEPTION 'verified sandbox order required'; END IF;
  INSERT INTO llx_payment_sandbox.test_cases(order_id,event_id,test_number)
- VALUES(o.id,NEW.event_id,'TEST-'||upper(substr(replace(gen_random_uuid()::text,'-',''),1,24)))
+ VALUES(o.id,p_event,'TEST-'||upper(substr(replace(gen_random_uuid()::text,'-',''),1,24)))
  ON CONFLICT(order_id) DO NOTHING;
- RETURN NEW;
+ SELECT test_number INTO n FROM llx_payment_sandbox.test_cases WHERE order_id=o.id;
+ RETURN n;
 END $fn$;
-CREATE TRIGGER llx_fulfill_test_case AFTER INSERT ON llx_payment_sandbox.events FOR EACH ROW EXECUTE FUNCTION llx_payment_sandbox.fulfill_test_case();
 CREATE FUNCTION llx_payment_sandbox.read_test_case(p_order uuid,p_owner uuid) RETURNS text
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path=pg_catalog AS $fn$
  SELECT c.test_number FROM llx_payment_sandbox.test_cases c
  JOIN llx_payment_sandbox.offer_links l ON l.order_id=c.order_id
  WHERE c.order_id=p_order AND l.owner_id=p_owner
 $fn$;
-REVOKE ALL ON FUNCTION llx_payment_sandbox.guard_offer_link(),llx_payment_sandbox.fulfill_test_case(),llx_payment_sandbox.read_test_case(uuid,uuid) FROM PUBLIC,llx_payment_runtime;
-GRANT EXECUTE ON FUNCTION llx_payment_sandbox.read_test_case(uuid,uuid) TO llx_payment_runtime;
+REVOKE ALL ON FUNCTION llx_payment_sandbox.guard_offer_link(),llx_payment_sandbox.fulfill_test_case(uuid,text,text),llx_payment_sandbox.read_test_case(uuid,uuid) FROM PUBLIC,llx_payment_runtime;
+GRANT EXECUTE ON FUNCTION llx_payment_sandbox.read_test_case(uuid,uuid),llx_payment_sandbox.fulfill_test_case(uuid,text,text) TO llx_payment_runtime;

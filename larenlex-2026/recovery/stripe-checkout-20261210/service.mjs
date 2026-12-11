@@ -8,7 +8,7 @@ const fail=code=>{throw new PaymentError(code);};
 function requireOwner(principal,id){if(!principal||principal.verified!==true||principal.anonymous===true||!UUID.test(principal.subject)||!UUID.test(id))fail('DENIED');return principal.subject;}
 function safeUrl(s){if(typeof s!=='string')return null;try{const u=new URL(s);return u.protocol==='https:'&&u.hostname==='checkout.stripe.com'&&!u.username&&!u.password?s:null;}catch{return null;}}
 function view(row){return {id:row.id,status:row.status,amountCents:row.amount_cents,currency:row.currency,checkoutUrl:row.status==='OPEN'?safeUrl(row.stripe_url):null};}
-export function createPaymentService({pool,stripe,webhookSecret,origin,mode}){
+export function createPaymentService({pool,stripe,webhookSecret,origin,mode,testCasesEnabled=false}){
  if(mode!=='sandbox'||typeof webhookSecret!=='string'||!webhookSecret.startsWith('whsec_')||origin!=='https://avofis.com')fail('SANDBOX_CONFIGURATION_REQUIRED');
  async function tx(fn){const c=await pool.connect();try{await c.query('BEGIN');const value=await fn(c);await c.query('COMMIT');return value;}catch(e){await c.query('ROLLBACK');throw e;}finally{c.release();}}
  async function lock(c,id){const r=await c.query('SELECT * FROM '+S+'.orders WHERE id=$1 FOR UPDATE',[id]);if(r.rowCount!==1)fail('NOT_FOUND');return r.rows[0];}
@@ -32,7 +32,7 @@ export function createPaymentService({pool,stripe,webhookSecret,origin,mode}){
    if(status==='OPEN'&&!url)fail('INVALID_CHECKOUT_URL');
    const r=await c.query('UPDATE '+S+'.orders SET status=$2,stripe_session_id=$3,stripe_url=$4 WHERE id=$1 RETURNING *',[row.id,status,s.id,url]);return r.rows[0];
  }
- async function get(principal,id){const subject=requireOwner(principal,id);return tx(async c=>{const row=await lock(c,id);owned(row,subject);return view(row);});}
+ async function get(principal,id){const subject=requireOwner(principal,id);return tx(async c=>{const row=await lock(c,id);owned(row,subject);const result=view(row);if(testCasesEnabled===true){result.testCaseNumber=(await c.query('SELECT '+S+'.read_test_case($1,$2) AS number',[id,subject])).rows[0]?.number??null;}return result;});}
  async function start(principal,id){
    const subject=requireOwner(principal,id);
    // Persist exact operation parameters BEFORE any provider request. Never take amounts from browser JSON.
@@ -84,6 +84,11 @@ export function createPaymentService({pool,stripe,webhookSecret,origin,mode}){
      const current=await stripe.checkout.sessions.retrieve(obj.id);
      const updated=await persist(c,row,current);
      await c.query('INSERT INTO '+S+'.events(event_id,order_id) VALUES($1,$2)',[event.id,id]);
+     // The verified SDK signature, exact order binding and fresh provider readback all passed above.
+     // A delayed unpaid event after a recovered PAID state must not fulfill a new test case.
+     if(testCasesEnabled===true&&['checkout.session.completed','checkout.session.async_payment_succeeded'].includes(event.type)&&current.status==='complete'&&current.payment_status==='paid'&&updated.status==='PAID'){
+       await c.query('SELECT '+S+'.fulfill_test_case($1,$2,$3)',[row.id,event.id,current.id]);
+     }
      return {processed:true,status:updated.status};
    });
  }

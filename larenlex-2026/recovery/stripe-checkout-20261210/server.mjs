@@ -24,7 +24,9 @@ async function main(){
    if((await pool.query("SELECT to_regclass('llx_payment_sandbox.eligible_identity') IS NOT NULL AS ready")).rows[0]?.ready!==true)throw Error('IDENTITY_SCHEMA_REQUIRED');
   }else if(env.LLX_AUTH_PROVIDER==='supabase')verifyBearer=sandboxAuth({baseUrl:env.LLX_SANDBOX_AUTH_URL,publicKey:env.LLX_SANDBOX_AUTH_PUBLISHABLE_KEY});
   else throw Error('EXPLICIT_SANDBOX_IDENTITY_REQUIRED');
-  const service=createPaymentService({pool,stripe,webhookSecret:env.STRIPE_WEBHOOK_SECRET,origin:'https://avofis.com',mode:'sandbox'});
+  const testCasesEnabled=env.LLX_TEST_CASES_ENABLED==='true';
+  if(testCasesEnabled&&(await pool.query("SELECT to_regprocedure('llx_payment_sandbox.fulfill_test_case(uuid,text,text)') IS NOT NULL AND to_regprocedure('llx_payment_sandbox.read_test_case(uuid,uuid)') IS NOT NULL AS ready")).rows[0]?.ready!==true)throw Error('TEST_CASE_SCHEMA_REQUIRED');
+  const service=createPaymentService({pool,stripe,webhookSecret:env.STRIPE_WEBHOOK_SECRET,origin:'https://avofis.com',mode:'sandbox',testCasesEnabled});
   const server=createPaymentHttpServer({service,verifyBearer,checkoutEnabled:env.LLX_SYNTHETIC_CHECKOUT_ENABLED==='true'});
   const port=Number(env.PORT||8080);if(!Number.isInteger(port)||port<1||port>65535)throw Error('INVALID_PORT');
   server.listen(port,'0.0.0.0',()=>console.log('LarenLex isolated sandbox HTTP adapter started'));
