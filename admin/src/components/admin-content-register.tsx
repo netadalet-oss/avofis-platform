@@ -14,14 +14,14 @@ const configs:Record<Table,{label:string;columns:string;fields:Field[]}>={
 };
 export function AdminContentRegister({table}:{table:Table}){
  const c=configs[table];
- const [rows,setRows]=useState<RecordRow[]>([]),[busy,setBusy]=useState(true),[error,setError]=useState(""),[status,setStatus]=useState(""),[edit,setEdit]=useState<string|null>(null),[draft,setDraft]=useState<Record<string,string>>({}),[page,setPage]=useState(0),[more,setMore]=useState(false),[reload,setReload]=useState(0);
+ const [rows,setRows]=useState<RecordRow[]>([]),[busy,setBusy]=useState(true),[error,setError]=useState(""),[status,setStatus]=useState(""),[edit,setEdit]=useState<string|null>(null),[draft,setDraft]=useState<Record<string,string>>({}),[original,setOriginal]=useState<RecordRow|null>(null),[page,setPage]=useState(0),[more,setMore]=useState(false),[reload,setReload]=useState(0);
  useEffect(()=>{let active=true;setBusy(true);setError("");setRows([]);(async()=>{
   try{if((await readAdminAccess()).state!=="ready")throw Error("ACCESS");
    const {data,error}=await supabase.from(table).select(c.columns).order("created_at",{ascending:false,nullsFirst:false}).order("id").range(page*25,page*25+25);
    if(error||!data)throw Error("READ");if(active){setRows((data as unknown as RecordRow[]).slice(0,25));setMore(data.length>25);}
   }catch{if(active)setError("Kayıtlar doğrulanamadı. Oturum veya yetkiyi kontrol edin.");}finally{if(active)setBusy(false);}
  })();return()=>{active=false;};},[table,c,page,reload]);
- function start(row?:RecordRow){setEdit(row?row.id:"new");setDraft(Object.fromEntries(c.fields.map(f=>[f.key,row?.[f.key]??f.options?.[0]??""])));setStatus("");setError("");}
+ function start(row?:RecordRow){setOriginal(row?{...row}:null);setEdit(row?row.id:"new");setDraft(Object.fromEntries(c.fields.map(f=>[f.key,row?.[f.key]??f.options?.[0]??""])));setStatus("");setError("");}
  async function save(){
   if(!edit||busy)return;const value:Record<string,string>={};
   for(const f of c.fields){const v=(draft[f.key]??"").trim();if(v.length<f.min||v.length>f.max||(f.options&&!f.options.includes(v))){setError(f.label+" geçerli değil.");return;}value[f.key]=v;}
@@ -30,10 +30,11 @@ export function AdminContentRegister({table}:{table:Table}){
   try{
    if((await readAdminAccess()).state!=="ready")throw Error("ACCESS");
    if(edit==="new"&&table==="topics"){const {data:{user},error}=await supabase.auth.getUser();if(error||!user)throw Error("ACCESS");value.created_by=user.id;}
-   const q=edit==="new"?supabase.from(table).insert(value):supabase.from(table).update(value).eq("id",edit);
+   let q=edit==="new"?supabase.from(table).insert(value):supabase.from(table).update(value).eq("id",edit);
+   if(edit!=="new"){if(!original||original.id!==edit)throw Error("STALE");for(const f of c.fields){const old=original[f.key];q=old==null?q.is(f.key,null):q.eq(f.key,old);}}
    const {data,error}=await q.select("id").single();if(error||!data?.id)throw Error("SAVE");
-   setEdit(null);setDraft({});setStatus("İç kayıt kaydedildi. Kamuya yayın yapılmadı.");setPage(0);setReload(n=>n+1);
-  }catch{setError("Kaydetme doğrulanamadı. Yenilemeden tekrar kayıt oluşturmayın.");}finally{setBusy(false);}
+   setEdit(null);setOriginal(null);setDraft({});setStatus("İç kayıt kaydedildi. Kamuya yayın yapılmadı.");setPage(0);setReload(n=>n+1);
+  }catch{setError("Kaydetme doğrulanamadı veya kayıt başka oturumda değişti. Vazgeçip yenileyin; kaydı kontrol etmeden tekrar oluşturmayın.");}finally{setBusy(false);}
  }
  return <article className="panel p-5 space-y-4"><h2 className="font-semibold text-xl">{c.label}</h2><p className="text-sm text-slate-400">Yalnız MFA doğrulamalı yönetici erişimi. Kamuya yayın, dosya yükleme ve silme kapalıdır.</p>
  {c.fields.length>0&&<button type="button" className="rounded border p-2" disabled={busy||edit!==null} onClick={()=>start()}>Yeni iç kayıt</button>}

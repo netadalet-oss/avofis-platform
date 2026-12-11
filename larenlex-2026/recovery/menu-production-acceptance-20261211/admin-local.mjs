@@ -25,13 +25,25 @@ try{
   const ctx=await browser.newContext({viewport:{width:1440,height:900}});
   const token=enc({alg:"HS256",typ:"JWT"})+"."+enc({sub:uid,aud:"authenticated",role:"authenticated",email,iss:"https://akigckpsktdxudumiwvm.supabase.co/auth/v1",session_id:"00000000-0000-4000-8000-000000000035",is_anonymous:false,aal,amr:[{method:"password",timestamp:now},...(aal==="aal2"?[{method:"totp",timestamp:now}]:[])],exp:now+3600,iat:now})+"."+Buffer.alloc(32,7).toString("base64url");
   await ctx.addInitScript(({token,user,now})=>{localStorage.setItem("sb-akigckpsktdxudumiwvm-auth-token",JSON.stringify({access_token:token,refresh_token:"synthetic-no-real-token",token_type:"bearer",expires_at:now+3600,expires_in:3600,user}));},{token,user,now});
+  const records={jobs:[],topics:[],media_assets:[]};let writes=0;
   await ctx.route("https://*.supabase.co/**",async route=>{
-   const req=route.request(),u=new URL(req.url()),cors={"Access-Control-Allow-Origin":host,"Access-Control-Allow-Headers":req.headers()["access-control-request-headers"]||"apikey,authorization,content-type,accept,x-client-info,prefer,range,x-supabase-api-version","Access-Control-Allow-Methods":"GET,HEAD,POST,OPTIONS","Access-Control-Expose-Headers":"content-range"}; console.log("fixture",req.method(),u.pathname);
+   const req=route.request(),u=new URL(req.url()),cors={"Access-Control-Allow-Origin":host,"Access-Control-Allow-Headers":req.headers()["access-control-request-headers"]||"apikey,authorization,content-type,accept,x-client-info,prefer,range,x-supabase-api-version","Access-Control-Allow-Methods":"GET,HEAD,POST,PATCH,OPTIONS","Access-Control-Expose-Headers":"content-range"}; console.log("fixture",req.method(),u.pathname);
    if(req.method()==="OPTIONS")return route.fulfill({status:204,headers:cors});
    const json=data=>route.fulfill({status:200,headers:cors,contentType:"application/json",body:JSON.stringify(data)});
    if(u.pathname==="/auth/v1/user")return json(user);
    if(u.pathname==="/rest/v1/profiles"&&req.method()==="GET")return json([{id:uid,role}]);
    if(req.method()==="HEAD")return route.fulfill({status:200,headers:{...cors,"content-range":"*/0"},body:""});
+   const table=u.pathname.split("/").pop();
+   if(Object.hasOwn(records,table)){
+    if(req.method()==="GET")return json(records[table]);
+    if(req.method()==="POST"||req.method()==="PATCH"){
+     assert.equal(role,"admin");assert.equal(aal,"aal2");const body=req.postDataJSON();
+     assert(!("id" in body));assert(!("office_id" in body));
+     if(req.method()==="POST"){const row={id:"00000000-0000-4000-8000-0000000000"+String(++writes).padStart(2,"0"),created_at:"2026-01-01T00:00:00Z",...body};records[table].push(row);return json(row);}
+     assert(u.searchParams.get("id")?.startsWith("eq."));const row=records[table].find(x=>"eq."+x.id===u.searchParams.get("id"));assert(row);
+     for(const [k,v] of Object.entries(body)){assert.equal(u.searchParams.get(k),"eq."+row[k]);row[k]=v;}writes++;return json(row);
+    }
+   }
    if(req.method()==="GET"&&u.pathname.startsWith("/rest/v1/"))return json([]);
    if(req.method()==="POST"&&u.pathname==="/rest/v1/rpc/avofis_guest_admin_list")return json([]);
    return route.abort();
@@ -44,6 +56,13 @@ try{
    const sections=["users","roles","media","forum","statutes","careers","notifications","analytics","menus"];
    for(const id of sections){await p.goto(host+"/"+id,{waitUntil:"domcontentloaded"});const link=p.getByRole("link",{name:"İlgili hazırlık bilgilerini aç ve kaydet"});await link.waitFor();assert.equal(await link.getAttribute("href"),"/settings#admin_"+id);}
    console.log("Nine admin sections rendered with synthetic AAL2 identity");
+   await p.goto(host+"/careers");const jobs=p.getByRole("article").filter({has:p.getByRole("heading",{name:"İç ilan kayıtları"})});
+   await jobs.getByRole("button",{name:"Yeni iç kayıt"}).click();await jobs.getByLabel("İlan başlığı").fill("Synthetic vacancy");await jobs.getByLabel("Açıklama").fill("Synthetic description, not a real vacancy");await jobs.getByRole("button",{name:"Kaydet",exact:true}).click();
+   await jobs.getByText("İç kayıt kaydedildi. Kamuya yayın yapılmadı.").waitFor();await jobs.getByText("Synthetic vacancy",{exact:true}).waitFor();await jobs.getByRole("button",{name:"Düzenle",exact:true}).click();await jobs.getByLabel("İlan başlığı").fill("Edited synthetic vacancy");await jobs.getByRole("button",{name:"Kaydet",exact:true}).click();await jobs.getByText("Edited synthetic vacancy",{exact:true}).waitFor();
+   await p.goto(host+"/forum");const topics=p.getByRole("article").filter({has:p.getByRole("heading",{name:"Forum konu kayıtları"})});await topics.getByRole("button",{name:"Yeni iç kayıt"}).click();await topics.getByLabel("Konu başlığı").fill("Synthetic forum topic");await topics.getByRole("button",{name:"Kaydet",exact:true}).click();await topics.getByText("Synthetic forum topic",{exact:true}).waitFor();assert.equal(records.topics[0].created_by,uid);
+   await p.goto(host+"/media");const media=p.getByRole("article").filter({has:p.getByRole("heading",{name:"Medya referansları"})});await media.getByRole("button",{name:"Yeni iç kayıt"}).click();await media.getByLabel("Dosya adı").fill("Synthetic reference");await media.getByLabel("Gizli bilgi içermeyen HTTPS adresi").fill("https://example.invalid/test.pdf");await media.getByRole("button",{name:"Kaydet",exact:true}).click();await media.getByText("Synthetic reference",{exact:true}).waitFor();assert.equal(writes,4);
+   await p.goto(host+"/audit");await p.getByLabel("Denetim alanı").selectOption("content");await p.getByText("Yönetim denetim izi",{exact:true}).waitFor();
+   console.log("PASS: internal job create/edit with optimistic guard, forum topic and media reference create; audit switch; mocked writes only");
   }
   await ctx.close();
  }
