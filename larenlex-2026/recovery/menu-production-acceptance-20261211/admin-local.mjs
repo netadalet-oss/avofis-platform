@@ -26,6 +26,8 @@ try{
   const token=enc({alg:"HS256",typ:"JWT"})+"."+enc({sub:uid,aud:"authenticated",role:"authenticated",email,iss:"https://akigckpsktdxudumiwvm.supabase.co/auth/v1",session_id:"00000000-0000-4000-8000-000000000035",is_anonymous:false,aal,amr:[{method:"password",timestamp:now},...(aal==="aal2"?[{method:"totp",timestamp:now}]:[])],exp:now+3600,iat:now})+"."+Buffer.alloc(32,7).toString("base64url");
   await ctx.addInitScript(({token,user,now})=>{localStorage.setItem("sb-akigckpsktdxudumiwvm-auth-token",JSON.stringify({access_token:token,refresh_token:"synthetic-no-real-token",token_type:"bearer",expires_at:now+3600,expires_in:3600,user}));},{token,user,now});
   const records={jobs:[],topics:[],media_assets:[]};let writes=0;
+  const rid="00000000-0000-4000-8000-000000000044",intake={id:rid,owner_id:"00000000-0000-4000-8000-000000000055",created_at:"2026-01-01T00:00:00Z",updated_at:"2026-01-01T00:00:00Z",module_code:"M04",country:"NL",service_reference:"",subject:"Synthetic offer request",request_text:"Synthetic request text",state:"RECEIVED",customer_message:"",revision:1};
+  let flow={phase:"RECEIVED",offer_version:0,user_code:null,amount_cents:null,decision:"",form_labels:[],form_answers:null,messages:[],notices:[]};
   await ctx.route("https://*.supabase.co/**",async route=>{
    const req=route.request(),u=new URL(req.url()),cors={"Access-Control-Allow-Origin":host,"Access-Control-Allow-Headers":req.headers()["access-control-request-headers"]||"apikey,authorization,content-type,accept,x-client-info,prefer,range,x-supabase-api-version","Access-Control-Allow-Methods":"GET,HEAD,POST,PATCH,OPTIONS","Access-Control-Expose-Headers":"content-range"}; console.log("fixture",req.method(),u.pathname);
    if(req.method()==="OPTIONS")return route.fulfill({status:204,headers:cors});
@@ -44,6 +46,11 @@ try{
      for(const [k,v] of Object.entries(body)){assert.equal(u.searchParams.get(k),"eq."+row[k]);row[k]=v;}writes++;return json(row);
     }
    }
+   if(u.pathname==="/rest/v1/avofis_intake"&&req.method()==="GET")return json(u.searchParams.has("id")?intake:[intake]);
+   if(u.pathname==="/rest/v1/avofis_intake_work"&&req.method()==="GET")return json([]);
+   if(u.pathname==="/rest/v1/rpc/avofis_offer_admin_read"){assert.equal(role,"admin");assert.equal(aal,"aal2");assert.equal(req.postDataJSON().p_id,rid);return json(flow);}
+   if(u.pathname==="/rest/v1/rpc/avofis_offer_decide"){assert.equal(role,"admin");assert.equal(aal,"aal2");const b=req.postDataJSON();assert.equal(b.p_id,rid);assert.equal(b.p_revision,1);assert.equal(b.p_reason,"Synthetic positive decision");assert.equal(b.p_amount,1234);assert.deepEqual(b.p_fields,["Fixture name","Fixture information"]);assert.equal(b.p_accept,true);flow={...flow,phase:"OFFERED",offer_version:1,user_code:"USR-"+"A".repeat(24),amount_cents:b.p_amount,decision:b.p_reason,form_labels:b.p_fields,messages:[{sender:"CUSTOMER",body:"Synthetic additional message",created_at:"2026-01-01T00:00:00Z"}],notices:[{event:"OFFER",channel:"email",status:"PENDING",created_at:"2026-01-01T00:00:00Z"}]};return json({phase:"OFFERED"});}
+   if(u.pathname==="/rest/v1/rpc/avofis_offer_admin_reply"){assert.equal(role,"admin");assert.equal(aal,"aal2");const b=req.postDataJSON();assert.equal(b.p_id,rid);assert.equal(b.p_body,"Synthetic reply");flow.messages.push({sender:"ADMIN",body:b.p_body,created_at:"2026-01-01T00:00:00Z"});return json(true);}
    if(req.method()==="GET"&&u.pathname.startsWith("/rest/v1/"))return json([]);
    if(req.method()==="POST"&&u.pathname==="/rest/v1/rpc/avofis_guest_admin_list")return json([]);
    return route.abort();
@@ -63,6 +70,11 @@ try{
    await p.goto(host+"/media");const media=p.getByRole("article").filter({has:p.getByRole("heading",{name:"Medya referansları"})});await media.getByRole("button",{name:"Yeni iç kayıt"}).click();await media.getByLabel("Dosya adı").fill("Synthetic reference");await media.getByLabel("Gizli bilgi içermeyen HTTPS adresi").fill("https://example.invalid/test.pdf");await media.getByRole("button",{name:"Kaydet",exact:true}).click();await media.getByText("İç kayıt kaydedildi. Kamuya yayın yapılmadı.").waitFor();await media.locator("strong").filter({hasText:"Synthetic reference"}).waitFor();assert.equal(writes,4);
    await p.goto(host+"/audit");await p.getByLabel("Denetim alanı").selectOption("content");await p.getByText("Yönetim denetim izi",{exact:true}).waitFor();
    console.log("PASS: internal job create/edit with optimistic guard, forum topic and media reference create; audit switch; mocked writes only");
+   p.on("dialog",d=>d.accept());await p.goto(host+"/cases");await p.getByRole("button",{name:"Synthetic offer request",exact:false}).click();await p.getByRole("heading",{name:"Ön değerlendirme, teklif ve müşteri iletişimi"}).waitFor();
+   await p.getByLabel("Kısa karar açıklaması veya ret gerekçesi").fill("Synthetic positive decision");await p.getByLabel("Toplam ücret teklifi (EUR)").fill("12.34");await p.getByLabel("Kişiye özel form alanları (her satır bir soru veya bilgi alanı)").fill("Fixture name\nFixture information");await p.getByRole("button",{name:"Olumlu değerlendirmeyi kaydet"}).click();
+   await p.getByText("Synthetic additional message",{exact:true}).waitFor();await p.getByText("Kullanıcı kodu: USR-"+"A".repeat(24),{exact:true}).waitFor();await p.getByText("OFFER · email · Gönderim bekliyor",{exact:true}).waitFor();
+   await p.getByLabel("Yanıt",{exact:true}).fill("Synthetic reply");await p.getByRole("button",{name:"Yanıt gönder",exact:true}).click();await p.getByText("Synthetic reply",{exact:true}).waitFor();assert.equal(await p.getByRole("button",{name:"Dosya erişim kodu oluştur"}).count(),0);
+   console.log("PASS: admin offer, personalized fields, uncategorized message reply and queued notification, no unpaid file issuance");
   }
   await ctx.close();
  }
