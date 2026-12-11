@@ -1,0 +1,48 @@
+name: AVOfis verified contact and approved file acceptance
+on:
+  push:
+    branches:
+      - work/avofis-menu-activation-20261211
+    paths:
+      - 'larenlex-2026/recovery/contact-access-20261211/**'
+      - '.github/workflows/avofis-contact-access.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sql:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:17.6
+        env:
+          POSTGRES_PASSWORD: local_ci_only
+          POSTGRES_DB: contact_ci
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Test original and new ownership and verification boundaries
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          for file in larenlex-2026/recovery/admin-mfa-20261210/fixture.sql larenlex-2026/recovery/admin-mfa-20261210/candidate-mfa.sql larenlex-2026/recovery/customer-intake-20261210/fixture-users.sql larenlex-2026/recovery/customer-intake-20261210/migration.sql larenlex-2026/recovery/customer-intake-20261210/acceptance.sql larenlex-2026/recovery/contact-access-20261211/fixture.sql larenlex-2026/recovery/contact-access-20261211/migration.sql larenlex-2026/recovery/contact-access-20261211/acceptance.sql; do
+            docker exec -i "$PG_CONTAINER" psql -U postgres -d contact_ci -v ON_ERROR_STOP=1 < "$file"
+          done
+  client:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          cd larenlex-2026/recovery/customer-intake-20261210/
+          node --check customer.mjs
+          node --test customer.test.mjs
