@@ -1,2 +1,4 @@
 # Public catalog activation
 Restore access to the 554 released service identifiers via a read-only public inventory, grouped into all 17 existing service groups. Link legacy home navigation and cross-border controls to the catalogue and exact service IDs to forms and existing authenticated preliminary intake. Original deployment sources are preserved via UID reuse; original workbench hash is checked before modifying generated output. No guest acceptance, forum posting, payment, contract, new permissions or data writes. Forum topic routes to an explicitly named information request, not a live forum. Preview and release acceptance must be separate.
+
+Preview dpl_9GvGV75HQRRMS1zyf2RHRLys7hXC passed desktop and mobile 17 groups / 554 services / 1108 links / 96 cross-border services / direct form selection in run 48744842339. Production candidate dpl_6tyCDmTdXCEkabAewmLPiZ7hGRTN created; verify READY, source identities and both aliases before release acceptance.
