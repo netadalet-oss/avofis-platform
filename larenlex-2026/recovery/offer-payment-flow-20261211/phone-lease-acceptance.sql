@@ -1,0 +1,38 @@
+SET ROLE service_role;
+SELECT public.check_true((SELECT count(*) FROM public.avofis_offer_phone_notice_lease('00000000-0000-4000-8000-000000000088','sms'))=0,'no consent no phone lease');
+RESET ROLE;
+SET ROLE authenticated;
+SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000003","aal":"aal1","is_anonymous":false}',false);
+SELECT public.check_true(public.avofis_phone_notice_preference('whatsapp'),'verified phone owner chooses WhatsApp');
+SELECT public.check_true(public.avofis_phone_notice_my_preference()='whatsapp','own preference read');
+SELECT public.expect_denied($q$SELECT * FROM public.avofis_offer_phone_notice_lease(gen_random_uuid(),'whatsapp')$q$,'customer cannot lease');
+RESET ROLE;
+SET ROLE service_role;
+SELECT public.check_true((SELECT count(*) FROM public.avofis_offer_phone_notice_lease('00000000-0000-4000-8000-000000000088','sms'))=0,'wrong channel cannot lease');
+SELECT job_id AS leased,channel AS leased_channel FROM public.avofis_offer_phone_notice_lease('00000000-0000-4000-8000-000000000088','whatsapp') \gset
+SELECT public.check_true(:'leased_channel'='whatsapp','selected channel lease');
+SELECT public.check_true(public.avofis_offer_phone_notice_recheck(:'leased','00000000-0000-4000-8000-000000000088'),'current preference recheck');
+RESET ROLE;
+SET ROLE authenticated;
+SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000003","aal":"aal1","is_anonymous":false}',false);
+SELECT public.check_true(public.avofis_phone_notice_preference('none'),'withdraw consent');
+RESET ROLE;
+SET ROLE service_role;
+SELECT public.check_true(NOT public.avofis_offer_phone_notice_recheck(:'leased','00000000-0000-4000-8000-000000000088'),'withdrawal blocks send');
+RESET ROLE;
+UPDATE avofis_intake_private.offer_notices SET lease_until=clock_timestamp()-interval '1 minute' WHERE id=:'leased';
+SET ROLE service_role;
+SELECT public.check_true((SELECT count(*) FROM public.avofis_offer_phone_notice_lease(gen_random_uuid(),'whatsapp'))=0,'no retry after ambiguous attempt');
+RESET ROLE;
+SELECT public.check_true((SELECT status='FAILED' AND attempts=1 FROM avofis_intake_private.offer_notices WHERE id=:'leased'),'ambiguous attempt retained');
+SET ROLE authenticated;
+SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000003","aal":"aal1","is_anonymous":false}',false);
+SELECT public.check_true(public.avofis_phone_notice_preference('sms'),'new explicit SMS preference');
+RESET ROLE;
+SET ROLE service_role;
+SELECT job_id AS leased2 FROM public.avofis_offer_phone_notice_lease('00000000-0000-4000-8000-000000000088','sms') \gset
+SELECT public.check_true(public.avofis_offer_phone_notice_recheck(:'leased2','00000000-0000-4000-8000-000000000088'),'verified SMS recipient');
+SELECT public.check_true(NOT public.avofis_offer_phone_notice_complete(:'leased2','00000000-0000-4000-8000-000000000088','bad'),'invalid provider receipt denied');
+SELECT public.check_true(public.avofis_offer_phone_notice_complete(:'leased2','00000000-0000-4000-8000-000000000088','SMaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'),'exact receipt accepted');
+RESET ROLE;
+SELECT public.check_true((SELECT count(*) FROM avofis_intake_private.phone_notice_preference_audit)=3,'consent history preserved');
