@@ -16,7 +16,9 @@ jobs:
       - name: Confirm anonymous requests cannot trigger the notification worker
         run: |
           set -euo pipefail
-          for method in GET POST; do
-            code="$(curl --silent --show-error --max-time 15 --output "$RUNNER_TEMP/edge-denial.json" --write-out '%{http_code}' --request "$method" 'https://akigckpsktdxudumiwvm.supabase.co/functions/v1/avofis-offer-email-delivery')"
-            case "$code" in 401|403) echo "PASS: $method denied with $code";; *) echo "Unexpected status $code"; exit 1;; esac
+          for slug in avofis-offer-email-delivery avofis-offer-phone-delivery; do
+            for method in GET POST; do
+            code="$(curl --silent --show-error --max-time 15 --output "$RUNNER_TEMP/edge-denial.json" --write-out '%{http_code}' --request "$method" "https://akigckpsktdxudumiwvm.supabase.co/functions/v1/$slug")"
+            case "$code" in 401|403) echo "PASS: $slug $method denied with $code";; *) echo "Unexpected status $code"; exit 1;; esac
+            done
           done
