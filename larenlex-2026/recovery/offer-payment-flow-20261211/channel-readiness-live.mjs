@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+const origin='https://avofis.com';
+const text=await (await fetch(origin+'/customer-config.mjs',{redirect:'error'})).text();
+const m=text.match(/key\s*:\s*["']([^"']+)["']/);
+assert(m&&m[1]&&!m[1].includes('__AVOFIS'));const key=m[1];
+const base='https://akigckpsktdxudumiwvm.supabase.co';
+const headers={apikey:key,Authorization:'Bearer '+key};
+const r=await fetch(base+'/auth/v1/settings',{headers,redirect:'error'});assert.equal(r.status,200);const j=await r.json();
+console.log('AUTH_STATUS '+JSON.stringify({email:j.external?.email===true,phone:j.external?.phone===true,google:j.external?.google===true,autoconfirm:j.autoconfirm??null,sms_autoconfirm:j.sms_autoconfirm??null,disable_signup:j.disable_signup??null}));
+const s=await fetch(base+'/functions/v1/avofis-channel-readiness',{headers,redirect:'error'});assert.equal(s.status,200);const v=await s.json();
+assert.deepEqual(Object.keys(v).sort(),['emailConfigured','smsConfigured','whatsappConfigured']);assert(Object.values(v).every(x=>typeof x==='boolean'));console.log('CHANNEL_STATUS '+JSON.stringify(v));
+const a=await fetch(base+'/functions/v1/avofis-channel-readiness',{redirect:'error'});assert([401,403].includes(a.status));
+console.log('PASS read-only readiness; no OTP, messages, customer writes or payments');

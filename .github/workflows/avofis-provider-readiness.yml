@@ -1,0 +1,21 @@
+name: AVOfis real provider configuration readiness
+on:
+  push:
+    branches:
+      - work/avofis-menu-activation-20261211
+    paths:
+      - '.github/workflows/avofis-provider-readiness.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  readiness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          node --test larenlex-2026/recovery/offer-payment-flow-20261211/channel-readiness.test.mjs
+          node larenlex-2026/recovery/offer-payment-flow-20261211/channel-readiness-live.mjs
