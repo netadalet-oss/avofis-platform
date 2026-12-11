@@ -1,0 +1,27 @@
+INSERT INTO llx_payment_sandbox.orders(id,owner_id,amount_cents,currency,approved_at,tax_policy) VALUES('00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000002',1234,'eur',now(),'SYNTHETIC_GROSS_ONLY'),('00000000-0000-4000-8000-000000000005','00000000-0000-4000-8000-000000000002',1234,'eur',now(),'SYNTHETIC_GROSS_ONLY');
+SELECT public.expect_denied($q$INSERT INTO llx_payment_sandbox.offer_links(order_id,synthetic_offer_id,owner_id,offer_version,amount_cents,currency) VALUES('00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000004','00000000-0000-4000-8000-000000000003',1,1234,'eur')$q$,'wrong owner cannot bind');
+SELECT public.expect_denied($q$INSERT INTO llx_payment_sandbox.offer_links(order_id,synthetic_offer_id,owner_id,offer_version,amount_cents,currency) VALUES('00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000004','00000000-0000-4000-8000-000000000002',1,1235,'eur')$q$,'wrong amount cannot bind');
+INSERT INTO llx_payment_sandbox.offer_links(order_id,synthetic_offer_id,owner_id,offer_version,amount_cents,currency) VALUES('00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000004','00000000-0000-4000-8000-000000000002',1,1234,'eur');
+SET ROLE llx_payment_runtime;
+SELECT public.expect_denied($q$UPDATE llx_payment_sandbox.orders SET amount_cents=1 WHERE id='00000000-0000-4000-8000-000000000001'$q$,'runtime cannot alter quote');
+SELECT public.expect_denied($q$SELECT * FROM llx_payment_sandbox.offer_links$q$,'runtime cannot enumerate links');
+SELECT public.expect_denied($q$INSERT INTO llx_payment_sandbox.test_cases(order_id,event_id,test_number) VALUES('00000000-0000-4000-8000-000000000001','evt_fake','TEST-AAAAAAAAAAAAAAAAAAAAAAAA')$q$,'runtime cannot directly issue test number');
+SELECT public.assert_true(llx_payment_sandbox.read_test_case('00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000002') IS NULL,'unpaid order has no number');
+UPDATE llx_payment_sandbox.orders SET status='PENDING',stripe_session_id='cs_test_fixture',checkout_params='{"client_reference_id":"00000000-0000-4000-8000-000000000001","metadata":{"llx_order_id":"00000000-0000-4000-8000-000000000001"}}',started_at=now() WHERE id='00000000-0000-4000-8000-000000000001';
+INSERT INTO llx_payment_sandbox.events(event_id,order_id) VALUES('evt_pending_fixture','00000000-0000-4000-8000-000000000001');
+SELECT public.assert_true(llx_payment_sandbox.read_test_case('00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000002') IS NULL,'pending webhook cannot issue number');
+UPDATE llx_payment_sandbox.orders SET status='PAID',stripe_session_id='cs_live_fixture' WHERE id='00000000-0000-4000-8000-000000000001';
+SELECT public.expect_denied($q$INSERT INTO llx_payment_sandbox.events(event_id,order_id) VALUES('evt_live_fixture','00000000-0000-4000-8000-000000000001')$q$,'live session rejected');
+UPDATE llx_payment_sandbox.orders SET stripe_session_id='cs_test_fixture' WHERE id='00000000-0000-4000-8000-000000000001';
+SELECT public.assert_true(llx_payment_sandbox.read_test_case('00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000002') IS NULL,'paid status alone cannot issue number');
+INSERT INTO llx_payment_sandbox.events(event_id,order_id) VALUES('evt_paid_fixture','00000000-0000-4000-8000-000000000001');
+SELECT llx_payment_sandbox.read_test_case('00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000002') AS case_number \gset
+SELECT public.assert_true(:'case_number' ~ '^TEST-[0-9A-F]{24}$','paid sandbox event produces test number');
+SELECT public.assert_true(llx_payment_sandbox.read_test_case('00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000003') IS NULL,'other owner cannot read number');
+INSERT INTO llx_payment_sandbox.events(event_id,order_id) VALUES('evt_second_fixture','00000000-0000-4000-8000-000000000001');
+SELECT public.assert_true(llx_payment_sandbox.read_test_case('00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000002')=:'case_number','subsequent event preserves original test number');
+UPDATE llx_payment_sandbox.orders SET status='PAID',stripe_session_id='cs_test_unlinked',checkout_params='{"client_reference_id":"00000000-0000-4000-8000-000000000005","metadata":{"llx_order_id":"00000000-0000-4000-8000-000000000005"}}',started_at=now() WHERE id='00000000-0000-4000-8000-000000000005';
+INSERT INTO llx_payment_sandbox.events(event_id,order_id) VALUES('evt_unlinked_fixture','00000000-0000-4000-8000-000000000005');
+SELECT public.assert_true(llx_payment_sandbox.read_test_case('00000000-0000-4000-8000-000000000005','00000000-0000-4000-8000-000000000002') IS NULL,'unlinked historical provider event cannot create case');
+RESET ROLE;
+SELECT public.assert_true((SELECT count(*) FROM llx_payment_sandbox.test_cases)=1,'exactly one test case');
