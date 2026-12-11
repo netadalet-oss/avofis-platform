@@ -1,0 +1,2 @@
+import {execFileSync} from 'node:child_process';
+for(const args of [["--check","workbench.mjs"],["--check","customer.mjs"],["build.mjs"],["navigation-build.mjs"],["--check","catalog.mjs"],["catalog-build.mjs"],["--check","public/workbench.mjs"],["--check","contact-customer.mjs"],["contact-build.mjs"],["--check","public/customer.mjs"],["--check","public/workbench.mjs"]])execFileSync(process.execPath,args,{stdio:'inherit'});
