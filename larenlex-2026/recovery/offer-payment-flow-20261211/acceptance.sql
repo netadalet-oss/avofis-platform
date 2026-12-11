@@ -1,0 +1,37 @@
+SET ROLE authenticated;
+SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000002","aal":"aal1","is_anonymous":false,"amr":[{"method":"password"}]}',false);
+INSERT INTO public.avofis_intake(id,owner_id,module_code,country,subject,request_text) VALUES('00000000-0000-4000-8000-000000000099','00000000-0000-4000-8000-000000000002','M04','NL','Synthetic new request','Synthetic request for workflow');
+SELECT public.check_true((SELECT jsonb_array_length(public.avofis_my_offer_status()))>=1,'owner sees intake status');
+SELECT public.expect_denied($q$SELECT public.avofis_offer_decide('00000000-0000-4000-8000-000000000099',1,true,'approved',1234,'["Name"]')$q$,'customer cannot approve');
+SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000003","aal":"aal1","is_anonymous":false,"amr":[{"method":"password"}]}',false);
+INSERT INTO public.avofis_intake(id,owner_id,module_code,country,subject,request_text) VALUES('00000000-0000-4000-8000-000000000098','00000000-0000-4000-8000-000000000003','M04','NL','Synthetic phone request','Synthetic request for rejection');
+SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000001","aal":"aal2","is_anonymous":false,"amr":[{"method":"password"}]}',false);
+SELECT public.avofis_offer_decide('00000000-0000-4000-8000-000000000099',1,true,'Approved scope',1234,'["Name","Information"]') AS offer \gset
+SELECT set_config('fixture.offer_code',(:'offer'::jsonb->>'user_code'),false);
+SELECT public.avofis_offer_decide('00000000-0000-4000-8000-000000000098',1,false,'Outside scope',NULL,'[]');
+SELECT public.expect_denied($q$SELECT public.avofis_issue_approved_file('00000000-0000-4000-8000-000000000099',1,false)$q$,'old unpaid issue path revoked');
+SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000003","aal":"aal1","is_anonymous":false,"amr":[{"method":"password"}]}',false);
+SELECT public.check_true(public.avofis_offer_open(current_setting('fixture.offer_code'),NULL) IS NULL,'other customer denied');
+SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000002","aal":"aal1","is_anonymous":false,"amr":[{"method":"otp"}]}',false);
+SELECT public.check_true(public.avofis_offer_open(current_setting('fixture.offer_code'),NULL) IS NULL,'password required');
+SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000002","aal":"aal1","is_anonymous":false,"amr":[{"method":"password"}]}',false);
+SELECT public.check_true(public.avofis_offer_open(current_setting('fixture.offer_code'),NULL)->>'phase'='OFFERED','owner with password and code opens offer');
+SELECT public.check_true(public.avofis_offer_open(current_setting('fixture.offer_code'),NULL)->>'test_number' IS NULL,'no number before payment');
+SELECT public.check_true(public.avofis_offer_message(current_setting('fixture.offer_code'),'INSTALLMENTS','Request installment terms'),'prepayment message');
+SELECT public.check_true(public.avofis_offer_form(current_setting('fixture.offer_code'),1,'["Fixture name","Fixture answer"]'),'form accepted without message reply');
+SELECT public.expect_denied($q$SELECT avofis_intake_private.complete_test_payment('00000000-0000-4000-8000-000000000099',1,1234,'fixture_test_receipt_12345')$q$,'customer cannot confirm test payment');
+RESET ROLE;
+SELECT public.check_true((SELECT count(*) FROM avofis_intake_private.offer_notices WHERE intake_id='00000000-0000-4000-8000-000000000099' AND channel='email')=2,'welcome and offer queued to email');
+SELECT public.check_true((SELECT count(*) FROM avofis_intake_private.offer_notices WHERE intake_id='00000000-0000-4000-8000-000000000098' AND channel='sms')=2,'welcome and refusal queued to phone');
+SELECT avofis_intake_private.complete_test_payment('00000000-0000-4000-8000-000000000099',1,1234,'fixture_test_receipt_12345') AS number \gset
+SELECT set_config('fixture.test_number',:'number',false);
+SELECT public.check_true(avofis_intake_private.complete_test_payment('00000000-0000-4000-8000-000000000099',1,1234,'fixture_test_receipt_12345')=current_setting('fixture.test_number'),'idempotent sandbox payment');
+SET ROLE authenticated;
+SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000002","aal":"aal1","is_anonymous":false,"amr":[{"method":"password"}]}',false);
+SELECT public.check_true(public.avofis_offer_open(current_setting('fixture.offer_code'),NULL) IS NULL,'file number required after sandbox confirmation');
+SELECT public.check_true(public.avofis_offer_open(current_setting('fixture.offer_code'),current_setting('fixture.test_number'))->>'phase'='TEST_COMPLETE','password code and sandbox number track');
+RESET ROLE;
+SELECT public.check_true((SELECT count(*) FROM avofis_intake_private.approved_files)=0,'no production file issued');
+SET ROLE service_role;
+SELECT count(*) FROM public.avofis_offer_notice_lease('00000000-0000-4000-8000-000000000077');
+RESET ROLE;
