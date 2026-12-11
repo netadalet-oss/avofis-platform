@@ -1,4 +1,4 @@
-const allowedRoutes=new Set(["/","/dashboard","/cms","/users","/roles","/menus","/media","/forum","/cases","/statutes","/careers","/notifications","/analytics","/audit","/settings"]);
+const allowedRoutes=new Set(["/","/dashboard","/cms","/users","/roles","/menus","/media","/forum","/cases","/guest-intake","/statutes","/careers","/notifications","/analytics","/audit","/settings"]);
 export function safeAdminNext(value:string|null|undefined):string{
  return typeof value==="string"&&allowedRoutes.has(value)?value:"/cms";
 }

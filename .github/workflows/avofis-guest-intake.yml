@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - work/larenlex-functional-recovery-20261208
+      - work/avofis-menu-activation-20261211
     paths:
       - 'larenlex-2026/recovery/guest-intake-20261210/**'
       - 'admin/src/**'
