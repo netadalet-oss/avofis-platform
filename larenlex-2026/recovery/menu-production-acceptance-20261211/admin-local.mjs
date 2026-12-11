@@ -26,7 +26,7 @@ try{
   const token=enc({alg:"HS256",typ:"JWT"})+"."+enc({sub:uid,role:"authenticated",aal,amr:[{method:"password",timestamp:now},...(aal==="aal2"?[{method:"totp",timestamp:now}]:[])],exp:now+3600,iat:now})+".synthetic";
   await ctx.addInitScript(({token,user,now})=>{localStorage.setItem("sb-akigckpsktdxudumiwvm-auth-token",JSON.stringify({access_token:token,refresh_token:"synthetic-no-real-token",token_type:"bearer",expires_at:now+3600,expires_in:3600,user}));},{token,user,now});
   await ctx.route("https://*.supabase.co/**",async route=>{
-   const req=route.request(),u=new URL(req.url()),cors={"Access-Control-Allow-Origin":host,"Access-Control-Allow-Headers":"apikey,authorization,content-type,accept,x-client-info,prefer,range","Access-Control-Allow-Methods":"GET,HEAD,POST,OPTIONS","Access-Control-Expose-Headers":"content-range"};
+   const req=route.request(),u=new URL(req.url()),cors={"Access-Control-Allow-Origin":host,"Access-Control-Allow-Headers":req.headers()["access-control-request-headers"]||"apikey,authorization,content-type,accept,x-client-info,prefer,range,x-supabase-api-version","Access-Control-Allow-Methods":"GET,HEAD,POST,OPTIONS","Access-Control-Expose-Headers":"content-range"}; console.log("fixture",req.method(),u.pathname);
    if(req.method()==="OPTIONS")return route.fulfill({status:204,headers:cors});
    const json=data=>route.fulfill({status:200,headers:cors,contentType:"application/json",body:JSON.stringify(data)});
    if(u.pathname==="/auth/v1/user")return json(user);
@@ -36,11 +36,11 @@ try{
    if(req.method()==="POST"&&u.pathname==="/rest/v1/rpc/avofis_guest_admin_list")return json([]);
    return route.abort();
   });
-  const p=await ctx.newPage();await p.goto(host+"/",{waitUntil:"domcontentloaded"});
+  const p=await ctx.newPage();p.on("console",m=>{if(m.type()==="error")console.log("browser error",m.text().slice(0,200));});p.on("requestfailed",r=>console.log("request failed",new URL(r.url()).pathname,r.failure()?.errorText));await p.goto(host+"/",{waitUntil:"domcontentloaded"});
   if(role==="customer"){await p.getByText("Erişim reddedildi",{exact:true}).waitFor();console.log("Non-admin denied");}
   else if(aal==="aal1"){await p.waitForFunction(()=>document.body.innerText.includes("MFA")||document.body.innerText.includes("doğrulama"));assert.equal(await p.getByRole("heading",{name:"AVOfis yönetim merkezi"}).count(),0);console.log("AAL1 cannot access admin navigation");}
   else{
-   await p.getByRole("heading",{name:"AVOfis yönetim merkezi"}).waitFor({timeout:30000});
+   try{await p.getByRole("heading",{name:"AVOfis yönetim merkezi"}).waitFor({timeout:30000});}catch(e){console.log("fixture route",new URL(p.url()).pathname,"body",(await p.locator("body").innerText()).slice(0,400));throw e;}
    const sections=["users","roles","media","forum","statutes","careers","notifications","analytics","menus"];
    for(const id of sections){await p.goto(host+"/"+id,{waitUntil:"domcontentloaded"});const link=p.getByRole("link",{name:"İlgili hazırlık bilgilerini aç ve kaydet"});await link.waitFor();assert.equal(await link.getAttribute("href"),"/settings#admin_"+id);}
    console.log("Nine admin sections rendered with synthetic AAL2 identity");
