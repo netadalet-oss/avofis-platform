@@ -1,0 +1,28 @@
+name: AVOfis live admin access gate verification
+on:
+  push:
+    branches:
+      - work/avofis-menu-activation-20261211
+    paths:
+      - 'larenlex-2026/recovery/menu-production-acceptance-20261211/admin-live.mjs'
+      - '.github/workflows/avofis-admin-live-gate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify 16 live protected admin routes in desktop/mobile
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/avofis-admin-live"
+          cp larenlex-2026/recovery/menu-production-acceptance-20261211/admin-live.mjs "$RUNNER_TEMP/avofis-admin-live/"
+          cd "$RUNNER_TEMP/avofis-admin-live"
+          npm install --no-audit --no-fund --save-exact playwright@1.58.2
+          npx playwright install --with-deps chromium
+          node admin-live.mjs
