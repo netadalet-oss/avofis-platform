@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
-const host=process.env.CONTACT_HOST||"https://larenlex-is-platformu-kullanim-rehberi-35v3s1irf.vercel.app";
-assert(["https://larenlex-is-platformu-kullanim-rehberi-35v3s1irf.vercel.app","https://avofis.com","https://www.avofis.com"].includes(host));
+const host=process.env.CONTACT_HOST||"https://larenlex-is-platformu-kullanim-rehberi-cogszu5p9.vercel.app";
+assert(["https://larenlex-is-platformu-kullanim-rehberi-cogszu5p9.vercel.app","https://avofis.com","https://www.avofis.com"].includes(host));
 const authOrigin="https://akigckpsktdxudumiwvm.supabase.co",uid="00000000-0000-4000-8000-000000000033",rid="00000000-0000-4000-8000-000000000035";
 const caseNumber="AV-"+"A".repeat(24),caseCode="a".repeat(32);
 const browser=await chromium.launch({headless:true});
@@ -22,6 +22,26 @@ try{
  const library=await lp.evaluate(async()=>{try{const m=await import('/workbench-config.mjs');const r=await fetch(m.URL_BASE+'/auth/v1/settings',{headers:{apikey:m.PUBLIC_KEY},cache:'no-store'});if(!r.ok)return {http:r.status};const s=await r.json();return {http:r.status,email:s.external?.email===true,autoconfirm:s.autoconfirm??null,disableSignup:s.disable_signup??null};}catch{return {http:0};}});
  console.log("LIBRARY_AUTH_CONFIGURATION "+JSON.stringify(library));
  await live.close();
+ // Email passwordless PKCE link works without requiring a password; the verifier alone may cross a same-origin tab.
+ const ec=await browser.newContext();let eRequested=0,eExchange=0;
+ const eCors={"Access-Control-Allow-Origin":host,"Access-Control-Allow-Methods":"GET,HEAD,POST,OPTIONS","Access-Control-Allow-Headers":"apikey,authorization,content-type,accept,prefer"};
+ await ec.route("https://*.supabase.co/**",async route=>{
+  const req=route.request(),u=new URL(req.url());
+  const json=data=>route.fulfill({status:200,headers:eCors,contentType:"application/json",body:JSON.stringify(data)});
+  if(req.method()==="OPTIONS")return route.fulfill({status:204,headers:{...eCors,"Access-Control-Allow-Headers":req.headers()["access-control-request-headers"]||eCors["Access-Control-Allow-Headers"]}});
+  if(u.origin!==authOrigin)return route.abort();
+  if(u.pathname==="/auth/v1/settings")return json({external:{email:true,phone:false,google:false},disable_signup:false});
+  if(u.pathname==="/auth/v1/otp"){const b=req.postDataJSON();assert.equal(b.email,"synthetic@example.invalid");assert.equal(b.code_challenge_method,"s256");assert.match(b.code_challenge,/^[A-Za-z0-9_-]{43}$/);assert.equal(u.searchParams.get("redirect_to"),host+"/dosyalarim");eRequested++;return json({});}
+  if(u.pathname==="/auth/v1/token"&&u.searchParams.get("grant_type")==="pkce"){const b=req.postDataJSON();assert.equal(b.auth_code,"synthetic-email-code");assert.match(b.code_verifier,/^[A-Za-z0-9_-]{43}$/);eExchange++;return json({access_token:"synthetic-email-only"});}
+  if(u.pathname==="/auth/v1/user")return json({id:uid,email:"synthetic@example.invalid",email_confirmed_at:"2026-12-11T00:00:00Z",is_anonymous:false});
+  if(u.pathname==="/rest/v1/avofis_intake")return json([]);
+  return route.abort();
+ });
+ const ep=await ec.newPage();await ep.goto(host+"/basvuru",{waitUntil:"domcontentloaded"});
+ await ep.waitForFunction(()=>document.querySelector("#provider-status")?.textContent.includes("E-posta"));
+ await ep.locator("#otp-contact").fill("synthetic@example.invalid");await ep.locator("#otp-send").click();await ep.getByText("Doğrulama isteği gönderildi.",{exact:false}).waitFor();assert.equal(eRequested,1);
+ const cb=await ec.newPage();await cb.goto(host+"/dosyalarim?code=synthetic-email-code",{waitUntil:"domcontentloaded"});await cb.locator("#credential-panel").waitFor();assert.equal(eExchange,1);assert(!new URL(cb.url()).searchParams.has("code"));assert.equal(await cb.evaluate(()=>localStorage.getItem("avofis-contact-pkce")),null);console.log("PASS email verification link with PKCE and no password (synthetic provider)");
+ await ec.close();
  for(const [name,viewport] of [["desktop",{width:1440,height:900}],["mobile",{width:393,height:873}]]){
  const ctx=await browser.newContext({viewport,isMobile:name==="mobile",hasTouch:name==="mobile"});
  let verified=false,claimed=false,requested=0,passwordChanged=0,submissions=0;
