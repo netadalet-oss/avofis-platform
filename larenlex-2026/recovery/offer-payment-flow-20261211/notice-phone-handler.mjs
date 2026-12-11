@@ -7,10 +7,13 @@ export function createPhoneHandler({getEnv,fetchImpl=fetch}){
  if(!eq(req.headers.get('x-avofis-notice-secret'),getEnv('AVOFIS_NOTICE_CRON_SECRET')))return out(403,{error:'DENIED'});
  if(getEnv('AVOFIS_PHONE_DELIVERY_ENABLED')!=='true')return out(200,{status:'disabled'});
  try{
- const channel=getEnv('AVOFIS_PHONE_DELIVERY_CHANNEL');
- if(!['sms','whatsapp'].includes(channel))throw Error('CHANNEL_REQUIRED');
+ const mode=getEnv('AVOFIS_PHONE_DELIVERY_CHANNEL');
+ const requested=req.headers.get('x-avofis-notice-channel');
+ const channel=mode==='both'?requested:mode;
+ if(!['sms','whatsapp'].includes(channel)||(requested!==null&&requested!==channel))return out(400,{error:'CHANNEL_REQUIRED'});
  const cfg={enabled:true,accountSid:getEnv('TWILIO_ACCOUNT_SID'),keySid:getEnv('TWILIO_API_KEY_SID'),keySecret:getEnv('TWILIO_API_KEY_SECRET'),smsServiceSid:getEnv('TWILIO_SMS_SERVICE_SID'),whatsappServiceSid:getEnv('TWILIO_WHATSAPP_SERVICE_SID'),whatsappTemplateSid:getEnv('TWILIO_WHATSAPP_TEMPLATE_SID'),fetchImpl};
- if(channel==='sms'&&!cfg.smsServiceSid||channel==='whatsapp'&&(!cfg.whatsappServiceSid||!cfg.whatsappTemplateSid))throw Error('CHANNEL_UNAVAILABLE');
+ const sid=(v,p)=>typeof v==='string'&&new RegExp('^'+p+'[0-9a-fA-F]{32}$').test(v);
+ if((channel==='sms'&&!sid(cfg.smsServiceSid,'MG'))||(channel==='whatsapp'&&(!sid(cfg.whatsappServiceSid,'MG')||!sid(cfg.whatsappTemplateSid,'HX'))))throw Error('CHANNEL_UNAVAILABLE');
  const send=createTwilioNoticeAdapter(cfg);
  const url=new URL(getEnv('SUPABASE_URL')||'');if(url.origin!=='https://akigckpsktdxudumiwvm.supabase.co'||url.pathname!=='/'||url.search||url.hash||url.username||url.password)throw Error('PROJECT_MISMATCH');
  const key=getEnv('SUPABASE_SERVICE_ROLE_KEY');if(typeof key!=='string'||key.length<40)throw Error('SERVICE_KEY_REQUIRED');
