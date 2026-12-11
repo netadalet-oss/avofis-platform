@@ -15,6 +15,7 @@ CREATE TABLE avofis_intake_private.offer_flow(
  CHECK((phase IN ('OFFERED','FORM_READY','TEST_COMPLETE'))=(user_code IS NOT NULL AND amount_cents IS NOT NULL)),
  CHECK((phase='TEST_COMPLETE')=(test_number IS NOT NULL AND test_receipt IS NOT NULL))
 );
+CREATE TABLE avofis_intake_private.offer_history(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),intake_id uuid NOT NULL REFERENCES public.avofis_intake(id),snapshot jsonb NOT NULL, recorded_at timestamptz NOT NULL DEFAULT clock_timestamp());
 CREATE TABLE avofis_intake_private.offer_messages(
  id uuid PRIMARY KEY DEFAULT gen_random_uuid(), intake_id uuid NOT NULL REFERENCES avofis_intake_private.offer_flow(intake_id),
  sender text NOT NULL CHECK(sender IN ('CUSTOMER','ADMIN')), actor uuid NOT NULL,
@@ -36,7 +37,7 @@ CREATE TABLE avofis_intake_private.offer_events(
  id uuid PRIMARY KEY DEFAULT gen_random_uuid(), intake_id uuid NOT NULL REFERENCES public.avofis_intake(id),
  actor uuid, event text NOT NULL, at timestamptz NOT NULL DEFAULT clock_timestamp()
 );
-DO $$ DECLARE t text; BEGIN FOREACH t IN ARRAY ARRAY['offer_flow','offer_messages','offer_notices','offer_events'] LOOP
+DO $$ DECLARE t text; BEGIN FOREACH t IN ARRAY ARRAY['offer_flow','offer_messages','offer_notices','offer_events','offer_history'] LOOP
  EXECUTE format('ALTER TABLE avofis_intake_private.%I ENABLE ROW LEVEL SECURITY',t);
  EXECUTE format('ALTER TABLE avofis_intake_private.%I FORCE ROW LEVEL SECURITY',t);
  EXECUTE format('REVOKE ALL ON avofis_intake_private.%I FROM PUBLIC,anon,authenticated',t);
@@ -77,6 +78,7 @@ BEGIN
  IF NOT FOUND OR r.revision<>p_revision THEN RAISE EXCEPTION 'stale revision' USING ERRCODE='40001';END IF;
  SELECT * INTO f FROM avofis_intake_private.offer_flow WHERE intake_id=p_id FOR UPDATE;
  IF NOT FOUND OR f.phase NOT IN ('RECEIVED','OFFERED','FORM_READY') OR p_accept IS NULL OR coalesce(char_length(btrim(p_reason)),0) NOT BETWEEN 3 AND 2000 THEN RAISE EXCEPTION 'invalid decision';END IF;
+ INSERT INTO avofis_intake_private.offer_history(intake_id,snapshot) VALUES(p_id,to_jsonb(f));
  n:=f.offer_version+1;
  IF NOT p_accept THEN
   UPDATE avofis_intake_private.offer_flow SET phase='REJECTED',decision=btrim(p_reason),user_code=NULL,amount_cents=NULL,form_labels='[]',form_answers=NULL,offer_version=n,updated_at=clock_timestamp() WHERE intake_id=p_id;
@@ -115,6 +117,7 @@ BEGIN
  SELECT * INTO f FROM avofis_intake_private.offer_flow WHERE user_code=p_code AND owner_id=auth.uid() FOR UPDATE;
  IF NOT FOUND OR f.phase NOT IN ('OFFERED','FORM_READY') OR f.offer_version<>p_version OR jsonb_typeof(p_answers) IS DISTINCT FROM 'array' OR jsonb_array_length(p_answers)<>jsonb_array_length(f.form_labels) THEN RETURN false;END IF;
  FOR answer IN SELECT value FROM jsonb_array_elements(p_answers) LOOP IF jsonb_typeof(answer)<>'string' OR length(btrim(answer#>>'{}')) NOT BETWEEN 1 AND 2000 THEN RETURN false;END IF;END LOOP;
+ INSERT INTO avofis_intake_private.offer_history(intake_id,snapshot) VALUES(f.intake_id,to_jsonb(f));
  UPDATE avofis_intake_private.offer_flow SET phase='FORM_READY',form_answers=p_answers,updated_at=clock_timestamp() WHERE intake_id=f.intake_id;
  INSERT INTO avofis_intake_private.offer_events(intake_id,actor,event) VALUES(f.intake_id,auth.uid(),'FORM_READY');
  RETURN true;
@@ -149,19 +152,6 @@ BEGIN
 END $$;
 -- Payment provider must be reconciled in a separate sandbox. This function is not granted to API roles
 -- and must not be deployed to production as a payment verifier.
-CREATE FUNCTION avofis_intake_private.complete_test_payment(p_id uuid,p_version integer,p_amount integer,p_reference text) RETURNS text
-LANGUAGE plpgsql SECURITY INVOKER SET search_path=pg_catalog AS $$
-DECLARE f avofis_intake_private.offer_flow%ROWTYPE; n text;
-BEGIN
- IF p_reference IS NULL OR p_reference !~ '^fixture_[A-Za-z0-9_-]{12,100}$' THEN RAISE EXCEPTION 'synthetic receipt only';END IF;
- SELECT * INTO f FROM avofis_intake_private.offer_flow WHERE intake_id=p_id FOR UPDATE;
- IF NOT FOUND OR f.offer_version<>p_version OR f.amount_cents<>p_amount THEN RAISE EXCEPTION 'payment mismatch';END IF;
- IF f.phase='TEST_COMPLETE' AND f.test_receipt=p_reference THEN RETURN f.test_number;END IF;
- IF f.phase<>'FORM_READY' THEN RAISE EXCEPTION 'not ready';END IF;
- n:='TEST-'||upper(substr(replace(gen_random_uuid()::text,'-',''),1,24));
- UPDATE avofis_intake_private.offer_flow SET phase='TEST_COMPLETE',test_number=n,test_receipt=p_reference,updated_at=clock_timestamp() WHERE intake_id=p_id;
- INSERT INTO avofis_intake_private.offer_events(intake_id,event) VALUES(p_id,'TEST_COMPLETE');RETURN n;
-END $$;
 CREATE FUNCTION public.avofis_offer_notice_lease(p_lease uuid) RETURNS TABLE(job_id uuid,channel text,recipient text,subject text,body text)
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$
 BEGIN
@@ -176,7 +166,7 @@ BEGIN
  IF p_provider IS NULL OR length(p_provider) NOT BETWEEN 1 AND 180 THEN RETURN false;END IF;
  UPDATE avofis_intake_private.offer_notices SET status='PROVIDER_ACCEPTED',provider_id=p_provider,lease=NULL,lease_until=NULL WHERE id=p_id AND lease=p_lease AND status='SENDING';RETURN FOUND;
 END $$;
-REVOKE ALL ON FUNCTION avofis_intake_private.offer_notice(uuid,text,text,text,text),avofis_intake_private.offer_welcome(),avofis_intake_private.password_session(),avofis_intake_private.complete_test_payment(uuid,integer,integer,text) FROM PUBLIC,anon,authenticated;
+REVOKE ALL ON FUNCTION avofis_intake_private.offer_notice(uuid,text,text,text,text),avofis_intake_private.offer_welcome(),avofis_intake_private.password_session() FROM PUBLIC,anon,authenticated;
 REVOKE ALL ON FUNCTION public.avofis_offer_decide(uuid,integer,boolean,text,integer,jsonb),public.avofis_my_offer_status(),public.avofis_offer_open(text,text),public.avofis_offer_form(text,integer,jsonb),public.avofis_offer_message(text,text),public.avofis_offer_admin_read(uuid),public.avofis_offer_admin_reply(uuid,text),public.avofis_offer_notice_lease(uuid),public.avofis_offer_notice_complete(uuid,uuid,text) FROM PUBLIC,anon,authenticated;
 GRANT EXECUTE ON FUNCTION public.avofis_offer_decide(uuid,integer,boolean,text,integer,jsonb),public.avofis_my_offer_status(),public.avofis_offer_open(text,text),public.avofis_offer_form(text,integer,jsonb),public.avofis_offer_message(text,text),public.avofis_offer_admin_read(uuid),public.avofis_offer_admin_reply(uuid,text) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.avofis_offer_notice_lease(uuid),public.avofis_offer_notice_complete(uuid,uuid,text) TO service_role;
