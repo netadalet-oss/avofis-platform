@@ -26,3 +26,18 @@ test("eight-digit email OTP reaches Supabase while phone still requires six digi
   await assert.rejects(api.verifyOtp("sms", "+31612345678", "12345678"), /OTP/);
   assert.deepEqual(calls, [{email: verified.email, type: "email", token: "12345678"}]);
 });
+
+test("verified user sets a password and opens their offer with a password session", async () => {
+  const calls = [];
+  const api = createApi({url, key}, async (endpoint, request) => {
+    calls.push([new URL(endpoint).pathname, request.method, request.headers.Authorization]);
+    if (endpoint.endsWith("/verify")) return Response.json({access_token: "otp-session"});
+    if (endpoint.includes("/token")) return Response.json({access_token: "password-session"});
+    if (endpoint.endsWith("/avofis_offer_open")) return Response.json({phase: "OFFERED"});
+    return Response.json(verified);
+  });
+  await api.verifyOtp("email", verified.email, "12345678");
+  assert.deepEqual(await api.setPasswordAndOpenOffer("USR-" + "A".repeat(24), "", "Fixture123"), {phase: "OFFERED"});
+  assert(calls.some(([path, method, token]) => path.endsWith("/user") && method === "PUT" && token === "Bearer otp-session"));
+  assert.deepEqual(calls.at(-1), ["/rest/v1/rpc/avofis_offer_open", "POST", "Bearer password-session"]);
+});

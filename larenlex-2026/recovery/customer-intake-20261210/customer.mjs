@@ -32,11 +32,19 @@ export function createApi({url,key},fetchImpl=fetch){
  async function submit(d){const u=await verify();if(!validIntake(d)||d.owner_id!==u.id)throw Error("INVALID_INTAKE");const clean={id:d.id,owner_id:u.id,module_code:d.module_code,country:d.country,service_reference:d.service_reference,subject:d.subject,request_text:d.request_text};try{const r=await call("/rest/v1/avofis_intake",{auth:true,method:"POST",body:clean,prefer:"return=representation"});if(!Array.isArray(r)||r.length!==1||r[0].id!==clean.id)throw Error("UNCONFIRMED");return r[0];}catch(e){if(e.status!==409)throw e;const q=new URLSearchParams({select:"id,owner_id,module_code,country,service_reference,subject,request_text,state",id:"eq."+clean.id,owner_id:"eq."+u.id});const r=await call("/rest/v1/avofis_intake?"+q,{auth:true});if(!Array.isArray(r)||r.length!==1||!Object.entries(clean).every(([k,v])=>r[0][k]===v))throw Error("DUPLICATE_CONFLICT");return r[0];}}
  async function offers(){await verify();return call("/rest/v1/rpc/avofis_my_offer_status",{method:"POST",auth:true,body:{}});}
  async function openOffer(code,number){await verify();return call("/rest/v1/rpc/avofis_offer_open",{method:"POST",auth:true,body:{p_code:code,p_number:number||null}});}
+ async function setPasswordAndOpenOffer(code,number,password){
+  if(!/^USR-[0-9A-F]{24}$/.test(code)||!validPassword(password))throw Error("OFFER_CREDENTIALS");
+  const owner=await verify();
+  await changePassword(password);
+  const signedIn=await login(owner.email||owner.phone,password);
+  if(signedIn.id!==owner.id){access=null;user=null;throw Error("SESSION_CHANGED");}
+  return openOffer(code,number);
+ }
  async function saveOfferForm(code,version,answers){await verify();return call("/rest/v1/rpc/avofis_offer_form",{method:"POST",auth:true,body:{p_code:code,p_version:version,p_answers:answers}});}
  async function sendOfferMessage(code,message){await verify();return call("/rest/v1/rpc/avofis_offer_message",{method:"POST",auth:true,body:{p_code:code,p_body:message}});}
  async function phonePreference(){await verify();return call("/rest/v1/rpc/avofis_phone_notice_my_preference",{method:"POST",auth:true,body:{}});}
  async function savePhonePreference(channel){await verify();if(!["none","sms","whatsapp"].includes(channel))throw Error("CHANNEL");return call("/rest/v1/rpc/avofis_phone_notice_preference",{method:"POST",auth:true,body:{p_channel:channel}});}
- return {phonePreference,savePhonePreference,offers,openOffer,saveOfferForm,sendOfferMessage,login,signup,settings,startOtp,verifyOtp,exchangeGoogle,changePassword,reauthenticate,claimCase,approvedFiles,logout,list,submit,getUser:()=>user};
+ return {phonePreference,savePhonePreference,offers,openOffer,setPasswordAndOpenOffer,saveOfferForm,sendOfferMessage,login,signup,settings,startOtp,verifyOtp,exchangeGoogle,changePassword,reauthenticate,claimCase,approvedFiles,logout,list,submit,getUser:()=>user};
 }
 const el=(tag,text)=>{const a=document.createElement(tag);if(text!==undefined)a.textContent=text;return a;};
 function mount(){
@@ -57,7 +65,23 @@ function mount(){
  const payment=el("section");payment.className="notice";payment.append(el("h3","Ödeme"),el("p",r.phase==="FORM_READY"?"Formunuz hazır. Gerçek ödeme şu anda kullanılamıyor. Ödeme doğrulanmadan dosya numarası oluşturulmaz.":"Ödeme aşamasından önce kişiye özel formunuzu doldurup kaydedin."));root.append(payment);
  const messages=el("section");messages.append(el("h3","Ek mesaj"),el("p","Buradan ek mesaj gönderebilir, ek bilgi alabilir veya soru sorabilirsiniz."));for(const m of r.messages||[]){const item=el("article");item.className="record";item.append(el("strong",m.sender==="ADMIN"?"AVOfis":"Siz"),el("p",m.body));messages.append(item);}const mf=el("form");mf.id="offer-message-form";const ml=el("label","Mesajınız");const mt=el("textarea");mt.id="offer-message";mt.required=true;mt.minLength=3;mt.maxLength=2000;mt.rows=4;ml.append(mt);const mb=el("button","Mesaj gönder");mb.type="submit";mf.append(ml,mb);mf.addEventListener("submit",e=>{e.preventDefault();void task(async()=>{if(!await api.sendOfferMessage(code,mt.value.trim()))throw Error("MESSAGE_REJECTED");drawOffer(await api.openOffer(code,null),code);status("Mesajınız gönderildi.");});});messages.append(mf);root.append(messages);
  }
- $("offer-open").addEventListener("submit",e=>{e.preventDefault();void task(async()=>{const code=$("user-code").value.trim().toUpperCase(),num=$("tracking-number").value.trim().toUpperCase();drawOffer(await api.openOffer(code,num),code);});});
+ $("offer-open").addEventListener("submit",e=>{
+  e.preventDefault();
+  void task(async()=>{
+   const code=$("user-code").value.trim().toUpperCase();
+   const number=$("tracking-number").value.trim().toUpperCase();
+   const input=$("offer-new-password");
+   const password=input.value;
+   input.value="";
+   if(password&&!validPassword(password)){
+    status("Yeni parola en az 6 karakter, bir büyük, bir küçük harf ve rakam içermelidir.");
+    return;
+   }
+   const offer=password?await api.setPasswordAndOpenOffer(code,number,password):await api.openOffer(code,number);
+   drawOffer(offer,code);
+   if(password&&!offer)status("Parolanız kaydedildi. Teklifi açmak için kullanıcı kodunu kontrol edin.");
+  });
+ });
  $("auth-form").addEventListener("submit",e=>{e.preventDefault();void task(async()=>{await api.login($("email").value.trim(),$("password").value);$("password").value="";toggle(true);await load();if(location.pathname==="/dosyalarim")$("list-panel").scrollIntoView({block:"start"});status("Hesabınıza giriş yapıldı.");});});
  $("signup").addEventListener("click",()=>{if(!$("auth-form").reportValidity())return;if(!confirm("AVOfis müşteri hesabı oluşturulsun mu? Bu işlem ödeme veya hizmet sözleşmesi başlatmaz."))return;void task(async()=>{if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("email").value.trim())){status("Telefonla ilk hesap açmak için SMS veya WhatsApp doğrulamasını kullanın.");return;}if(!validPassword($("password").value)){status("Parola en az 6 karakter, bir büyük, bir küçük harf ve rakam içermelidir.");return;}if(!capabilities?.email||capabilities.autoconfirm===true||capabilities.disableSignup===true){status("Doğrulamalı hesap oluşturma şu anda kullanılamıyor.");return;}await api.signup($("email").value.trim(),$("password").value);$("password").value="";status("Hesap oluşturma talebi alındı. Gelen doğrulama bağlantısını açın; doğrulanmadan başvuru gönderilemez.");});});
  $("logout").addEventListener("click",()=>void task(async()=>{try{await api.logout();}finally{toggle(false);status("Çıkış yapıldı.");}}));
