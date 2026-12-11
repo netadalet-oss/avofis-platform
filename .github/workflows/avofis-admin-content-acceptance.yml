@@ -1,0 +1,38 @@
+name: AVOfis private administrative content acceptance
+on:
+  push:
+    branches:
+      - work/avofis-menu-activation-20261211
+    paths:
+      - 'larenlex-2026/recovery/admin-content-register-20261211/**'
+      - '.github/workflows/avofis-admin-content-acceptance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sql:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:17.6
+        env:
+          POSTGRES_PASSWORD: local_ci_only
+          POSTGRES_DB: content_ci
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Apply exact candidate and verify role boundaries, insert, edit, audit and preservation
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          for file in larenlex-2026/recovery/admin-mfa-20261210/fixture.sql larenlex-2026/recovery/admin-content-register-20261211/fixture.sql larenlex-2026/recovery/admin-content-register-20261211/migration.sql larenlex-2026/recovery/admin-content-register-20261211/acceptance.sql; do
+            docker exec -i "$PG_CONTAINER" psql -U postgres -d content_ci -v ON_ERROR_STOP=1 < "$file"
+          done

@@ -1,0 +1,11 @@
+CREATE SCHEMA avofis_private;
+REVOKE ALL ON SCHEMA avofis_private FROM PUBLIC,anon,authenticated;
+CREATE TABLE public.jobs(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),office_id uuid,title text,description text,created_at timestamptz DEFAULT now());
+CREATE TABLE public.topics(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),title text NOT NULL,created_by uuid REFERENCES public.profiles(id),created_at timestamptz DEFAULT now());
+CREATE TABLE public.media_assets(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),url text,name text,type text,created_at timestamptz DEFAULT now());
+CREATE TABLE public.posts(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),topic_id uuid,author_id uuid,content text,created_at timestamptz DEFAULT now());
+CREATE TABLE public.applications(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),job_id uuid,user_id uuid,cv_url text,created_at timestamptz DEFAULT now());
+GRANT ALL ON public.jobs,public.topics,public.media_assets,public.posts,public.applications TO anon,authenticated;
+INSERT INTO public.jobs(id,title,description) VALUES('00000000-0000-4000-8000-000000000101','Original job','Preserve original description');
+INSERT INTO public.posts(content) VALUES('Existing fixture post');
+INSERT INTO public.applications(cv_url) VALUES('private fixture CV');
