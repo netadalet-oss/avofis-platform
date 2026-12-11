@@ -1,0 +1,33 @@
+name: AVOfis catalog post-release verification
+on:
+  push:
+    branches:
+      - work/avofis-menu-activation-20261211
+    paths:
+      - '.github/workflows/avofis-catalog-post-release.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        host: ["https://avofis.com","https://www.avofis.com"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify live catalog and source deep links
+        env:
+          CATALOG_HOST: ${{ matrix.host }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/avofis-catalog-live"
+          cp larenlex-2026/recovery/catalog-activation-20261211/browser.mjs "$RUNNER_TEMP/avofis-catalog-live/"
+          cd "$RUNNER_TEMP/avofis-catalog-live"
+          npm install --no-audit --no-fund --save-exact playwright@1.58.2
+          npx playwright install --with-deps chromium
+          node browser.mjs
