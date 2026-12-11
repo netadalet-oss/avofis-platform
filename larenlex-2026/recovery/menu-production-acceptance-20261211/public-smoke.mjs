@@ -8,7 +8,7 @@ try{
   await ctx.route("**/*",route=>["GET","HEAD","OPTIONS"].includes(route.request().method())?route.continue():route.abort());
   const page=await ctx.newPage();page.setDefaultTimeout(25000);
   assert.equal((await page.goto(host+"/",{waitUntil:"domcontentloaded"})).status(),200);
-  const nav=page.locator("#avofis-operation-nav");await nav.waitFor();assert.equal(await nav.locator("a").count(),4);
+  const nav=page.locator("#avofis-operation-nav");await nav.waitFor();assert.deepEqual(await nav.locator("a").evaluateAll(nodes=>nodes.map(a=>a.getAttribute("href"))),["/hizmet-merkezi","/hizmet-katalogu","/basvuru","/formlar","/dosyalarim"]);
   await nav.locator("a[href='/hizmet-merkezi']").click();await page.locator("#service-topics").waitFor();
   assert.deepEqual(await page.locator("#service-topics a").evaluateAll(nodes=>nodes.map(a=>({href:a.getAttribute("href"),label:a.textContent}))),modules.map(m=>({href:"/basvuru?module="+m.id,label:m.label})));
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"navigation overflow");
