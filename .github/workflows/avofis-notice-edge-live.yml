@@ -1,0 +1,22 @@
+name: AVOfis notification edge public denial acceptance
+on:
+  push:
+    branches:
+      - work/avofis-menu-activation-20261211
+    paths:
+      - '.github/workflows/avofis-notice-edge-live.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  denial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Confirm anonymous requests cannot trigger the notification worker
+        run: |
+          set -euo pipefail
+          for method in GET POST; do
+            code="$(curl --silent --show-error --max-time 15 --output "$RUNNER_TEMP/edge-denial.json" --write-out '%{http_code}' --request "$method" 'https://akigckpsktdxudumiwvm.supabase.co/functions/v1/avofis-offer-email-delivery')"
+            case "$code" in 401|403) echo "PASS: $method denied with $code";; *) echo "Unexpected status $code"; exit 1;; esac
+          done
