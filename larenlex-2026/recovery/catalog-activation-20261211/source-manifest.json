@@ -1,0 +1,113 @@
+{
+  "old": "dpl_3hyWW5eqBSS3mFSDRyaRE3gyDi5K",
+  "manifest": [
+    {
+      "path": "src/api/v2/public/capabilities.js",
+      "uid": "d8dce17f2f3944a2dbd2202d2f63723bfaf87728"
+    },
+    {
+      "path": "src/api/v2/public/triage.js",
+      "uid": "55092ce7427a767e98939cab37d00a3cf09428db"
+    },
+    {
+      "path": "src/api/v3/public/preparation.js",
+      "uid": "9cb72b76eeffe5de190b1cba8587a81b897e7467"
+    },
+    {
+      "path": "src/build.mjs",
+      "uid": "c4690b18d78313d4a5a39b08128f9820604860a9"
+    },
+    {
+      "path": "src/customer-config.mjs",
+      "uid": "4da065164623161877b8cde8f90bb19e8bfcf472"
+    },
+    {
+      "path": "src/customer.css",
+      "uid": "1135758b02904fdbe7b95a5e00c6403f3b53f85c"
+    },
+    {
+      "path": "src/customer.html",
+      "uid": "6dc5b23adee5aee5933d7fba697d63fadbb2de92"
+    },
+    {
+      "path": "src/customer.mjs",
+      "uid": "bcca1b43ebab7d2d809a2988d8a4d7010041163d"
+    },
+    {
+      "path": "src/index.html",
+      "uid": "28fb12a691b2ea364321970d90bcfb5f98828a6e"
+    },
+    {
+      "path": "src/lib/triage-policy.js",
+      "uid": "add4f51a1463b0fb912e45b222cac675013dbf08"
+    },
+    {
+      "path": "src/navigation-build.mjs",
+      "uid": "ebbed199822695535969296cde091d15b1989cfd"
+    },
+    {
+      "path": "src/p02-triage.css",
+      "uid": "ab7c7c2cb72f3c81a0389e99f841a1f2f29e6343"
+    },
+    {
+      "path": "src/p02-triage.mjs",
+      "uid": "075ffeaf56c04d1fa92c354d695e659621777e60"
+    },
+    {
+      "path": "src/p03-preparation.mjs",
+      "uid": "3925ea58ad00c3d100cc017db3af92daea9df697"
+    },
+    {
+      "path": "src/package.json",
+      "uid": "d18cdc34301a3541bbe38b763bc72f826aa50a37"
+    },
+    {
+      "path": "src/s10-scope.css",
+      "uid": "e8b533c310067dbdd5fe626315df0fef2bc0587e"
+    },
+    {
+      "path": "src/s11.css",
+      "uid": "b7ea1d5840090e97184c95ac7cd1823f48f377b9"
+    },
+    {
+      "path": "src/s11.js",
+      "uid": "0464e6ab718bbddb96985dce83cb725cc4f9b29e"
+    },
+    {
+      "path": "src/s11_2_editorial.css",
+      "uid": "7e977fa0760a9dea1278afd27628c9b031872968"
+    },
+    {
+      "path": "src/s11_2_editorial.js",
+      "uid": "f4794fd8ee362446c1d3b2e3223cf4acf78cc65c"
+    },
+    {
+      "path": "src/s13.css",
+      "uid": "9cdd8259d701343760ab6a993150e0c92fb1d905"
+    },
+    {
+      "path": "src/s14.css",
+      "uid": "a50cf85299c9e2270952e20c2543d95e58c15109"
+    },
+    {
+      "path": "src/workbench-config.mjs",
+      "uid": "600f05ef111edcd79060f128a0b078a4927592fa"
+    },
+    {
+      "path": "src/workbench-export.mjs",
+      "uid": "dfcf8d98cc26d331a43ed408bb2a4b1b298543e7"
+    },
+    {
+      "path": "src/workbench.css",
+      "uid": "5698a77bda6c5bfb9a9cd551d0f34b17f439f33a"
+    },
+    {
+      "path": "src/workbench.html",
+      "uid": "7b3be8b624f42864c542b24209a0027f600a7277"
+    },
+    {
+      "path": "src/workbench.mjs",
+      "uid": "9995b0d9da9ebf4cce7954cdf4ce88b11d7da7c7"
+    }
+  ]
+}

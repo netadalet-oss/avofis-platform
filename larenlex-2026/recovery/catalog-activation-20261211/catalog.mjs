@@ -1,0 +1,46 @@
+import {URL_BASE,PUBLIC_KEY} from './workbench-config.mjs';
+export const groups=[["calisma","İş ve Çalışma Hukuku"],["oturum","Oturum ve Göç İşlemleri"],["sosyal","Sosyal Güvenlik ve Emeklilik"],["vergi","Vergi ve Kamu Kararları"],["konut","Kira ve Gayrimenkul"],["tuketici","Tüketici ve Abonelik"],["banka","Banka, Kredi ve Sigorta"],["borc","Alacak ve Borç İşlemleri"],["aile","Aile, Nüfus ve Miras"],["ticaret","İşletme ve Ticaret"],["sinir","Türkiye – Avrupa İşlemleri"],["sozlesme","Sözleşmeler ve Belgeler"],["ulasim","Araç, Ulaşım ve Seyahat"],["egitim","Eğitim ve Sağlık"],["gumruk","Gümrük ve Dış Ticaret"],["veri","Kişisel Veriler ve Dijital Haklar"],["uyusmazlik","İtiraz ve Uyuşmazlık Çözümü"]];
+const names=new Map(groups);
+const $=id=>document.getElementById(id);
+const node=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;};
+const link=(text,href)=>{const a=node('a',text);a.href=href;a.className='catalog-action';return a;};
+const normalize=s=>String(s).normalize('NFC').toLocaleLowerCase('tr-TR').trim();
+const params=new URLSearchParams(location.search);
+let services=[],ready=false;
+for(const [id,title] of groups)$('category').add(new Option(title,id));
+const group=params.get('group')||'';
+$('category').value=names.has(group)?group:'';
+$('query').value=(params.get('q')||'').slice(0,120);
+function show(){
+ if(!ready)return;
+ const q=normalize($('query').value),g=$('category').value;
+ const found=services.filter(s=>(!g||s.group_id===g)&&(!q||normalize(s.service_id+' '+s.service_name+' '+names.get(s.group_id)).includes(q)));
+ $('count').textContent=found.length+' hizmet bulundu';
+ const frag=document.createDocumentFragment();
+ for(const s of found){
+  const card=node('article');card.className='catalog-card';card.dataset.service=s.service_id;
+  card.append(node('p',names.get(s.group_id)+' · '+s.service_id),node('h2',s.service_name));
+  const actions=node('div');actions.className='catalog-actions';
+  const module=s.group_id==='sinir'?'M18':s.group_id==='oturum'?'M19':s.group_id==='gumruk'||s.group_id==='ticaret'?'M20':s.group_id==='veri'?'M22':'M04';
+  const reference=(s.service_id+' — '+s.service_name).slice(0,160);
+  actions.append(link('Başvuru hazırla','/basvuru?'+new URLSearchParams({module,service:reference})),link('Form ve belgeleri aç','/formlar?'+new URLSearchParams({service:s.service_id})));
+  card.append(actions);frag.append(card);
+ }
+ if(!found.length)frag.append(node('p','Bu aramayla eşleşen hizmet yok. Kategori veya aramayı değiştirin.'));
+ $('results').replaceChildren(frag);
+ const next=new URLSearchParams();if(g)next.set('group',g);if($('query').value.trim())next.set('q',$('query').value.trim());history.replaceState(null,'',location.pathname+(next.size?'?'+next:''));
+}
+$('query').addEventListener('input',show);$('category').addEventListener('change',show);
+$('reset').addEventListener('click',()=>{$('query').value='';$('category').value='';show();});
+async function load(){
+ ready=false;$('retry').hidden=true;$('count').textContent='Hizmetler yükleniyor…';$('results').replaceChildren();
+ try{
+  if(new URL(URL_BASE).origin!=='https://lsqfczxxziavhspngbwd.supabase.co')throw Error('invalid source');
+  const q=new URLSearchParams({select:'service_id,service_name,group_id',order:'service_id.asc',limit:'1000'});
+  const r=await fetch(URL_BASE+'/rest/v1/ll_public_service_inventory?'+q,{headers:{apikey:PUBLIC_KEY,Accept:'application/json'},cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
+  if(!r.ok)throw Error('unavailable');
+  const list=await r.json();if(!Array.isArray(list)||list.length!==554||new Set(list.map(s=>s.service_id)).size!==554||list.some(s=>!/^P\d+\/\d+$/.test(s.service_id)||!names.has(s.group_id)||typeof s.service_name!=='string'||!s.service_name.trim()))throw Error('inventory mismatch');
+  services=list;ready=true;show();
+ }catch{$('count').textContent='Hizmet kataloğu doğrulanamadı. Yeniden deneyebilirsiniz.';$('retry').hidden=false;}
+}
+$('retry').addEventListener('click',load);load();
