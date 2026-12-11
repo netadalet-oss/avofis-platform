@@ -1,0 +1,55 @@
+name: AVOfis production public smoke and isolated admin UI
+on:
+  push:
+    branches:
+      - work/avofis-menu-activation-20261211
+    paths:
+      - 'larenlex-2026/recovery/menu-production-acceptance-20261211/**'
+      - '.github/workflows/avofis-menu-production-acceptance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Test actual production aliases
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/avofis-public"
+          cp larenlex-2026/recovery/menu-production-acceptance-20261211/public-smoke.mjs "$RUNNER_TEMP/avofis-public/"
+          cd "$RUNNER_TEMP/avofis-public"
+          npm install --no-audit --no-fund --save-exact playwright@1.58.2
+          npx playwright install --with-deps chromium
+          node public-smoke.mjs
+  isolated-admin:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build exact admin sources with synthetic public configuration only
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://akigckpsktdxudumiwvm.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: synthetic_public_fixture_only
+          NEXT_TELEMETRY_DISABLED: '1'
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/avofis-admin"
+          cp -a admin/src admin/package.json admin/tsconfig.json admin/next.config.js admin/next-env.d.ts admin/postcss.config.js admin/tailwind.config.js "$RUNNER_TEMP/avofis-admin/"
+          cp larenlex-2026/recovery/menu-production-acceptance-20261211/admin-local.mjs "$RUNNER_TEMP/avofis-admin/"
+          cd "$RUNNER_TEMP/avofis-admin"
+          npm install --ignore-scripts --no-audit --no-fund
+          npm run build
+          npm install --no-audit --no-fund --save-exact playwright@1.58.2
+          npx playwright install --with-deps chromium
+          npm run start -- -H 127.0.0.1 > "$RUNNER_TEMP/admin-start.log" 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do if curl -fsS http://127.0.0.1:3001/auth/login >/dev/null; then break; fi; sleep 1; done
+          node admin-local.mjs
