@@ -14,8 +14,8 @@ ALTER TABLE service_permission ENABLE ROW LEVEL SECURITY;
 ALTER TABLE service_permission FORCE ROW LEVEL SECURITY;
 ALTER TABLE partner_credential ENABLE ROW LEVEL SECURITY;
 ALTER TABLE partner_credential FORCE ROW LEVEL SECURITY;
-ALTER TABLE institution_adapter ENABLE ROW LEVEL SECURITY;
-ALTER TABLE institution_adapter FORCE ROW LEVEL SECURITY;
-ALTER TABLE psp_configuration ENABLE ROW LEVEL SECURITY;
-ALTER TABLE psp_configuration FORCE ROW LEVEL SECURITY;
+ALTER TABLE agency_adapter ENABLE ROW LEVEL SECURITY;
+ALTER TABLE agency_adapter FORCE ROW LEVEL SECURITY;
+ALTER TABLE psp_adapter ENABLE ROW LEVEL SECURITY;
+ALTER TABLE psp_adapter FORCE ROW LEVEL SECURITY;
 -- Default deny (no policies) until a separately reviewed grant and testing.

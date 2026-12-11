@@ -22,7 +22,7 @@ public class PublicServiceDetailView extends VerticalLayout implements HasUrlPar
       new H2("İlgili belgeler"),
       new Paragraph(service.formCount()+" ilgili belge kaydı"),
       new Paragraph(service.controlCount()+" işlem ve inceleme eki"),
-      new Anchor("/portal/index.html#/basvuru/"+service.id().replace('/','-'),"Başvuru yap"),
-      new Anchor("/portal/index.html#/is-ver/"+service.id().replace('/','-'),"Teklif iste"));
+      new Anchor("/triage?service="+service.id().replace('/','-'),"Ücretsiz ön inceleme"),
+      new Paragraph("Gerçek başvuru, teklif ve özel dosya kayıtları kimlik ve yetki entegrasyonu tamamlanana kadar kapalıdır."));
  }
 }

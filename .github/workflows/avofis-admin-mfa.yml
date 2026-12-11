@@ -1,0 +1,42 @@
+name: AVOfis MFA and profile role acceptance
+on:
+  push:
+    branches:
+      - work/larenlex-functional-recovery-20261208
+    paths:
+      - 'admin/**'
+      - 'larenlex-2026/recovery/admin-mfa-20261210/**'
+      - '.github/workflows/avofis-admin-mfa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mfa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:16.9
+        env:
+          POSTGRES_PASSWORD: local_ci_only
+          POSTGRES_DB: admin_mfa_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: node --experimental-strip-types --test admin/tests/admin-security.test.mjs
+      - name: Test real PostgreSQL policy semantics with synthetic roles
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          for file in fixture.sql candidate-mfa.sql acceptance.sql; do
+            docker exec -i "$PG_CONTAINER" psql -U postgres -d admin_mfa_ci -v ON_ERROR_STOP=1 < larenlex-2026/recovery/admin-mfa-20261210/"$file"
+          done

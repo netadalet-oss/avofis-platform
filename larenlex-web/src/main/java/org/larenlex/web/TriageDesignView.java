@@ -23,7 +23,7 @@ public class TriageDesignView extends VerticalLayout {
   Button evaluate=new Button("Ön kontrol senaryosunu göster",e->{
    boolean reserved=service.getValue().equals("Mahkeme temsili");
    var d=ScopeGate.assess(new ScopeGate.Request(country.getValue(),service.getValue(),reserved,
-    authority.getValue(),conflict.getValue(),false,partner.getValue()));
+    authority.getValue(),conflict.getValue(),partner.getValue()));
    decision.setText(d.result()+" · ücret 0 € · sözleşme/PSP BLOCKED");
   });
   add(country,service,authority,conflict,partner,evaluate,decision);

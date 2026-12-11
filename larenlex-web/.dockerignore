@@ -1,0 +1,12 @@
+# Only the explicit Java source context; never include repository secrets.
+**
+!pom.xml
+!src/
+!src/**
+!frontend/
+!frontend/**
+!data/
+!data/modules.tsv
+!data/services-v86.tsv
+!Dockerfile
+!Dockerfile.vercel

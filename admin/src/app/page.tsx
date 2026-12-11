@@ -1,38 +1,5 @@
-const sections = [
-  "Dashboard",
-  "Kullanıcı Yönetimi",
-  "Rol ve Yetki Yönetimi",
-  "CMS Sayfa Yönetimi",
-  "Menü Yönetimi",
-  "Medya Kütüphanesi",
-  "Forum Moderasyonu",
-  "İçtihat Yönetimi",
-  "Mevzuat Yönetimi",
-  "Kariyer Yönetimi",
-  "Bildirim Şablonları",
-  "Analitik",
-  "Audit Log",
-  "Sistem Ayarları"
-];
-
-export default function AdminHome() {
-  return (
-    <main className="min-h-screen bg-[#07111f] text-white">
-      <div className="container-shell py-16">
-        <div className="rounded-[28px] border border-white/10 bg-white/5 p-8">
-          <h1 className="text-3xl font-semibold">AvOfis Admin</h1>
-          <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-300">
-            Bu panel; dosya yüklemeden, GitHub kullanmadan, doğrudan web arayüzü üzerinden menü, başlık, blok, içerik ve görsel düzenleme mantığına göre tasarlanmıştır. Kalıcı kullanım için API ve veritabanı bağlantısı gereklidir.
-          </p>
-          <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-            {sections.map((section) => (
-              <div key={section} className="rounded-2xl border border-white/10 bg-slate-950/50 p-4 text-sm text-slate-200">
-                {section}
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </main>
-  );
-}
+import Link from "next/link";
+import {SiteHeader} from "@/components/site-header";
+const ready=[{title:"Başvuru ve evrak işlem masası",href:"/cases",desc:"Gelen başvurular, dosya editörü ve safahat"},{title:"Hazırlık ve yapılandırma",href:"/settings",desc:"Kapalı işlevlerin bilgi giriş ve kayıt merkezi; etkinleştirme yapmaz"},{title:"Yönetim özeti",href:"/dashboard",desc:"Canlı CMS ve audit kayıt sayıları"},{title:"CMS sayfa ve menü düzenleme",href:"/cms",desc:"Mevcut sayfa, menü, modül ve footer kayıtları"},{title:"Denetim izi",href:"/audit",desc:"Veritabanında kaydedilen değişiklik hash'leri"}];
+const pending=["Kullanıcı/rol yönetim işlemleri","Medya kütüphanesi","Forum moderasyonu","İçtihat/mevzuat yönetimi","Kariyer yönetimi","Bildirim şablonları","Diğer analitik ve sistem yönetimi"];
+export default function AdminHome(){return <main><SiteHeader/><section className="container-shell py-12 space-y-6"><h1 className="text-3xl font-semibold">AVOfis yönetim merkezi</h1><p>Doğrulanmış yönetici oturumu ve MFA gerektirir.</p><div className="grid md:grid-cols-3 gap-4">{ready.map(x=><Link className="panel p-6 hover:bg-white/10" key={x.href} href={x.href}><h2 className="font-semibold">{x.title}</h2><p className="mt-2 text-sm text-slate-300">{x.desc}</p></Link>)}</div><h2 className="text-xl font-semibold">Henüz teknik kabulü tamamlanmamış yönetim işlevleri</h2><div className="grid md:grid-cols-3 gap-3">{pending.map(x=><div key={x} className="rounded border border-white/10 p-4 text-slate-400">{x}</div>)}</div></section></main>;}

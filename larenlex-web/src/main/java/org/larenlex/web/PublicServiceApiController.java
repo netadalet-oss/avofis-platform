@@ -25,7 +25,7 @@ public final class PublicServiceApiController {
                                            @RequestParam(defaultValue="0") int offset,
                                            @RequestParam(defaultValue="24") int limit){
   if(q.length()>150||group.length()>70||offset<0||offset>554||limit<1||limit>60)
-    throw new IllegalArgumentException("Invalid service search pagination");
+    return ResponseEntity.badRequest().build();
   // Dataset is bounded at the verified 554-record v86 inventory.
   var all=services.search(q,group,554);
   List<ServiceView> page=all.stream().skip(offset).limit(limit).map(PublicServiceApiController::view).toList();

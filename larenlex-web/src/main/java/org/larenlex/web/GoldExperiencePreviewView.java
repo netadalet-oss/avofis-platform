@@ -58,6 +58,13 @@ public class GoldExperiencePreviewView extends VerticalLayout {
   {3,5,9,10,11,12,16,18,19,20},
   {3,5,9,10,12,17,18,22}
  };
+ public static Set<String> visibleDesignModules(String role) {
+  int index=List.of("visitor","applicant","professional","manager","admin","legal","finance","partner","institution").indexOf(role);
+  if(index<0)return Set.of();
+  Set<String> ids=new LinkedHashSet<>();
+  for(int n:VISIBLE[index])ids.add(String.format(Locale.ROOT,"M%02d",n));
+  return Collections.unmodifiableSet(ids);
+ }
  private final Select<String> selector = new Select<>();
  private final VerticalLayout stage = new VerticalLayout();
 

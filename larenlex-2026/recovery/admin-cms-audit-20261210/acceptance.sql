@@ -1,0 +1,23 @@
+\set ON_ERROR_STOP on
+SET ROLE authenticated;
+SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000001","aal":"aal2","is_anonymous":false}',false);
+UPDATE public.pages SET content=jsonb_set(content,'{hero,title}','"audit test"');
+UPDATE public.site_settings SET value='["synthetic updated"]';
+UPDATE public.site_settings SET value=value;
+SELECT public.check_true((SELECT count(*)=2 FROM public.avofis_cms_audit),'two actual changes, no no-op log');
+SELECT public.check_true((SELECT count(*)=2 FROM public.avofis_cms_audit WHERE actor_id='00000000-0000-4000-8000-000000000001' AND actor_kind='ACCOUNT' AND before_sha256<>after_sha256),'verified actor and distinct hashes');
+SELECT public.check_true((SELECT after_sha256=encode(sha256(convert_to('json:'||p.content::text,'UTF8')),'hex') FROM public.avofis_cms_audit a JOIN public.pages p ON a.target_id=p.id WHERE a.target_table='pages'),'hash matches persisted content');
+SELECT public.expect_denied('DELETE FROM public.avofis_cms_audit','admin cannot delete audit');
+SELECT public.expect_denied('UPDATE public.avofis_cms_audit SET actor_kind=''SYSTEM''','admin cannot update audit');
+SELECT public.expect_denied('INSERT INTO public.avofis_cms_audit DEFAULT VALUES','admin cannot forge audit');
+SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000001","aal":"aal1","is_anonymous":false}',false);
+SELECT public.check_true((SELECT count(*)=0 FROM public.avofis_cms_audit),'AAL1 admin cannot read audit');
+SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000002","aal":"aal2","is_anonymous":false}',false);
+SELECT public.check_true((SELECT count(*)=0 FROM public.avofis_cms_audit),'nonadmin AAL2 cannot read audit');
+RESET ROLE;
+SET ROLE anon;
+SELECT set_config('request.jwt.claims','{}',false);
+SELECT public.expect_denied('SELECT * FROM public.avofis_cms_audit','anon cannot read audit');
+RESET ROLE;
+SELECT public.check_true((SELECT count(*)=2 FROM public.avofis_cms_audit),'no unauthorized audit row changes');
+SELECT public.check_true(NOT has_schema_privilege('authenticated','avofis_private','USAGE') AND NOT has_function_privilege('authenticated','avofis_private.audit_cms_update()','EXECUTE'),'trigger not directly callable');

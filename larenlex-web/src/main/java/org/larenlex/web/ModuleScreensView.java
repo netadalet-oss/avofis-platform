@@ -20,7 +20,7 @@ public class ModuleScreensView extends VerticalLayout implements HasUrlParameter
    new Paragraph("W1 tasarımı; gerçek rol yetkilendirmesi veya özel dosya erişimi değildir."));
   Tabs tabs=new Tabs();
   for(String label:sections)tabs.add(new Tab(label));
-  tabs.addSelectedChangeListener(e->{int i=e.getSelectedIndex();if(i>=0&&i<4)show(moduleId,sections.get(i),i);});
+  tabs.addSelectedChangeListener(e->{int i=e.getSource().getSelectedIndex();if(i>=0&&i<4)show(moduleId,sections.get(i),i);});
   add(tabs,panel);show(moduleId,sections.get(0),0);
  }
  private void show(String moduleId,String section,int index){
@@ -34,7 +34,7 @@ public class ModuleScreensView extends VerticalLayout implements HasUrlParameter
   };
   if(!catalogGroup.isBlank()){
    panel.add(new Paragraph("v86 kaynak metaveri grubu: "+catalogGroup+
-     "; özgün tam metin ve müşteri kayıtları kapalı."),new Anchor("/catalog","Aranabilir katalogu aç"));
+     "; özgün tam metin ve müşteri kayıtları kapalı."),new Anchor("/catalog?group="+catalogGroup,"Aranabilir katalogu aç"));
   }else{
    panel.add(new Paragraph("Gerçek işlem, ödeme, kurum bağlantısı ve hukukî yayın onayı yok: BLOCKED."));
   }
