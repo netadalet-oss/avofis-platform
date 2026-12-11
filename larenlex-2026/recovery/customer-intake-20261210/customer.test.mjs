@@ -12,3 +12,17 @@ test("unverified account cannot submit",async()=>{const a=createApi({url,key},as
 
 test("six character minimum, mixed case and digit, longer allowed",()=>{for(const p of ["Abc123","A1bcdefghij"])assert.equal(validPassword(p),true);for(const p of ["abc123","ABC123","Abcdef","Ab12",""])assert.equal(validPassword(p),false);assert(validPhone("+31612345678"));assert(!validPhone("0612345678"));assert(validCase("AV-"+"A".repeat(24),"a".repeat(32)));});
 test("verified phone OTP accepted, unconfirmed denied; password updates use authenticated API",async()=>{let confirmed=true;const calls=[];const a=createApi({url,key},async(u,o)=>{calls.push([u,o]);if(u.endsWith("/otp"))return Response.json({});if(u.endsWith("/verify"))return Response.json({access_token:"fixture"});if(u.endsWith("/user")&&o.method==="GET")return Response.json({id,phone:"+31612345678",phone_confirmed_at:confirmed?"2026-12-10":null,is_anonymous:false});if(u.endsWith("/user")&&o.method==="PUT"){assert.equal(o.headers.Authorization,"Bearer fixture");assert.equal(JSON.parse(o.body).password,"Abc123");return Response.json({id});}throw Error("unexpected");});await a.startOtp("whatsapp","+31612345678");assert.equal(JSON.parse(calls[0][1].body).channel,"whatsapp");await a.verifyOtp("whatsapp","+31612345678","123456");await a.changePassword("Abc123");confirmed=false;await assert.rejects(a.changePassword("Abc123"));});
+
+test("eight-digit email OTP reaches Supabase while phone still requires six digits", async () => {
+  const calls = [];
+  const api = createApi({url, key}, async (endpoint, request) => {
+    if (endpoint.endsWith("/verify")) {
+      calls.push(JSON.parse(request.body));
+      return Response.json({access_token: "fixture"});
+    }
+    return Response.json(verified);
+  });
+  await api.verifyOtp("email", verified.email, "12345678");
+  await assert.rejects(api.verifyOtp("sms", "+31612345678", "12345678"), /OTP/);
+  assert.deepEqual(calls, [{email: verified.email, type: "email", token: "12345678"}]);
+});
