@@ -10,7 +10,7 @@ on:
 permissions:
   contents: read
 jobs:
-  browser:
+  public-browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
@@ -25,10 +25,11 @@ jobs:
           cd "$RUNNER_TEMP/avofis-menu"
           npm install --no-audit --no-fund --save-exact playwright@1.58.2
           npx playwright install --with-deps chromium
-      - name: Verify 21 public topics and all protected admin routes in desktop/mobile
+      - name: Verify all 21 customer topics in desktop/mobile
+        env:
+          AVOFIS_SCOPE: public
         run: node "$RUNNER_TEMP/avofis-menu/navigation-browser.mjs"
       - name: Verify preview workbench against actual public source hashes
-        if: ${{ !cancelled() }}
         env:
           LLX_TEST_OUTPUT: ${{ runner.temp }}/avofis-menu-evidence
           LLX_ACCEPTANCE_HOST: https://larenlex-is-platformu-kullanim-rehberi-kpjjfr0mp.vercel.app
@@ -43,3 +44,20 @@ jobs:
           path: ${{ runner.temp }}/avofis-menu-evidence/
           if-no-files-found: error
           retention-days: 30
+  admin-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install pinned Chromium
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/avofis-menu"
+          cp larenlex-2026/recovery/portal-menu-20261211/navigation-browser.mjs "$RUNNER_TEMP/avofis-menu/"
+          cd "$RUNNER_TEMP/avofis-menu"
+          npm install --no-audit --no-fund --save-exact playwright@1.58.2
+          npx playwright install --with-deps chromium
+      - name: Verify protected admin route and synthetic role navigation
+        run: node "$RUNNER_TEMP/avofis-menu/navigation-browser.mjs"

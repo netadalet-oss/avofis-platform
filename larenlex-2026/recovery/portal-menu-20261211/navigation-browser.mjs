@@ -23,10 +23,11 @@ try{
   }
   assert.equal((await page.goto(publicHost+"/dosyalarim",{waitUntil:"domcontentloaded"})).status(),200);
   await page.waitForFunction(()=>document.querySelector("h1")?.textContent==="Başvurularım");assert.equal(await page.locator("#list-panel").isVisible(),false);
+  if(process.env.AVOFIS_SCOPE==="public"){console.log(JSON.stringify({name,publicTopics:21,internalTopics:0,trackingRequiresLogin:true,productionWrites:0}));await ctx.close();continue;}
   for(const r of routes){
    const res=await page.goto(adminHost+r,{waitUntil:"domcontentloaded"});assert.equal(res.status(),200);
    await page.waitForURL(u=>u.pathname==="/auth/login"||u.pathname==="/login");
-   await page.locator("input[type=password]").waitFor({state:"visible"});
+   try{await page.locator("input[type=password]").waitFor({state:"visible"});}catch(e){console.error("Unauthenticated admin route:",r,"login path:",new URL(page.url()).pathname,"title:",await page.title(),"body:",(await page.locator("body").innerText()).slice(0,350));throw e;}
    assert.equal(await page.locator("input[type=password]").count(),1);
    assert.equal(await page.getByText("İç işlem notu (müşteriye görünmez)").count(),0);
    if(r==="/guest-intake")assert.equal(new URL(page.url()).searchParams.get("next"),r);
@@ -34,6 +35,8 @@ try{
   console.log(JSON.stringify({name,publicTopics:21,internalTopics:0,adminProtectedRoutes:routes.length,trackingRequiresLogin:true,productionWrites:0}));
   await ctx.close();
  }
+ if(process.env.AVOFIS_SCOPE==="public")process.exitCode=0;
+ else {
  // Test client-side admin navigation with an isolated, mocked session; never send a synthetic token to a real provider.
  const ctx=await browser.newContext({viewport:{width:1440,height:900}});
  const uid="00000000-0000-4000-8000-000000000033",email="synthetic@example.invalid",now=Math.floor(Date.now()/1000);
@@ -57,4 +60,5 @@ try{
  for(const id of sections){await p.goto(adminHost+"/"+id,{waitUntil:"domcontentloaded"});await p.getByRole("link",{name:"İlgili hazırlık bilgilerini aç ve kaydet"}).waitFor();assert.equal(await p.getByRole("link",{name:"İlgili hazırlık bilgilerini aç ve kaydet"}).getAttribute("href"),"/settings#admin_"+id);}
  console.log("PASS: nine authenticated navigation pages rendered with synthetic AAL2 session; no real authentication or writes");
  await ctx.close();
+ }
 }finally{await browser.close();}

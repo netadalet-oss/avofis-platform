@@ -1,8 +1,8 @@
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-const host=process.env.LLX_ACCEPTANCE_HOST || 'https://avofis.com';
-assert(['https://avofis.com','https://www.avofis.com','https://larenlex-is-platformu-kullanim-rehberi-kpjjfr0mp.vercel.app'].includes(host));
+const testHost=process.env.LLX_ACCEPTANCE_HOST || 'https://avofis.com';
+assert(['https://avofis.com','https://www.avofis.com','https://larenlex-is-platformu-kullanim-rehberi-kpjjfr0mp.vercel.app'].includes(testHost));
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
@@ -14,8 +14,8 @@ const results=[];
 const token='SENTETIK TEST — İı Şş Ğğ Üü Öö Çç';
 try {
  for(const [name,host,viewport] of [
-  ['desktop',host,{width:1440,height:1000}],
-  ['mobile',host,{width:390,height:844}]
+  ['desktop',testHost,{width:1440,height:1000}],
+  ['mobile',testHost,{width:390,height:844}]
  ]){
   const ctx=await browser.newContext({viewport,acceptDownloads:true,isMobile:name==='mobile',hasTouch:name==='mobile'});
   // Only public read requests are permitted; no signups, mutations or real client data.
