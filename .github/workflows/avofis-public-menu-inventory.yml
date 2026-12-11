@@ -1,0 +1,36 @@
+name: AVOfis public menu inventory and response preservation
+on:
+  push:
+    branches:
+      - work/avofis-menu-activation-20261211
+    paths:
+      - 'larenlex-2026/recovery/public-menu-inventory-20261211/**'
+      - '.github/workflows/avofis-public-menu-inventory.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Capture public anonymous menu response and rendered controls
+        env:
+          MENU_OUT: ${{ runner.temp }}/avofis-public-menu-inventory
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/avofis-public-inventory"
+          cp larenlex-2026/recovery/public-menu-inventory-20261211/inventory.mjs "$RUNNER_TEMP/avofis-public-inventory/"
+          cd "$RUNNER_TEMP/avofis-public-inventory"
+          npm install --no-audit --no-fund --save-exact playwright@1.58.2
+          npx playwright install --with-deps chromium
+          node inventory.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: avofis-public-menu-inventory
+          path: ${{ runner.temp }}/avofis-public-menu-inventory/
+          if-no-files-found: error
+          retention-days: 30
