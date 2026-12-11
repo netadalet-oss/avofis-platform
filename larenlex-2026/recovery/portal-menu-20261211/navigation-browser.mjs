@@ -26,6 +26,7 @@ try{
   for(const r of routes){
    const res=await page.goto(adminHost+r,{waitUntil:"domcontentloaded"});assert.equal(res.status(),200);
    await page.waitForURL(u=>u.pathname==="/auth/login"||u.pathname==="/login");
+   await page.locator("input[type=password]").waitFor({state:"visible"});
    assert.equal(await page.locator("input[type=password]").count(),1);
    assert.equal(await page.getByText("İç işlem notu (müşteriye görünmez)").count(),0);
    if(r==="/guest-intake")assert.equal(new URL(page.url()).searchParams.get("next"),r);

@@ -28,6 +28,7 @@ jobs:
       - name: Verify 21 public topics and all protected admin routes in desktop/mobile
         run: node "$RUNNER_TEMP/avofis-menu/navigation-browser.mjs"
       - name: Verify preview workbench against actual public source hashes
+        if: ${{ !cancelled() }}
         env:
           LLX_TEST_OUTPUT: ${{ runner.temp }}/avofis-menu-evidence
           LLX_ACCEPTANCE_HOST: https://larenlex-is-platformu-kullanim-rehberi-kpjjfr0mp.vercel.app
