@@ -46,7 +46,7 @@ export function mountCaseWorkspace(root,api){
   const q=search.value.toLocaleLowerCase("tr-TR").trim(),f=filter.value;
   const found=rows.filter(r=>(f==="ALL"||(f==="CLOSED"?r.status==="CLOSED":r.status!=="CLOSED"))&&(!q||(r.case_number+" "+r.subject).toLocaleLowerCase("tr-TR").includes(q)));
   list.replaceChildren();if(!found.length)list.append(node("p","Bu sorguda dosya bulunamadı."));
-  for(const r of found){if(!uuid.test(r.id)||!Object.hasOwn(states,r.status))continue;const a=node("article",undefined,{class:"record"});a.append(node("h3",r.subject),node("p",r.case_number+" · "+(r.mode==="TEST"?"TEST · ":"")+states[r.status]),btn("Dosyayı aç",()=>void open(r.id)));list.append(a);}
+  for(const r of found){if(!uuid.test(r.id)||!Object.hasOwn(states,r.status))continue;const a=node("article",undefined,{class:"record"});a.append(node("h3",r.subject),node("p",r.case_number+" · "+(r.mode==="TEST"?"TEST · ":"")+states[r.status]),btn("Dosyayı aç",()=>void open(r.id,"result")));list.append(a);}
  }
  search.addEventListener("input",renderList);filter.addEventListener("change",renderList);
  function clear(){seq++;busy=false;drafts.clear();rows=[];current=null;tab="details";status.textContent="";list.replaceChildren();detail.replaceChildren();search.value="";filter.value="ALL";}
@@ -83,5 +83,6 @@ export function mountCaseWorkspace(root,api){
   });
   panel.append(form);
  }
- return {load,open,clear};
+ async function openResultForApplication(id){if(!uuid.test(id)||busy)return false;await load();const found=rows.find(r=>r.intake_id===id);if(!found){status.textContent="Ödeme ve dosya açılışı henüz doğrulanmadı.";return false;}await open(found.id,"result");return current?.id===found.id;}
+ return {load,open,clear,openResultForApplication};
 }
