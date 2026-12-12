@@ -1,0 +1,37 @@
+name: AVOfis role-specific portal workspace acceptance
+on:
+  push:
+    branches:
+      - work/avofis-menu-activation-20261211
+    paths:
+      - 'larenlex-2026/recovery/portal-workspace-20261212/**'
+      - '.github/workflows/avofis-portal-workspace.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Desktop and mobile with mocked account; no customer writes
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/avofis-workspace"
+          cp larenlex-2026/recovery/portal-workspace-20261212/portal-shell-browser.mjs "$RUNNER_TEMP/avofis-workspace/"
+          cd "$RUNNER_TEMP/avofis-workspace"
+          npm install --no-audit --no-fund --save-exact playwright@1.58.2
+          npx playwright install --with-deps chromium
+          node portal-shell-browser.mjs
+  admin-safety:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Existing access and MFA regression
+        run: node --experimental-strip-types --test admin/tests/admin-security.test.mjs
