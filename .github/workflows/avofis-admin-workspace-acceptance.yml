@@ -1,0 +1,125 @@
+name: AVOfis isolated administration workspace acceptance
+on:
+  push:
+    branches:
+      - work/avofis-menu-activation-20261211
+    paths:
+      - '.github/workflows/avofis-admin-workspace-acceptance.yml'
+      - 'admin/src/components/site-header.tsx'
+      - 'admin/src/app/globals.css'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      NEXT_PUBLIC_SUPABASE_URL: https://fixture.supabase.co
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: synthetic-public-key-not-a-real-credential
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build exact admin source with isolated fixture configuration
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/avofis-admin-fixture"
+          cp -a admin/. "$RUNNER_TEMP/avofis-admin-fixture/"
+          cd "$RUNNER_TEMP/avofis-admin-fixture"
+          npm install --no-audit --no-fund --ignore-scripts
+          npm run build
+          npm install --no-audit --no-fund --ignore-scripts --save-exact playwright@1.58.2
+          npx playwright install --with-deps chromium
+          ./node_modules/.bin/next start -H 127.0.0.1 -p 3101 > "$RUNNER_TEMP/avofis-admin-fixture.log" 2>&1 &
+          for i in $(seq 1 50); do
+            if curl -fsS http://127.0.0.1:3101/ > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/avofis-admin-fixture.log"
+          exit 1
+      - name: Anonymous, non-admin, MFA and authorized navigation browser fixtures
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/avofis-admin-fixture"
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {createHmac} from 'node:crypto';
+          import {chromium} from 'playwright';
+          const host='http://127.0.0.1:3101',api='https://fixture.supabase.co';
+          const uid='00000000-0000-4000-8000-000000000033';
+          const routes=['/','/dashboard','/cases','/guest-intake','/cms','/audit','/settings','/users','/roles','/media','/forum','/statutes','/careers','/notifications','/analytics','/menus'];
+          const user={id:uid,aud:'authenticated',role:'authenticated',email:'fixture@example.invalid',email_confirmed_at:'2026-01-01T00:00:00Z',created_at:'2026-01-01T00:00:00Z',is_anonymous:false,app_metadata:{},user_metadata:{role:'super_admin'},factors:[]};
+          const enc=x=>Buffer.from(JSON.stringify(x)).toString('base64url');
+          const session=aal=>{
+            const now=Math.floor(Date.now()/1000),body=enc({alg:'HS256',typ:'JWT'})+'.'+enc({sub:uid,aud:'authenticated',role:'authenticated',aal,iat:now,exp:now+3600,session_id:uid,amr:[{method:'password',timestamp:now}]});
+            return {access_token:body+'.'+createHmac('sha256','local-fixture-only').update(body).digest('base64url'),refresh_token:'fixture-refresh',token_type:'bearer',expires_in:3600,expires_at:now+3600,user};
+          };
+          const browser=await chromium.launch();
+          try{
+            for(const [name,viewport] of [['desktop',{width:1440,height:900}],['mobile',{width:393,height:873}]]){
+              for(const [mode,role,aal] of [['anonymous','user',null],['non-admin','user','aal2'],['mfa','admin','aal1'],['authorized','admin','aal2']]){
+                const ctx=await browser.newContext({viewport,isMobile:name==='mobile',hasTouch:name==='mobile'});
+                let writes=0,unexpected=0;
+                if(aal)await ctx.addInitScript(({host,session})=>{if(location.origin===host&&!localStorage.getItem('sb-fixture-auth-token'))localStorage.setItem('sb-fixture-auth-token',JSON.stringify(session));},{host,session:session(aal)});
+                await ctx.route('**/*',async r=>{
+                  const req=r.request(),u=new URL(req.url());
+                  if(u.origin===host)return ['GET','HEAD','OPTIONS'].includes(req.method())?r.continue():r.abort();
+                  if(u.origin!==api){unexpected++;return r.abort();}
+                  const headers={'access-control-allow-origin':host,'access-control-allow-methods':'GET,HEAD,POST,OPTIONS','access-control-allow-headers':req.headers()['access-control-request-headers']||'*','content-range':'0-0/0'};
+                  const json=(data,status=200)=>r.fulfill({status,headers,contentType:'application/json',body:JSON.stringify(data)});
+                  if(req.method()==='OPTIONS')return r.fulfill({status:204,headers});
+                  if(u.pathname==='/auth/v1/user')return aal?json(user):json({message:'Not signed in'},401);
+                  if(u.pathname==='/rest/v1/profiles')return json({id:uid,role});
+                  if(req.method()==='HEAD')return r.fulfill({status:200,headers});
+                  if(req.method()==='GET')return json([]);
+                  if(u.pathname==='/rest/v1/rpc/avofis_guest_admin_list'&&req.method()==='POST')return json([]);
+                  writes++;return r.abort();
+                });
+                const p=await ctx.newPage();p.setDefaultTimeout(15000);
+                const errors=[];p.on('pageerror',e=>errors.push(String(e.message)));
+                if(mode==='anonymous'){
+                  for(const path of routes){
+                    await p.goto(host+path,{waitUntil:'domcontentloaded'});
+                    await p.waitForURL(u=>u.pathname==='/auth/login');
+                    await p.locator('input[type=password]').waitFor();
+                    assert.equal(await p.locator('.admin-sidebar').count(),0);
+                    assert.equal(new URL(p.url()).searchParams.get('next'),path);
+                  }
+                }else if(mode==='non-admin'){
+                  await p.goto(host+'/cases');
+                  await p.getByRole('heading',{name:'Erişim reddedildi'}).waitFor();
+                  assert.equal(await p.locator('.admin-sidebar').count(),0);
+                }else if(mode==='mfa'){
+                  await p.goto(host+'/dashboard');
+                  await p.getByRole('heading',{name:'Yönetici güvenliği · MFA'}).waitFor();
+                  assert.equal(await p.locator('.admin-sidebar').count(),0);
+                }else{
+                  await p.goto(host+'/');
+                  await p.getByRole('heading',{name:'AVOfis yönetim merkezi'}).waitFor();
+                  const side=p.locator('.admin-sidebar'),toggle=p.locator('.admin-menu-toggle'),tabs=p.locator('.admin-tabs');
+                  if(name==='mobile'){assert(!(await side.isVisible()));await toggle.click();await side.waitFor();assert.equal(await toggle.getAttribute('aria-expanded'),'true');}
+                  else{await side.waitFor();const bounds=await side.boundingBox();const work=await p.locator('main > section').boundingBox();assert(bounds&&work&&work.x>=bounds.x+bounds.width);await toggle.click();await side.waitFor({state:'hidden'});await toggle.click();await side.waitFor();}
+                  const search=p.locator('.admin-menu-search');await search.fill('Başvuru işlem masası');assert.equal(await side.locator('nav a:visible').count(),1);
+                  await search.fill('');
+                  await side.locator('details').filter({hasText:'Müşteri ve iş işlemleri'}).locator('summary').click();
+                  await side.locator('a[href="/cases"]').click();
+                  await p.waitForURL(u=>u.pathname==='/cases');
+                  await p.getByRole('heading',{name:'Başvuru ve evrak işlem masası'}).waitFor();
+                  assert.equal(await tabs.locator('a[href="/cases"]').getAttribute('aria-current'),'page');
+                  if(name==='mobile')assert(!(await side.isVisible()));
+                  await tabs.locator('a[href="/guest-intake"]').click();
+                  await p.waitForURL(u=>u.pathname==='/guest-intake');
+                  await p.getByRole('heading',{name:'Yeni başvurular ve ön onay'}).waitFor();
+                  assert.equal(await tabs.locator('a[href="/guest-intake"]').getAttribute('aria-current'),'page');
+                  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'horizontal overflow');
+                }
+                assert.equal(writes,0,'unexpected fixture mutation');
+                assert.equal(errors.length,0,JSON.stringify(errors));
+                console.log(JSON.stringify({name,mode,protectedRoutes:mode==='anonymous'?routes.length:undefined,workspaceVisible:mode==='authorized',fixtureWrites:writes,externalRequestsBlocked:unexpected}));
+                await ctx.close();
+              }
+            }
+          }finally{await browser.close();}
+          JS
