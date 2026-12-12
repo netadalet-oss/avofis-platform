@@ -7,6 +7,7 @@ on:
       - '.github/workflows/avofis-admin-workspace-acceptance.yml'
       - 'admin/src/components/site-header.tsx'
       - 'admin/src/app/globals.css'
+      - 'admin/src/app/cases/page.tsx'
   workflow_dispatch:
 permissions:
   contents: read
@@ -50,6 +51,7 @@ jobs:
           const host='http://127.0.0.1:3101',api='https://fixture.supabase.co';
           const uid='00000000-0000-4000-8000-000000000033';
           const routes=['/','/dashboard','/cases','/guest-intake','/cms','/audit','/settings','/users','/roles','/media','/forum','/statutes','/careers','/notifications','/analytics','/menus'];
+          const fixtureCase={id:'00000000-0000-4000-8000-000000000044',owner_id:uid,created_at:'2026-01-01T00:00:00Z',updated_at:'2026-01-01T00:00:00Z',module_code:'M04',country:'NL',service_reference:'TEST',subject:'Sentetik dosya',request_text:'Değiştirilemez özgün başvuru',state:'RECEIVED',customer_message:'',revision:1};
           const user={id:uid,aud:'authenticated',role:'authenticated',email:'fixture@example.invalid',email_confirmed_at:'2026-01-01T00:00:00Z',created_at:'2026-01-01T00:00:00Z',is_anonymous:false,app_metadata:{},user_metadata:{role:'super_admin'},factors:[]};
           const enc=x=>Buffer.from(JSON.stringify(x)).toString('base64url');
           const session=aal=>{
@@ -72,6 +74,9 @@ jobs:
                   if(req.method()==='OPTIONS')return r.fulfill({status:204,headers});
                   if(u.pathname==='/auth/v1/user')return aal?json(user):json({message:'Not signed in'},401);
                   if(u.pathname==='/rest/v1/profiles')return json({id:uid,role});
+                  if(u.pathname==='/rest/v1/avofis_intake'&&req.method()==='GET')return json(u.searchParams.has('id')?fixtureCase:[fixtureCase]);
+                  if(u.pathname==='/rest/v1/avofis_intake_work')return json(null);
+                  if(u.pathname==='/rest/v1/rpc/avofis_offer_admin_read'&&req.method()==='POST')return json(null);
                   if(req.method()==='HEAD')return r.fulfill({status:200,headers});
                   if(req.method()==='GET')return json([]);
                   if(u.pathname==='/rest/v1/rpc/avofis_guest_admin_list'&&req.method()==='POST')return json([]);
@@ -109,6 +114,22 @@ jobs:
                   await p.getByRole('heading',{name:'Başvuru ve evrak işlem masası'}).waitFor();
                   assert.equal(await tabs.locator('a[href="/cases"]').getAttribute('aria-current'),'page');
                   if(name==='mobile')assert(!(await side.isVisible()));
+                  await p.getByRole('button',{name:/Sentetik dosya/}).click();
+                  const caseNav=p.getByRole('navigation',{name:'Dosya işlem sekmeleri'});
+                  await caseNav.waitFor();assert.equal(await caseNav.getByRole('button').count(),6);
+                  await p.locator('#case-panel-original').waitFor();
+                  await caseNav.getByRole('button',{name:'Evrak ve yazışma'}).click();
+                  await p.getByLabel('Belge metni',{exact:true}).fill('Sentetik evrak taslağı');
+                  await caseNav.getByRole('button',{name:'Müşteri yanıtı'}).click();
+                  await p.getByLabel('Müşteriye yanıt',{exact:true}).fill('Sentetik yanıt');
+                  await caseNav.getByRole('button',{name:'Safahat'}).click();
+                  assert(await p.locator('#case-panel-history').isVisible());assert(!(await p.locator('#case-panel-documents').isVisible()));
+                  await caseNav.getByRole('button',{name:'Evrak ve yazışma'}).click();
+                  assert.equal(await p.getByLabel('Belge metni',{exact:true}).inputValue(),'Sentetik evrak taslağı');
+                  await caseNav.getByRole('button',{name:'Müşteri yanıtı'}).click();
+                  assert.equal(await p.getByLabel('Müşteriye yanıt',{exact:true}).inputValue(),'Sentetik yanıt');
+                  assert(await p.getByRole('button',{name:'Dosyayı kaydet'}).isEnabled());
+                  console.log('PASS '+name+' six case tabs, draft and reply preserved, no writes');
                   await tabs.locator('a[href="/guest-intake"]').click();
                   await p.waitForURL(u=>u.pathname==='/guest-intake');
                   await p.getByRole('heading',{name:'Yeni başvurular ve ön onay'}).waitFor();
