@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createApi,modules,validIntake,validPassword,validPhone,validCase,whatsappChatUrl} from './customer.mjs';
+import {createApi,modules,validIntake,validPassword,validPhone,validCase,whatsappChatUrl,setBusyControls} from './customer.mjs';
 const url="https://akigckpsktdxudumiwvm.supabase.co",key="sb_publishable_fixture";
 const id="00000000-0000-4000-8000-000000000001",rid="00000000-0000-4000-8000-000000000002";
 const payload={id:rid,owner_id:id,module_code:"M04",country:"NL",service_reference:"",subject:"Sample",request_text:"Synthetic sample request"};
@@ -44,3 +44,15 @@ test("verified user sets a password and opens their offer with a password sessio
 
 test("SMS and WhatsApp use their selected OTP channel and preserve safe chat links",async()=>{const calls=[];const api=createApi({url,key},async(u,o)=>{if(u.endsWith("/otp")){calls.push(JSON.parse(o.body).channel);return Response.json({});}if(u.endsWith("/verify"))return Response.json({access_token:"fixture"});return Response.json({id,phone:"+31612345678",phone_confirmed_at:"2026-12-10",is_anonymous:false});});for(const ch of ["sms","whatsapp"]){await api.startOtp(ch,"+31612345678");await api.verifyOtp(ch,"+31612345678","123456");}assert.deepEqual(calls,["sms","whatsapp"]);await assert.rejects(api.startOtp("other","+31612345678"),/CHANNEL/);for(const v of [null,"https://wa.me/31612345678?text=secret","https://wa.me.evil.invalid/31612345678","http://wa.me/31612345678","https://wa.me/message/ABC123#x"])assert.equal(whatsappChatUrl(v),null);assert.equal(whatsappChatUrl("https://wa.me/message/ABC123456"),"https://wa.me/message/ABC123456");});
 test("Google PKCE cannot authorize anonymous or unverified contact",async()=>{for(const u of [{...verified,is_anonymous:true},{...verified,is_anonymous:undefined},{...verified,email:"",email_confirmed_at:"2026-12-10"},{...verified,email_confirmed_at:null}]){const api=createApi({url,key},async endpoint=>endpoint.includes("/token")?Response.json({access_token:"fixture"}):Response.json(u));await assert.rejects(api.exchangeGoogle("fixture-code","a".repeat(43)),/VERIFIED_ACCOUNT_REQUIRED/);assert.equal(api.getUser(),null);await assert.rejects(api.submit(payload));}const api=createApi({url,key},async endpoint=>endpoint.includes("/token")?Response.json({access_token:"fixture"}):Response.json(verified));assert.equal((await api.exchangeGoogle("fixture-code","a".repeat(43))).id,id);});
+
+test("provider controls stay fail-closed when a task finishes or readiness is unknown",()=>{
+ const google={disabled:true},ordinary={disabled:false};
+ const root={querySelectorAll:()=>[google,ordinary],getElementById:id=>id==="google-login"?google:null};
+ for(const enabled of [undefined,null,false,true]){
+  setBusyControls(root,true,enabled);
+  assert.equal(google.disabled,true);assert.equal(ordinary.disabled,true);
+  setBusyControls(root,false,enabled);
+  assert.equal(google.disabled,enabled!==true);assert.equal(ordinary.disabled,false);
+ }
+ assert.doesNotThrow(()=>setBusyControls({querySelectorAll:()=>[],getElementById:()=>null},false,false));
+});
