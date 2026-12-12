@@ -17,3 +17,28 @@ a { @apply transition-colors; }
 .container-shell { @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8; }
 
 .panel { @apply rounded-[28px] border border-white/10 bg-white/5 backdrop-blur-sm; }
+
+/* Workspace layout: all existing protected routes keep their own page and data access. */
+.admin-workspace-nav{--admin-side:248px;--admin-bar:70px}
+main:has(> .admin-workspace-nav){padding:70px 0 0 248px;min-height:100vh;background:#0e1e2f}
+.admin-topbar{position:fixed;top:0;left:0;right:0;height:70px;background:#0c2136;border-bottom:1px solid #2c435a;display:flex;align-items:center;justify-content:space-between;padding:0 24px;gap:12px;z-index:60}
+.admin-brand{display:flex;gap:12px;align-items:center;color:#fff;text-decoration:none}
+.admin-brand strong{display:block;font-size:19px;line-height:1.15;letter-spacing:-.03em}
+.admin-brand small{display:block;font-size:11px;color:#aabed1}
+.admin-monogram{width:37px;height:37px;border:1px solid #9db9c9;border-radius:8px;display:grid;place-items:center;font-size:15px;font-weight:800}
+.admin-current-title{font-size:14px;color:#d4e1ed;font-weight:650;margin-left:auto}
+.admin-menu-toggle{display:none;border:1px solid #597187;border-radius:6px;padding:8px 12px}
+.admin-sidebar{position:fixed;top:70px;bottom:0;left:0;width:248px;background:#122c46;border-right:1px solid #304b65;overflow:auto;padding:19px 12px 24px;z-index:50}
+.admin-sidebar-title{color:#fff;font-size:12px;font-weight:700;padding:0 11px 12px}
+.admin-menu-group{margin:18px 0 5px;padding:0 11px;font-size:10px;font-weight:750;color:#a8bed0;letter-spacing:.07em;text-transform:uppercase}
+.admin-sidebar nav a{display:block;padding:10px 11px;margin:2px 0;min-height:42px;border-radius:6px;border-left:3px solid transparent;color:#dae6ef;font-size:14px;font-weight:500;line-height:1.4}
+.admin-sidebar nav a:hover{background:#203e58}
+.admin-sidebar nav a[aria-current=page]{background:#244a63;border-left-color:#65c0bb;color:#fff;font-weight:700}
+.admin-sidebar-end{border-top:1px solid #35516b;margin:24px 10px 0;padding-top:13px;font-size:12px;color:#aec1d1}
+.admin-sidebar-end button{margin-top:9px;color:white;text-decoration:underline;padding:4px 0}
+main:has(> .admin-workspace-nav) .container-shell{max-width:none;padding-left:clamp(18px,3vw,44px);padding-right:clamp(18px,3vw,44px)}
+main:has(> .admin-workspace-nav) .panel{border-radius:10px;background:#14283d;box-shadow:none;backdrop-filter:none;border-color:#30465b}
+main:has(> .admin-workspace-nav)>section{padding-top:28px}
+main:has(> .admin-workspace-nav) :focus-visible{outline:3px solid #d5a84f;outline-offset:3px}
+main:has(> .admin-workspace-nav) table{max-width:100%}
+@media(max-width:850px){main:has(> .admin-workspace-nav){padding-left:0}.admin-menu-toggle{display:block}.admin-current-title{display:none}.admin-sidebar{display:none;width:min(85vw,300px);box-shadow:10px 0 25px #0c213649}.admin-workspace-nav[data-open=true] .admin-sidebar{display:block}.admin-topbar{padding:0 16px}main:has(> .admin-workspace-nav) .container-shell{padding-left:16px;padding-right:16px}}
