@@ -5,6 +5,7 @@ on:
       - work/avofis-menu-activation-20261211
     paths:
       - '.github/workflows/avofis-provider-readiness.yml'
+      - 'larenlex-2026/recovery/offer-payment-flow-20261211/channel-readiness*.mjs'
   workflow_dispatch:
 permissions:
   contents: read
