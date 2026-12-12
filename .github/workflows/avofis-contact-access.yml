@@ -5,6 +5,7 @@ on:
       - work/avofis-menu-activation-20261211
     paths:
       - 'larenlex-2026/recovery/contact-access-20261211/**'
+      - 'larenlex-2026/recovery/customer-intake-20261210/customer.*'
       - '.github/workflows/avofis-contact-access.yml'
   workflow_dispatch:
 permissions:

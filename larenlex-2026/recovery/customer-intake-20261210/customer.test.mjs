@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createApi,modules,validIntake,validPassword,validPhone,validCase} from './customer.mjs';
+import {createApi,modules,validIntake,validPassword,validPhone,validCase,whatsappChatUrl} from './customer.mjs';
 const url="https://akigckpsktdxudumiwvm.supabase.co",key="sb_publishable_fixture";
 const id="00000000-0000-4000-8000-000000000001",rid="00000000-0000-4000-8000-000000000002";
 const payload={id:rid,owner_id:id,module_code:"M04",country:"NL",service_reference:"",subject:"Sample",request_text:"Synthetic sample request"};
@@ -23,7 +23,7 @@ test("eight-digit email OTP reaches Supabase while phone still requires six digi
     return Response.json(verified);
   });
   await api.verifyOtp("email", verified.email, "12345678");
-  await assert.rejects(api.verifyOtp("sms", "+31612345678", "12345678"), /OTP/);
+  await assert.rejects(api.verifyOtp("whatsapp", "+31612345678", "12345678"), /OTP/);
   assert.deepEqual(calls, [{email: verified.email, type: "email", token: "12345678"}]);
 });
 
@@ -41,3 +41,5 @@ test("verified user sets a password and opens their offer with a password sessio
   assert(calls.some(([path, method, token]) => path.endsWith("/user") && method === "PUT" && token === "Bearer otp-session"));
   assert.deepEqual(calls.at(-1), ["/rest/v1/rpc/avofis_offer_open", "POST", "Bearer password-session"]);
 });
+
+test("SMS is excluded from new OTP requests and WhatsApp link has no customer parameters",async()=>{const api=createApi({url,key},()=>assert.fail("no network"));await assert.rejects(api.startOtp("sms","+31612345678"),/CHANNEL/);await assert.rejects(api.verifyOtp("sms","+31612345678","123456"),/OTP/);for(const v of [null,"https://wa.me/31612345678?text=secret","https://wa.me.evil.invalid/31612345678","http://wa.me/31612345678","https://wa.me/message/ABC123#x"])assert.equal(whatsappChatUrl(v),null);assert.equal(whatsappChatUrl("https://wa.me/message/ABC123456"),"https://wa.me/message/ABC123456");});
