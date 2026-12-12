@@ -42,3 +42,31 @@ main:has(> .admin-workspace-nav)>section{padding-top:28px}
 main:has(> .admin-workspace-nav) :focus-visible{outline:3px solid #d5a84f;outline-offset:3px}
 main:has(> .admin-workspace-nav) table{max-width:100%}
 @media(max-width:850px){main:has(> .admin-workspace-nav){padding-left:0}.admin-menu-toggle{display:block}.admin-current-title{display:none}.admin-sidebar{display:none;width:min(85vw,300px);box-shadow:10px 0 25px #0c213649}.admin-workspace-nav[data-open=true] .admin-sidebar{display:block}.admin-topbar{padding:0 16px}main:has(> .admin-workspace-nav) .container-shell{padding-left:16px;padding-right:16px}}
+
+/* Same compact workspace as the public portal; application gate remains unchanged. */
+main:has(> .admin-workspace-nav){padding:48px 0 0 230px;min-height:100vh;background:#f0f0f2;color:#30364b;color-scheme:light}
+.admin-topbar{height:48px;background:#283477;border:0;padding:0 20px 0 250px}
+.admin-brand{position:fixed;left:0;top:0;width:230px;height:48px;background:white;color:#30367e;padding:7px 12px;border-bottom:1px solid #e8e8ec}
+.admin-brand small{color:#626779}.admin-monogram{width:32px;height:32px;border-color:#30367e;border-radius:4px}
+.admin-current-title{margin-left:0;font-size:12px}
+.admin-sidebar{top:48px;width:230px;background:white;border-color:#dddfe5;padding:12px 9px;color:#30364b}
+.admin-sidebar-title{color:#30367e;padding:3px 8px 10px}
+.admin-menu-search{width:100%;margin:8px 0 10px;border:1px solid #dddfe5;border-radius:18px;padding:7px 12px;font-size:12px;color:#30364b;background:white}
+.admin-sidebar details{border-bottom:1px solid #f1f1f4}
+.admin-sidebar summary{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:650;padding:9px 7px;cursor:pointer;list-style:none}
+.admin-sidebar summary::-webkit-details-marker{display:none}.admin-sidebar summary:after{content:"⌄";color:#30367e}.admin-sidebar details[open]>summary:after{content:"⌃"}
+.admin-sidebar nav a{min-height:32px;font-size:12px;color:#45495b;margin:1px 0;padding:7px 6px 7px 14px;border:0;border-radius:3px}
+.admin-sidebar nav a:hover{background:#e8eaf7;color:#283477}.admin-sidebar nav a[aria-current=page]{background:#30367e;color:#fff}
+.admin-sidebar-end{color:#626779;border-color:#e1e3e8}.admin-sidebar-end button{color:#30367e}
+.admin-tabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:2px solid #30367e;margin:12px clamp(14px,2vw,28px) 0}
+.admin-tabs a{padding:8px 12px;background:#e4e6ed;border:1px solid #d5d8e2;border-bottom:0;border-radius:4px 4px 0 0;color:#34394e;font-size:12px;line-height:1.35}
+.admin-tabs a[aria-current=page]{background:#30367e;border-color:#30367e;color:white;font-weight:650}
+main:has(> .admin-workspace-nav) .panel{border-radius:4px;background:#fff;border-color:#dedfe6;box-shadow:0 1px 3px #00000008}
+main:has(> .admin-workspace-nav) .container-shell{padding-left:clamp(14px,2vw,28px);padding-right:clamp(14px,2vw,28px)}
+main:has(> .admin-workspace-nav)>section{padding-top:16px}
+main:has(> .admin-workspace-nav) h1{font-size:24px;color:#30367e;letter-spacing:0}
+main:has(> .admin-workspace-nav) :is(.text-slate-300,.text-slate-400,.text-slate-500){color:#626779}
+main:has(> .admin-workspace-nav) :is(input,textarea,select){background:white!important;color:#30364b!important;border-color:#cdd0da!important}
+main:has(> .admin-workspace-nav) :is(.border-white\/10,.border-white\/20){border-color:#dedfe6}
+@media(min-width:851px){.admin-menu-toggle{display:block;position:fixed;left:183px;top:10px;padding:3px 5px;color:#30367e;background:white;border-color:#dddfe5;font-size:11px;z-index:61}main:has(> .admin-workspace-nav[data-collapsed=true]){padding-left:0}.admin-workspace-nav[data-collapsed=true] .admin-sidebar{visibility:hidden}}
+@media(max-width:850px){main:has(> .admin-workspace-nav){padding:52px 0 0}.admin-topbar{height:52px;padding:0 12px}.admin-brand{position:static;background:transparent;color:#fff;width:auto;padding:0;border:0}.admin-brand small{color:#d5d9fa}.admin-monogram{border-color:#c8cdf3}.admin-sidebar{top:52px;width:min(86vw,295px)}.admin-tabs{margin:10px 12px 0}}
