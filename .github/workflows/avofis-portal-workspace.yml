@@ -21,12 +21,13 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/avofis-workspace"
-          cp larenlex-2026/recovery/portal-workspace-20261212/portal-shell-browser.mjs "$RUNNER_TEMP/avofis-workspace/"
+          cp larenlex-2026/recovery/portal-workspace-20261212/portal-{shell,offer}-browser.mjs "$RUNNER_TEMP/avofis-workspace/"
           cd "$RUNNER_TEMP/avofis-workspace"
           npm install --no-audit --no-fund --save-exact playwright@1.58.2
           npx playwright install --with-deps chromium
           node portal-shell-browser.mjs
           PORTAL_HOST=https://larenlex-is-platformu-kullanim-rehberi-360k16yct.vercel.app node portal-shell-browser.mjs
+          node portal-offer-browser.mjs
       - name: Staged admin routes require authenticated verified administrator
         run: |
           cd "$RUNNER_TEMP/avofis-workspace"
