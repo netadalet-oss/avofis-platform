@@ -26,8 +26,8 @@ try{
   const page=await ctx.newPage();page.setDefaultTimeout(15000);
   const errors=[];page.on('pageerror',e=>errors.push(String(e.message)));
   const visible=async(sel,want)=>{await page.locator(sel).waitFor({state:want?'visible':'hidden'});assert.equal(await page.locator(sel).isVisible(),want,sel);};
-  const go=async path=>{const r=await page.goto(host+path,{waitUntil:'domcontentloaded'});assert.equal(r.status(),200,path);await page.locator('#av-content').waitFor();await page.locator('.av-nav [aria-current=page]').waitFor();};
-  const nav=async view=>{if(name==='mobile')await page.locator('#av-menu-toggle').click();await page.locator('.av-nav [data-av-view="'+view+'"]').click();await page.locator('.av-nav [data-av-view="'+view+'"][aria-current=page]').waitFor();if(name==='mobile')assert.equal(await page.locator('#av-menu-toggle').getAttribute('aria-expanded'),'false');};
+  const go=async path=>{const r=await page.goto(host+path,{waitUntil:'domcontentloaded'});assert.equal(r.status(),200,path);await page.locator('#av-content').waitFor();await page.locator('.av-nav [aria-current=page]').waitFor({state:'attached'});};
+  const nav=async view=>{if(name==='mobile')await page.locator('#av-menu-toggle').click();await page.locator('.av-nav [data-av-view="'+view+'"]').click();await page.locator('.av-nav [data-av-view="'+view+'"][aria-current=page]').waitFor({state:'attached'});if(name==='mobile')assert.equal(await page.locator('#av-menu-toggle').getAttribute('aria-expanded'),'false');};
   await go('/');
   assert.equal(await page.locator('main h1').count(),1);
   assert.equal(await page.locator('.av-card').count(),6);
