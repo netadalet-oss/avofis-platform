@@ -5,5 +5,5 @@ SELECT public.check_true(NOT public.avofis_phone_notice_preference('sms'),'new S
 SELECT public.check_true(public.avofis_phone_notice_preference('whatsapp'),'verified customer can choose WhatsApp');
 RESET ROLE;
 SET ROLE service_role;
-SELECT public.expect_denied($q$SELECT * FROM public.avofis_offer_phone_notice_lease(gen_random_uuid(),'sms')$q$,'SMS worker lease denied');
+SELECT public.check_true((SELECT count(*) FROM public.avofis_offer_phone_notice_lease(gen_random_uuid(),'sms'))=0,'SMS worker lease denied');
 RESET ROLE;

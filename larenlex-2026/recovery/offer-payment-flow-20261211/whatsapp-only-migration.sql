@@ -17,7 +17,8 @@ END $fn$;
 CREATE OR REPLACE FUNCTION public.avofis_offer_phone_notice_lease(p_lease uuid,p_channel text) RETURNS TABLE(job_id uuid,channel text,recipient text)
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $fn$
 BEGIN
- IF p_lease IS NULL OR p_channel IS NULL OR p_channel<>'whatsapp' THEN RAISE EXCEPTION 'invalid lease';END IF;
+ IF p_lease IS NULL OR p_channel IS NULL THEN RAISE EXCEPTION 'invalid lease';END IF;
+ IF p_channel<>'whatsapp' THEN RETURN;END IF;
  -- No automatic retry of any previous attempt; ambiguous sends need operator reconciliation.
  UPDATE avofis_intake_private.offer_notices n SET status='FAILED',lease=NULL,lease_until=NULL
  WHERE n.channel IN ('sms','whatsapp') AND n.status IN ('PENDING','SENDING')
