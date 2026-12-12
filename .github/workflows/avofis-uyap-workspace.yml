@@ -1,0 +1,93 @@
+name: AVOfis UYAP-style category and tab acceptance
+on:
+  push:
+    branches:
+      - work/avofis-menu-activation-20261211
+    paths:
+      - '.github/workflows/avofis-uyap-workspace.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Desktop and mobile with no live customer writes
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/avofis-uyap"
+          cp larenlex-2026/recovery/portal-workspace-20261212/portal-{shell,offer}-browser.mjs "$RUNNER_TEMP/avofis-uyap/"
+          cd "$RUNNER_TEMP/avofis-uyap"
+          npm install --no-audit --no-fund --save-exact playwright@1.58.2
+          npx playwright install --with-deps chromium
+          export PORTAL_HOST=https://larenlex-is-platformu-kullanim-rehberi-n15zkg8sb.vercel.app
+          node portal-shell-browser.mjs
+          sed -i 's/larenlex-is-platformu-kullanim-rehberi-360k16yct.vercel.app/larenlex-is-platformu-kullanim-rehberi-n15zkg8sb.vercel.app/g' portal-offer-browser.mjs
+          node portal-offer-browser.mjs
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {chromium} from 'playwright';
+          const host=process.env.PORTAL_HOST;
+          const browser=await chromium.launch();
+          try{
+            for(const [name,viewport] of [['desktop',{width:1440,height:900}],['mobile',{width:393,height:873}]]){
+              const ctx=await browser.newContext({viewport,isMobile:name==='mobile',hasTouch:name==='mobile'});
+              await ctx.route('https://*.supabase.co/**',route=>route.abort());
+              const page=await ctx.newPage();
+              const errors=[];page.on('pageerror',e=>errors.push(String(e.message)));
+              await page.goto(host);
+              const categories=page.locator('.av-legal-group');
+              assert.equal(await categories.count(),7);
+              assert.equal(await categories.locator('a').count(),17);
+              assert.equal(await categories.locator('a:visible').count(),0);
+              for(const detail of await categories.all()){
+                await detail.locator('summary').click();
+                assert(await detail.locator('a').first().isVisible());
+                await detail.locator('summary').click();
+              }
+              await categories.first().locator('summary').click();
+              await categories.first().locator('a').first().click();
+              await page.waitForURL(u=>u.pathname==='/hizmet-katalogu'&&u.searchParams.get('group')==='aile');
+              assert.equal(await page.locator('#category').inputValue(),'aile');
+              await page.goto(host);
+              await page.locator('#av-home-query').fill('miras');
+              await page.locator('#av-home-search-form button').click();
+              await page.waitForURL(u=>u.pathname==='/hizmet-katalogu'&&u.searchParams.get('q')==='miras');
+              assert.equal(await page.locator('#query').inputValue(),'miras');
+              await page.goto(host+'/profesyonel');
+              if(name==='mobile')await page.locator('#av-menu-toggle').click();
+              await page.locator('#av-sidebar-search').fill('profil');
+              assert.equal(await page.locator('.av-nav a:visible').count(),1);
+              await page.locator('#av-sidebar-search').fill('');
+              if(name==='mobile')await page.locator('#av-menu-toggle').click();
+              await page.evaluate(()=>window.__documentMarker='same');
+              await page.locator('.av-tabs a[data-av-view=profile]').click();
+              assert.equal(await page.evaluate(()=>window.__documentMarker),'same');
+              assert.equal(await page.locator('.av-tabs a[data-av-view=profile]').getAttribute('aria-current'),'page');
+              assert(await page.locator('section[data-av-views=profile]').isVisible());
+              assert(!(await page.locator('section[data-av-views=overview]').isVisible()));
+              await page.goto(host+'/formlar');
+              await page.locator('#av-next-step').click();
+              assert(await page.locator('[data-av-views=draft]').isVisible());
+              await page.locator('#av-back-step').click();
+              assert(await page.locator('[data-av-views=select]').isVisible());
+              assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2));
+              assert.equal(errors.length,0,JSON.stringify(errors));
+              console.log('PASS '+name+' seven expandable legal topics, 17 catalog links, catalog search, menu search, upper tabs, bottom form navigation');
+              await ctx.close();
+            }
+          }finally{await browser.close()}
+          JS
+  admin-safety:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Existing access and MFA regression
+        run: node --experimental-strip-types --test admin/tests/admin-security.test.mjs
