@@ -1,0 +1,22 @@
+-- Synthetic accounts only.
+SET ROLE authenticated;
+SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000003","aal":"aal1","is_anonymous":false}',false);
+SELECT public.check_true(avofis_intake_private.verified_customer(),'confirmed phone qualifies from first intake');
+SELECT public.check_true(public.avofis_phone_notice_preference('sms'),'verified customer chooses SMS again');
+SELECT public.check_true(public.avofis_phone_notice_my_preference()='sms','SMS preference recorded');
+SELECT public.check_true(public.avofis_phone_notice_preference('whatsapp'),'verified customer switches to WhatsApp');
+SELECT public.check_true(public.avofis_phone_notice_my_preference()='whatsapp','WhatsApp preference recorded');
+SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000004","aal":"aal1","is_anonymous":false}',false);
+SELECT public.check_true(NOT avofis_intake_private.verified_customer(),'unconfirmed account cannot start application');
+SELECT public.expect_denied($q$INSERT INTO public.avofis_intake(id,owner_id,module_code,country,service_reference,subject,request_text) VALUES(gen_random_uuid(),'00000000-0000-4000-8000-000000000004','M04','NL','','Test','Synthetic test only')$q$,'unconfirmed first application denied');
+RESET ROLE;
+UPDATE auth.users SET is_anonymous=true WHERE id='00000000-0000-4000-8000-000000000003';
+SET ROLE authenticated;
+SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000003","aal":"aal1","is_anonymous":false}',false);
+SELECT public.check_true(NOT avofis_intake_private.verified_customer(),'anonymous database account denied even with nonanonymous claim');
+RESET ROLE;
+UPDATE auth.users SET is_anonymous=false WHERE id='00000000-0000-4000-8000-000000000003';
+SET ROLE service_role;
+SELECT public.check_true((SELECT count(*) FROM public.avofis_offer_phone_notice_lease(gen_random_uuid(),'sms'))=0,'SMS charge gate absent no lease');
+SELECT public.check_true((SELECT count(*) FROM public.avofis_offer_phone_notice_lease(gen_random_uuid(),'whatsapp'))=0,'WhatsApp charge gate absent no lease');
+RESET ROLE;
