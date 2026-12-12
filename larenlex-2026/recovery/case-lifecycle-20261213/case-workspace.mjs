@@ -37,7 +37,7 @@ export function mountOfferConsent(root,offer,api,{onAccepted=()=>{}}={}){
  root.append(title,node("p","Onaylanan ücret: "+caseAmount(offer.amount_cents)),label,send,status);
 }
 export function mountCaseWorkspace(root,api){
- let seq=0,rows=[],current=null,tab="details",pending=null,busy=false;
+ let seq=0,rows=[],current=null,tab="details",drafts=new Map(),busy=false;
  const status=node("p","",{role:"status","aria-live":"polite"}),list=node("div"),detail=node("div"),filter=node("select",undefined,{"aria-label":"Dosya durumu"}),search=node("input",undefined,{type:"search",placeholder:"Dosya numarası veya konu","aria-label":"Dosyada ara"});
  for(const [v,t] of [["ALL","Tüm dosyalar"],["OPEN","Açık dosyalar"],["CLOSED","Kapalı dosyalar"]])filter.append(node("option",t,{value:v}));
  const reload=btn("Dosyalarımı yenile",()=>void load());
@@ -49,13 +49,13 @@ export function mountCaseWorkspace(root,api){
   for(const r of found){if(!uuid.test(r.id)||!Object.hasOwn(states,r.status))continue;const a=node("article",undefined,{class:"record"});a.append(node("h3",r.subject),node("p",r.case_number+" · "+(r.mode==="TEST"?"TEST · ":"")+states[r.status]),btn("Dosyayı aç",()=>void open(r.id)));list.append(a);}
  }
  search.addEventListener("input",renderList);filter.addEventListener("change",renderList);
- function clear(){seq++;busy=false;pending=null;rows=[];current=null;tab="details";status.textContent="";list.replaceChildren();detail.replaceChildren();search.value="";filter.value="ALL";}
- async function load(){const n=++seq;busy=false;pending=null;current=null;detail.replaceChildren();rows=[];list.replaceChildren();status.textContent="Dosyalar yükleniyor…";try{const r=await api.caseList();if(n!==seq)return;if(!Array.isArray(r))throw Error("list");rows=r;renderList();status.textContent="";}catch{if(n===seq)status.textContent="Dosyalar alınamadı. Parolalı oturumunuzla yeniden deneyin.";}}
- async function open(id,view="details"){if(!uuid.test(id))return;const n=++seq;busy=false;pending=null;current=null;detail.replaceChildren();status.textContent="Dosya açılıyor…";try{const r=await api.caseDetail(id);if(n!==seq)return;if(!validCaseResult(r)||r.id!==id){failClosed(detail);status.textContent="";return;}current=r;tab=view;draw();status.textContent="";}catch{if(n===seq)status.textContent="Dosyaya erişim doğrulanamadı.";}}
+ function clear(){seq++;busy=false;drafts.clear();rows=[];current=null;tab="details";status.textContent="";list.replaceChildren();detail.replaceChildren();search.value="";filter.value="ALL";}
+ async function load(){if(busy)return;const n=++seq;current=null;detail.replaceChildren();rows=[];list.replaceChildren();status.textContent="Dosyalar yükleniyor…";try{const r=await api.caseList();if(n!==seq)return;if(!Array.isArray(r))throw Error("list");rows=r;renderList();status.textContent="";}catch{if(n===seq)status.textContent="Dosyalar alınamadı. Parolalı oturumunuzla yeniden deneyin.";}}
+ async function open(id,view="details"){if(!uuid.test(id)||busy)return;const n=++seq;current=null;detail.replaceChildren();status.textContent="Dosya açılıyor…";try{const r=await api.caseDetail(id);if(n!==seq)return;if(!validCaseResult(r)||r.id!==id){failClosed(detail);status.textContent="";return;}current=r;tab=view;draw();status.textContent="";}catch{if(n===seq)status.textContent="Dosyaya erişim doğrulanamadı.";}}
  function draw(){
   if(!current)return;const r=current;detail.replaceChildren(node("h2",r.number+" · "+r.subject),node("p",(r.mode==="TEST"?"TEST · ":"")+states[r.status]));
   const nav=node("nav",undefined,{"aria-label":"Kişisel dosya sekmeleri",class:"case-tabs"}),panel=node("section",undefined,{class:"panel"});
-  for(const [id,label] of tabs){const a=btn(label,()=>{if(tab===id)return;if(pending&&!confirm("Henüz gönderilmemiş taslak bu sekmede korunacaktır. Devam edilsin mi?"))return;tab=id;draw();});a.setAttribute("aria-pressed",String(tab===id));nav.append(a);}
+  for(const [id,label] of tabs){const a=btn(label,()=>{if(tab===id||busy)return;tab=id;draw();});a.setAttribute("aria-pressed",String(tab===id));nav.append(a);}
   detail.append(nav,panel);
   if(tab==="result"){renderCaseResult(panel,r,()=>void load());return;}
   if(tab==="details"){panel.append(node("h3","Dosya bilgileri"));info(panel,"Dosya numarası",r.number);info(panel,"Başvuru referansı",r.intake_id);info(panel,"Konu",r.subject);info(panel,"Durum",states[r.status]);info(panel,"Açılış",date(r.opened_at));if(r.closed_at)info(panel,"Kapanış",date(r.closed_at));return;}
@@ -69,15 +69,15 @@ export function mountCaseWorkspace(root,api){
   const allowed=options.filter(k=>k!=="PUBLISHED_DOCUMENT"),form=node("form"),kind=node("select",undefined,{"aria-label":"Gönderim türü"}),title=node("input",undefined,{"aria-label":"Konu",required:"",minlength:"3",maxlength:"180"}),body=node("textarea",undefined,{"aria-label":"İçerik",required:"",minlength:"3",maxlength:"20000",rows:"6"}),send=node("button","Dosyaya gönder",{type:"submit"});
   for(const k of allowed)kind.append(node("option",kinds[k],{value:k}));
   const key=r.id+":"+tab;
-  if(pending?.key===key){kind.value=pending.kind;title.value=pending.title;body.value=pending.body;}
-  function draft(){const values={key,kind:kind.value,title:title.value,body:body.value};if(!pending||pending.key!==key||pending.kind!==values.kind||pending.title!==values.title||pending.body!==values.body)pending={...values,id:crypto.randomUUID()};}
+  const saved=drafts.get(key);if(saved){kind.value=saved.kind;title.value=saved.title;body.value=saved.body;}
+  function draft(){const values={key,kind:kind.value,title:title.value,body:body.value};const prev=drafts.get(key);if(!prev||prev.kind!==values.kind||prev.title!==values.title||prev.body!==values.body)drafts.set(key,{...values,id:crypto.randomUUID()});}
   for(const x of [kind,title,body])x.addEventListener("input",draft);
   form.append(kind,title,body,send);
   form.addEventListener("submit",async e=>{
    e.preventDefault();if(busy||!form.reportValidity()||!allowed.includes(kind.value))return;draft();
-   const d={...pending},n=seq;if(!confirm("Bu kayıt dosyaya iletilecek. Gönderilsin mi?"))return;
+   const d={...drafts.get(key)},n=seq;if(!confirm("Bu kayıt dosyaya iletilecek. Gönderilsin mi?"))return;
    busy=true;send.disabled=true;status.textContent="Gönderim kaydediliyor…";
-   try{const result=await api.caseSubmit(r.id,d.id,d.kind,d.title.trim(),d.body.trim());if(n!==seq)return;if(result!==d.id)throw Error("submission");pending=null;await open(r.id,tab);status.textContent="Gönderiminiz dosyaya kaydedildi. Alındı referansı: "+d.id;}
+   try{const result=await api.caseSubmit(r.id,d.id,d.kind,d.title.trim(),d.body.trim());if(n!==seq)return;if(result!==d.id)throw Error("submission");drafts.delete(key);busy=false;await open(r.id,tab);if(seq===n+1&&current?.id===r.id)status.textContent="Gönderiminiz dosyaya kaydedildi. Alındı referansı: "+d.id;}
    catch{if(n===seq){status.textContent="Gönderim doğrulanamadı. Aynı taslakla yeniden deneyebilirsiniz.";send.disabled=false;}}
    finally{if(n===seq)busy=false;}
   });
