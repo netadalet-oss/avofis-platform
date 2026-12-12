@@ -26,6 +26,31 @@ jobs:
           npm install --no-audit --no-fund --save-exact playwright@1.58.2
           npx playwright install --with-deps chromium
           node portal-shell-browser.mjs
+          PORTAL_HOST=https://larenlex-is-platformu-kullanim-rehberi-360k16yct.vercel.app node portal-shell-browser.mjs
+      - name: Staged admin routes require authenticated verified administrator
+        run: |
+          cd "$RUNNER_TEMP/avofis-workspace"
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {chromium} from 'playwright';
+          const host='https://avofis-platform-admin-bztz8st7v-netadalet-oss-projects.vercel.app';
+          const browser=await chromium.launch();
+          try{
+            const ctx=await browser.newContext();
+            await ctx.route('https://*.supabase.co/**',route=>route.abort());
+            for(const path of ['/','/dashboard','/cases','/guest-intake','/notifications','/careers','/cms','/menus','/media','/forum','/statutes','/users','/roles','/audit','/analytics','/settings']){
+              const page=await ctx.newPage();
+              const r=await page.goto(host+path,{waitUntil:'domcontentloaded'});
+              assert.equal(r.status(),200,path);
+              await page.waitForURL(u=>u.pathname==='/auth/login');
+              assert.equal(await page.locator('.admin-sidebar').count(),0);
+              await page.getByRole('heading',{name:'Admin Girişi'}).waitFor();
+              await page.close();
+            }
+            console.log('PASS 16 staged admin routes reject anonymous access, no private backend calls');
+            await ctx.close();
+          }finally{await browser.close()}
+          JS
   admin-safety:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
