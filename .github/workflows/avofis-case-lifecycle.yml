@@ -36,3 +36,27 @@ jobs:
           for file in larenlex-2026/recovery/admin-mfa-20261210/fixture.sql larenlex-2026/recovery/admin-mfa-20261210/candidate-mfa.sql larenlex-2026/recovery/customer-intake-20261210/fixture-users.sql larenlex-2026/recovery/customer-intake-20261210/migration.sql larenlex-2026/recovery/contact-access-20261211/fixture.sql larenlex-2026/recovery/contact-access-20261211/migration.sql larenlex-2026/recovery/offer-payment-flow-20261211/fixture.sql larenlex-2026/recovery/offer-payment-flow-20261211/migration.sql larenlex-2026/recovery/case-lifecycle-20261213/candidate.sql larenlex-2026/recovery/case-lifecycle-20261213/acceptance.sql; do
             docker exec -i "$PG_CONTAINER" psql -U postgres -d case_ci -v ON_ERROR_STOP=1 < "$file"
           done
+
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Check customer integration and desktop/mobile isolated fixtures
+        run: |
+          set -euo pipefail
+          root=larenlex-2026/recovery/case-lifecycle-20261213
+          mkdir -p "$RUNNER_TEMP/case-build/public" "$RUNNER_TEMP/case-browser"
+          cp larenlex-2026/recovery/customer-intake-20261210/customer.mjs "$RUNNER_TEMP/case-build/public/"
+          cp "$root"/case-*.mjs "$root"/browser-acceptance.mjs "$RUNNER_TEMP/case-browser/"
+          cd "$RUNNER_TEMP/case-build"
+          node "$RUNNER_TEMP/case-browser/case-lifecycle-build.mjs"
+          node --check public/customer.mjs
+          node --check public/case-workspace.mjs
+          grep -q 'CASE_LIFECYCLE_ENABLED=false' public/customer.mjs
+          cd "$RUNNER_TEMP/case-browser"
+          npm install --no-audit --no-fund --save-exact playwright@1.58.2
+          npx playwright install --with-deps chromium
+          node browser-acceptance.mjs
