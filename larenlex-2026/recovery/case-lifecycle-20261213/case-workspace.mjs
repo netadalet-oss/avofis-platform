@@ -41,7 +41,7 @@ export function mountCaseWorkspace(root,api){
  const status=node("p","",{role:"status","aria-live":"polite"}),list=node("div"),detail=node("div"),filter=node("select",undefined,{"aria-label":"Dosya durumu"}),search=node("input",undefined,{type:"search",placeholder:"Dosya numarası veya konu","aria-label":"Dosyada ara"});
  for(const [v,t] of [["ALL","Tüm dosyalar"],["OPEN","Açık dosyalar"],["CLOSED","Kapalı dosyalar"]])filter.append(node("option",t,{value:v}));
  const reload=btn("Dosyalarımı yenile",()=>void load());
- root.replaceChildren(node("h2","Dosyalarım"),node("p","Yalnız doğrulanmış hesabınıza ait dosyaları görüntülersiniz. Dosya numarası tek başına erişim sağlamaz."),search,filter,reload,status,list,detail);
+ root.replaceChildren(node("h2","Dosyalarım"),node("p","Yalnız doğrulanmış ve parolalı hesabınıza ait dosyaları görüntülersiniz. Dosya numarası tek başına erişim sağlamaz."),search,filter,reload,status,list,detail);
  function renderList(){
   const q=search.value.toLocaleLowerCase("tr-TR").trim(),f=filter.value;
   const found=rows.filter(r=>(f==="ALL"||(f==="CLOSED"?r.status==="CLOSED":r.status!=="CLOSED"))&&(!q||(r.case_number+" "+r.subject).toLocaleLowerCase("tr-TR").includes(q)));
@@ -76,13 +76,13 @@ export function mountCaseWorkspace(root,api){
   form.addEventListener("submit",async e=>{
    e.preventDefault();if(busy||!form.reportValidity()||!allowed.includes(kind.value))return;draft();
    const d={...drafts.get(key)},n=seq;if(!confirm("Bu kayıt dosyaya iletilecek. Gönderilsin mi?"))return;
-   busy=true;send.disabled=true;status.textContent="Gönderim kaydediliyor…";
+   busy=true;for(const x of [kind,title,body,send])x.disabled=true;status.textContent="Gönderim kaydediliyor…";
    try{const result=await api.caseSubmit(r.id,d.id,d.kind,d.title.trim(),d.body.trim());if(n!==seq)return;if(result!==d.id)throw Error("submission");drafts.delete(key);busy=false;await open(r.id,tab);if(seq===n+1&&current?.id===r.id)status.textContent="Gönderiminiz dosyaya kaydedildi. Alındı referansı: "+d.id;}
-   catch{if(n===seq){status.textContent="Gönderim doğrulanamadı. Aynı taslakla yeniden deneyebilirsiniz.";send.disabled=false;}}
+   catch{if(n===seq){status.textContent="Gönderim doğrulanamadı. Aynı taslakla yeniden deneyebilirsiniz.";for(const x of [kind,title,body,send])x.disabled=false;}}
    finally{if(n===seq)busy=false;}
   });
   panel.append(form);
  }
- async function openResultForApplication(id){if(!uuid.test(id)||busy)return false;await load();const found=rows.find(r=>r.intake_id===id);if(!found){status.textContent="Ödeme ve dosya açılışı henüz doğrulanmadı.";return false;}await open(found.id,"result");return current?.id===found.id;}
+ async function openResultForApplication(id){if(!uuid.test(id)||busy)return false;const expected=seq+1;await load();if(seq!==expected)return false;const found=rows.find(r=>r.intake_id===id);if(!found){status.textContent="Ödeme ve dosya açılışı henüz doğrulanmadı.";return false;}await open(found.id,"result");return current?.id===found.id;}
  return {load,open,clear,openResultForApplication};
 }
