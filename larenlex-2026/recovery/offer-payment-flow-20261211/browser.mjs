@@ -31,7 +31,8 @@ try{
  const p=await ctx.newPage();p.setDefaultTimeout(20000);await p.goto(host+'/basvuru?module=M04',{waitUntil:'domcontentloaded'});
  assert.equal(await p.locator('#otp-channel option[value="sms"]').count(),0);
  assert.equal(await p.locator('#notice-preference option[value="sms"]').count(),0);
- assert.equal(await p.locator('#otp-channel option[value="whatsapp"]').isDisabled(),true);
+ assert.equal(await p.locator('#otp-channel option[value="whatsapp"]').count(),1);
+ assert.equal(await p.locator('#otp-channel option[value="whatsapp"]').evaluate(option=>option.disabled),true);
  assert.equal(await p.locator('#whatsapp-business-link').isVisible(),false);
  await p.getByText('AVOfis WhatsApp Business hesabının resmi sohbet bağlantısı henüz tanımlanmadı.',{exact:false}).waitFor();
  assert.equal(await p.locator('#offer-panel').isVisible(),false);await p.locator('#email').fill('+31600000000');await p.locator('#password').fill('Abc123');await p.locator('#login').click();await p.getByText('Outside scope',{exact:false}).waitFor();await p.locator('#notice-preference-panel').waitFor();await p.locator('#notice-preference-status').getByText('Kayıtlı tercih: Telefon bildirimi yok',{exact:true}).waitFor();await p.locator('#notice-preference').selectOption('whatsapp');await p.getByRole('button',{name:'İletişim tercihini kaydet'}).click();await p.getByText('Tercihiniz kaydedildi.',{exact:false}).waitFor();assert.equal(preference,'whatsapp');
