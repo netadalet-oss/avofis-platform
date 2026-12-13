@@ -1,0 +1,78 @@
+name: LarenLex public editorial and AVOfis role separation
+on:
+  push:
+    branches:
+      - work/avofis-menu-activation-20261211
+    paths:
+      - '.github/workflows/avofis-editorial-portal.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify public directory, direct applications, editorial metadata and private indexing gate
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/avofis-editorial"
+          cd "$RUNNER_TEMP/avofis-editorial"
+          npm install --no-audit --no-fund --save-exact playwright@1.58.2
+          npx playwright install --with-deps chromium
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {chromium} from 'playwright';
+          const host='https://larenlex-is-platformu-kullanim-rehberi-3r513vj1m.vercel.app';
+          const browser=await chromium.launch();
+          try{
+            for(const [name,viewport] of [['desktop',{width:1440,height:900}],['mobile',{width:393,height:873}]]){
+              const ctx=await browser.newContext({viewport,isMobile:name==='mobile',hasTouch:name==='mobile'});
+              await ctx.route('**/*',r=>new URL(r.request().url()).origin===host&&['GET','HEAD'].includes(r.request().method())?r.continue():r.abort());
+              const p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(String(e.message)));
+              await p.goto(host);await p.locator('#av-content').waitFor();
+              assert.equal(await p.locator('.av-legal-group').count(),8);
+              assert.equal(await p.locator('.av-topic-apply').count(),17);
+              assert.equal(await p.locator('.av-other').count(),8);
+              assert.equal(await p.locator('.av-news-card').count(),3);
+              assert.equal(await p.locator('main h1').count(),1);
+              assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),'https://avofis.com/');
+              assert.equal(await p.locator('meta[name=robots]').getAttribute('content'),'index,follow');
+              assert(await p.locator('main').getByText('LarenLex hukuk ofisi',{exact:true}).count()>0);
+              assert(await p.locator('.av-market-home').isVisible());
+              for(const d of await p.locator('.av-legal-group').all()){
+                await d.locator('summary').click();assert(await d.locator('.av-other a').isVisible());await d.locator('summary').click();
+              }
+              await p.locator('.av-legal-group').first().locator('summary').click();
+              await p.locator('.av-topic-apply').first().click();await p.waitForURL(u=>u.pathname==='/basvuru');
+              await p.locator('#auth-panel').waitFor();
+              assert.equal(await p.locator('#submit-panel').isVisible(),false);
+              assert.equal(new URL(p.url()).searchParams.get('service'),'Aile, nüfus ve miras');
+              assert.equal(await p.locator('meta[name=robots]').getAttribute('content'),'noindex,nofollow');
+              await p.goto(host);await p.locator('.av-legal-group').first().locator('summary').click();
+              await p.locator('.av-other a').first().click();await p.waitForURL(u=>u.pathname==='/basvuru');
+              assert.equal(new URL(p.url()).searchParams.get('service'),'Aile ve kişiler — Diğer');
+              await p.goto(host+'/hukuk-yayinlari');
+              assert.equal(await p.locator('.av-news-card').count(),3);
+              const links=await p.locator('.av-news-card h3 a').evaluateAll(a=>a.map(x=>x.href));
+              for(const link of links){
+                await p.goto(link);const raw=await p.locator('script[type="application/ld+json"]').textContent();const article=JSON.parse(raw);
+                assert.equal(article['@type'],'Article');assert.equal(article.datePublished,'2026-12-13');assert(article.citation.startsWith('https://'));assert.equal(await p.locator('main h1').count(),1);
+                assert.equal(await p.locator('meta[name=robots]').getAttribute('content'),'index,follow');
+                assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'article horizontal overflow');
+              }
+              const sitemap=await ctx.request.get(host+'/sitemap.xml');assert.equal(sitemap.status(),200);
+              const xml=await sitemap.text();assert.equal((xml.match(/<loc>/g)||[]).length,5);assert(!/dosyalarim|basvuru|admin\.avofis|formlar/.test(xml));
+              for(const path of ['/basvuru','/dosyalarim','/customer.html','/formlar','/workbench.html','/profesyonel','/isveren','/hukuk-isleri']){
+                const r=await ctx.request.get(host+path);assert.equal(r.status(),200);assert(/noindex/.test(r.headers()['x-robots-tag']||''),path+' lacks noindex');
+              }
+              await p.goto(host+'/hukuk-isleri');assert(await p.getByText('İlan ve teklif modülü henüz etkinleştirilmedi.',{exact:false}).isVisible());
+              await p.goto(host);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'home horizontal overflow');assert.equal(errors.length,0,JSON.stringify(errors));
+              console.log('PASS '+name+' eight topic categories, 17 direct application links, eight Other routes, three source-based articles, sitemap and private indexing gate');
+              await ctx.close();
+            }
+          }finally{await browser.close();}
+          JS
