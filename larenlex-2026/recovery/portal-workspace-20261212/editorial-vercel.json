@@ -1,0 +1,74 @@
+{
+  "buildCommand": "node contact-pipeline.mjs && node portal-shell-build.mjs",
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "source": "/formlar",
+      "destination": "/workbench.html"
+    },
+    {
+      "source": "/basvuru",
+      "destination": "/customer.html"
+    },
+    {
+      "source": "/dosyalarim",
+      "destination": "/customer.html"
+    },
+    {
+      "source": "/hizmet-merkezi",
+      "destination": "/hizmet-merkezi.html"
+    },
+    {
+      "source": "/hizmet-katalogu",
+      "destination": "/catalog.html"
+    },
+    {
+      "source": "/profesyonel",
+      "destination": "/profesyonel.html"
+    },
+    {
+      "source": "/isveren",
+      "destination": "/isveren.html"
+    },
+    {
+      "source": "/hukuk-yayinlari",
+      "destination": "/hukuk-yayinlari.html"
+    },
+    {
+      "source": "/hukuk-isleri",
+      "destination": "/hukuk-isleri.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https:; script-src 'self' 'unsafe-inline'; connect-src 'self' https:; font-src 'self' data: https:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/((?!$|index\\.html$|hukuk-yayinlari(?:\\.html)?$|yayin-aihm-10-aralik-2026\\.html$|yayin-hollanda-idari-yargi-9-aralik-2026\\.html$|yayin-ab-aihs-katilim-gorus-1-25\\.html$|robots\\.txt$|sitemap\\.xml$).*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ]
+}
