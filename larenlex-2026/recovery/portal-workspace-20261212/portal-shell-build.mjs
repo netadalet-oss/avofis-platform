@@ -134,3 +134,24 @@ function publishEditorial(){
  console.log('PASS LarenLex public editorial and AVOfis marketplace separation');
 }
 publishEditorial();
+
+function directApplicationFallback(){
+ const dir='public';
+ const apply='<section class="panel av-other-fallback"><h2>Diğer hukuk konuları</h2><p>Aradığınız konu listede bulunmuyorsa veya hangi kategoriye ait olduğunu bilmiyorsanız, kendi açıklamanızla ön başvurunuzu hazırlayabilirsiniz.</p><a class="av-btn" href="/basvuru?module=M04">Kendi konumla başvur</a></section>';
+ for(const name of ['catalog.html','hizmet-merkezi.html']){
+  const p=dir+'/'+name;let html=fs.readFileSync(p,'utf8');
+  assert.equal(html.split('</main>').length,2,'Unexpected main in '+name);
+  html=html.replace('</main>',apply+'</main>');
+  if(name==='catalog.html')html=html.replace('Başvuru gönderimi doğrulanmış hesap gerektirir; resmî kurum başvurusu ve gerçek ödeme yapılmaz.','Başvuru gönderimi doğrulanmış hesap gerektirir.');
+  if(name==='hizmet-merkezi.html')html=html.replace('Mevcut başvuru kanalı hesap doğrulaması gerektirir. Gerçek ödeme veya resmî kurum başvurusu yapılmaz.','Başvurunuzu doğrulanmış hesabınızdan iletin.');
+  fs.writeFileSync(p,html);
+ }
+ const cp=dir+'/customer.html';let html=fs.readFileSync(cp,'utf8');
+ html=html.replace('<h2>Yeni başvuru</h2><form id="intake-form">','<h2>Ön başvuru</h2><p class="small">Konunuzu, olayın kısa açıklamasını ve talebinizi belirtin. Gerekli ek bilgiler değerlendirme sonrasında kişiye özel form ile istenebilir.</p><form id="intake-form">');
+ html=html.replace('<label>Başlık<input id="subject"','<label>Başvuru konusu<input id="subject"');
+ html=html.replace('<label>Talebinizin kısa açıklaması<textarea id="request"','<label>Kısa açıklama ve talebiniz<textarea id="request"');
+ fs.writeFileSync(cp,html);
+ fs.appendFileSync(dir+'/av-portal.css','\n.av-other-fallback{margin-top:20px!important;border-left:3px solid #536a85!important}.av-other-fallback .av-btn{display:inline-flex;margin-top:8px}#submit-panel .small{max-width:760px}\n');
+ console.log('PASS direct application fallback at end of catalog and topic list');
+}
+directApplicationFallback();
