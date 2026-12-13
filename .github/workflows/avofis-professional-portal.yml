@@ -26,7 +26,7 @@ jobs:
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           import {chromium} from 'playwright';
-          const host='https://larenlex-is-platformu-kullanim-rehberi-cabp3hynn.vercel.app',uid='00000000-0000-4000-8000-000000000033',rid='00000000-0000-4000-8000-000000000044',code='USR-'+'A'.repeat(24);
+          const host='https://larenlex-is-platformu-kullanim-rehberi-finf5l203.vercel.app',uid='00000000-0000-4000-8000-000000000033',rid='00000000-0000-4000-8000-000000000044',code='USR-'+'A'.repeat(24);
           const browser=await chromium.launch();
           try{
             for(const [name,viewport] of [['desktop',{width:1440,height:900}],['mobile',{width:393,height:873}]]){
@@ -57,10 +57,10 @@ jobs:
               const p=await ctx.newPage();p.setDefaultTimeout(20000);p.on('dialog',d=>d.accept());const errors=[];p.on('pageerror',e=>errors.push(String(e.message)));
               await p.goto(host);await p.locator('#av-account-entry').waitFor();
               assert(!/ücretsiz/i.test(await p.locator('main').innerText()));assert.equal(await p.locator('.av-legal-group').count(),7);
-              await p.locator('#av-account-entry').click();await p.locator('#auth-mode-tabs').waitFor();
+              await p.locator('#av-account-entry').click();await p.locator('#auth-mode-tabs').waitFor();await p.locator('#auth-panel[data-auth-ready=true]').waitFor();
               assert.equal(await p.locator('#auth-mode-tabs button').count(),3);assert(!(await p.locator('#otp-panel').isVisible()));
               await p.getByRole('button',{name:'Yeni hesap',exact:true}).click();
-              assert(await p.locator('#signup').isVisible());assert(!(await p.locator('#login').isVisible()));
+              await p.locator('#signup').waitFor();assert(await p.locator('#signup').isVisible());assert(!(await p.locator('#login').isVisible()));
               await p.locator('#email').fill('fixture@example.invalid');await p.locator('#password').fill('Abc123');await p.locator('#signup').click();
               await p.getByText('Hesap oluşturma talebi alındı.',{exact:false}).waitFor();assert.equal(signups,1);
               await p.getByRole('button',{name:'Kod ile giriş',exact:true}).click();assert(!(await p.locator('#auth-form').isVisible()));await p.locator('#otp-panel').waitFor();
