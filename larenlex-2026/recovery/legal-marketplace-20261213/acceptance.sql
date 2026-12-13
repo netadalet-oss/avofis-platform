@@ -1,0 +1,75 @@
+-- Synthetic records only, isolated PostgreSQL.
+SET ROLE authenticated;
+SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000002","aal":"aal1","is_anonymous":false,"amr":[{"method":"password"}]}',false);
+SELECT public.check_true(NOT public.avofis_market_approve_professional('00000000-0000-4000-8000-000000000003','NL','Legal research',true),'non-admin cannot assign professional role');
+SELECT public.check_true(public.avofis_market_create_job('00000000-0000-4000-8000-000000000060','LEGAL_RESEARCH','Synthetic legal work','Synthetic public research scope',15000,7,'NL',false) IS NULL,'publication consent required');
+SELECT public.check_true(public.avofis_market_create_job('00000000-0000-4000-8000-000000000060','LEGAL_RESEARCH','Synthetic legal work','Synthetic public research scope',15000,7,'NL',true) IS NOT NULL,'verified employer posts candidate');
+SELECT public.check_true(public.avofis_market_public_jobs()='[]'::jsonb,'unmoderated job not public');
+SELECT public.check_true(NOT public.avofis_market_moderate('00000000-0000-4000-8000-000000000060',true),'employer cannot self publish');
+SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000001","aal":"aal1","is_anonymous":false,"amr":[{"method":"password"}]}',false);
+SELECT public.check_true(NOT public.avofis_market_approve_professional('00000000-0000-4000-8000-000000000003','NL','Legal research',true),'MFA required for professional approval');
+SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000001","aal":"aal2","is_anonymous":false,"amr":[{"method":"password"}]}',false);
+SELECT public.check_true(public.avofis_market_approve_professional('00000000-0000-4000-8000-000000000003','NL','Legal research',true),'approved professional eligibility');
+SELECT public.check_true(public.avofis_market_moderate('00000000-0000-4000-8000-000000000060',true),'authorized moderation publishes');
+RESET ROLE;
+SET ROLE anon;
+SELECT public.check_true(jsonb_array_length(public.avofis_market_public_jobs())=1,'guest sees moderated job');
+SELECT public.check_true(NOT (public.avofis_market_public_jobs()->0 ? 'employer'),'guest projection excludes employer identifier');
+SELECT public.expect_denied($q$SELECT * FROM avofis_market_private.job$q$,'guest cannot query private job table');
+SELECT public.expect_denied($q$SELECT public.avofis_market_proposals('00000000-0000-4000-8000-000000000060')$q$,'guest cannot read proposals');
+RESET ROLE;
+SET ROLE authenticated;
+SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000004","aal":"aal1","is_anonymous":false,"amr":[{"method":"password"}]}',false);
+SELECT public.check_true(public.avofis_market_create_job('00000000-0000-4000-8000-000000000061','LEGAL_RESEARCH','Unverified job','Synthetic public research scope',15000,7,'NL',true) IS NULL,'unverified user cannot post');
+SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000003","aal":"aal1","is_anonymous":false,"amr":[{"method":"password"}]}',false);
+SELECT public.check_true(public.avofis_market_offer('00000000-0000-4000-8000-000000000060','00000000-0000-4000-8000-000000000003',0,'Synthetic professional scope',13000,5,false) IS NULL,'proposal terms assent required');
+SELECT public.avofis_market_offer('00000000-0000-4000-8000-000000000060','00000000-0000-4000-8000-000000000003',0,'Synthetic professional scope',13000,5,true) AS proposal \gset
+SELECT set_config('fixture.market_offer',:'proposal',false);
+SELECT public.check_true(public.avofis_market_accept(current_setting('fixture.market_offer')::uuid,1,13000,true) IS NULL,'cannot accept own proposal');
+SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000002","aal":"aal1","is_anonymous":false,"amr":[{"method":"password"}]}',false);
+SELECT public.check_true(jsonb_array_length(public.avofis_market_proposals('00000000-0000-4000-8000-000000000060'))=1,'employer sees proposal');
+SELECT public.avofis_market_offer('00000000-0000-4000-8000-000000000060','00000000-0000-4000-8000-000000000003',1,'Synthetic revised scope',12500,6,true) AS counter \gset
+SELECT set_config('fixture.market_counter',:'counter',false);
+SELECT public.check_true(public.avofis_market_accept(current_setting('fixture.market_offer')::uuid,1,13000,true) IS NULL,'stale proposal denied');
+SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000003","aal":"aal1","is_anonymous":false,"amr":[{"method":"password"}]}',false);
+SELECT public.check_true(public.avofis_market_accept(current_setting('fixture.market_counter')::uuid,2,12501,true) IS NULL,'wrong price denied');
+SELECT public.avofis_market_accept(current_setting('fixture.market_counter')::uuid,2,12500,true) AS contract \gset
+SELECT set_config('fixture.market_contract',:'contract',false);
+SELECT public.check_true(public.avofis_market_accept(current_setting('fixture.market_counter')::uuid,2,12500,true)=current_setting('fixture.market_contract')::uuid,'contract replay idempotent');
+SELECT public.check_true(public.avofis_market_public_jobs()='[]'::jsonb,'contracted job removed from guest board');
+SELECT public.check_true(public.avofis_market_submit(current_setting('fixture.market_contract')::uuid,'00000000-0000-4000-8000-000000000062','Research complete','Synthetic private deliverable v1') IS NOT NULL,'professional submits privately');
+SELECT public.check_true(public.avofis_market_submit(current_setting('fixture.market_contract')::uuid,'00000000-0000-4000-8000-000000000062','Research complete','Synthetic private deliverable v1') IS NOT NULL,'delivery retry idempotent');
+SELECT public.check_true(public.avofis_market_contract(current_setting('fixture.market_contract')::uuid)->'delivery'->>'body'='Synthetic private deliverable v1','professional sees own delivery');
+SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000001","aal":"aal2","is_anonymous":false,"amr":[{"method":"password"}]}',false);
+SELECT public.check_true(public.avofis_market_contract(current_setting('fixture.market_contract')::uuid) IS NULL,'office admin not automatically a contract participant');
+SELECT public.check_true(public.avofis_market_proposals('00000000-0000-4000-8000-000000000060')='[]'::jsonb,'unrelated user cannot see proposal');
+SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000002","aal":"aal1","is_anonymous":false,"amr":[{"method":"password"}]}',false);
+SELECT public.check_true(public.avofis_market_contract(current_setting('fixture.market_contract')::uuid)->'delivery'->>'body' IS NULL,'employer sees summary not work before payment');
+SELECT public.check_true(public.avofis_market_review(current_setting('fixture.market_contract')::uuid,'00000000-0000-4000-8000-000000000062',false,'Clarify synthetic scope'),'employer requests revision');
+SELECT public.check_true(public.avofis_market_submit(current_setting('fixture.market_contract')::uuid,'00000000-0000-4000-8000-000000000063','Fake work','Employer cannot submit') IS NULL,'employer cannot submit for professional');
+SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000003","aal":"aal1","is_anonymous":false,"amr":[{"method":"password"}]}',false);
+SELECT public.check_true(public.avofis_market_submit(current_setting('fixture.market_contract')::uuid,'00000000-0000-4000-8000-000000000063','Revised research complete','Synthetic private deliverable v2') IS NOT NULL,'revised delivery accepted');
+SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000002","aal":"aal1","is_anonymous":false,"amr":[{"method":"password"}]}',false);
+SELECT public.check_true(NOT public.avofis_market_review(current_setting('fixture.market_contract')::uuid,'00000000-0000-4000-8000-000000000062',true,'Stale delivery'),'stale delivery cannot be approved');
+SELECT public.check_true(public.avofis_market_review(current_setting('fixture.market_contract')::uuid,'00000000-0000-4000-8000-000000000063',true,'Summary accepted'),'current delivery approved');
+SELECT public.check_true(public.avofis_market_contract(current_setting('fixture.market_contract')::uuid)->>'status'='PAYMENT_PENDING','review does not imply payment');
+SELECT public.expect_denied($q$SELECT avofis_market_private.test_release('00000000-0000-4000-8000-000000000064')$q$,'client cannot release payment');
+RESET ROLE;
+INSERT INTO avofis_market_private.test_payment(id,contract_id,delivery_id,amount_cents,currency,provider_event,provider_payment,mode)
+VALUES('00000000-0000-4000-8000-000000000064',current_setting('fixture.market_contract')::uuid,'00000000-0000-4000-8000-000000000063',12501,'EUR','evt_fixture','pi_fixture','TEST');
+SELECT public.check_true(NOT avofis_market_private.test_release('00000000-0000-4000-8000-000000000064'),'incorrect amount does not release work');
+-- Synthetic database fixture correction only; not a production payment mutation.
+UPDATE avofis_market_private.test_payment SET amount_cents=12500 WHERE id='00000000-0000-4000-8000-000000000064';
+SELECT public.check_true(avofis_market_private.test_release('00000000-0000-4000-8000-000000000064'),'test-only verified delivery release');
+SELECT public.check_true(avofis_market_private.test_release('00000000-0000-4000-8000-000000000064'),'test release replay is idempotent');
+SELECT public.check_true((SELECT count(*) FROM avofis_market_private.event WHERE event='TEST_RELEASED')=1,'one delivery release event');
+SET ROLE authenticated;
+SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000002","aal":"aal1","is_anonymous":false,"amr":[{"method":"password"}]}',false);
+SELECT public.check_true(public.avofis_market_contract(current_setting('fixture.market_contract')::uuid)->'delivery'->>'body'='Synthetic private deliverable v2','employer sees latest work after test payment');
+SELECT public.check_true(jsonb_array_length(public.avofis_market_contracts())=1,'private contract list');
+RESET ROLE;
+SET ROLE service_role;
+SELECT public.expect_denied($q$SELECT avofis_market_private.test_release('00000000-0000-4000-8000-000000000064')$q$,'provider role not enabled');
+RESET ROLE;
+SELECT public.check_true((SELECT count(*) FROM avofis_market_private.contract)=1,'one independent contract');
+SELECT public.check_true((SELECT count(*) FROM public.avofis_intake)=0,'marketplace creates no law-office intake');
