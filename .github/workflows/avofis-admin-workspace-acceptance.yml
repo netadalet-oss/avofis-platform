@@ -8,6 +8,7 @@ on:
       - 'admin/src/components/site-header.tsx'
       - 'admin/src/app/globals.css'
       - 'admin/src/app/cases/page.tsx'
+      - 'admin/src/components/offer-desk.tsx'
   workflow_dispatch:
 permissions:
   contents: read
@@ -63,7 +64,8 @@ jobs:
             for(const [name,viewport] of [['desktop',{width:1440,height:900}],['mobile',{width:393,height:873}]]){
               for(const [mode,role,aal] of [['anonymous','user',null],['non-admin','user','aal2'],['mfa','admin','aal1'],['authorized','admin','aal2']]){
                 const ctx=await browser.newContext({viewport,isMobile:name==='mobile',hasTouch:name==='mobile'});
-                let writes=0,unexpected=0;
+                let writes=0,unexpected=0,revisions=0,replies=0;
+                const offer={phase:'FORM_READY',offer_version:1,user_code:'USR-'+'A'.repeat(24),amount_cents:1234,decision:'Sentetik kapsam',form_labels:['Bilgi'],form_answers:['Sentetik bilgi'],messages:[{sender:'CUSTOMER',body:'Sentetik müzakere',created_at:'2026-01-01T00:00:00Z'}],notices:[]};
                 if(aal)await ctx.addInitScript(({host,session})=>{if(location.origin===host&&!localStorage.getItem('sb-fixture-auth-token'))localStorage.setItem('sb-fixture-auth-token',JSON.stringify(session));},{host,session:session(aal)});
                 await ctx.route('**/*',async r=>{
                   const req=r.request(),u=new URL(req.url());
@@ -76,13 +78,15 @@ jobs:
                   if(u.pathname==='/rest/v1/profiles')return json({id:uid,role});
                   if(u.pathname==='/rest/v1/avofis_intake'&&req.method()==='GET')return json(u.searchParams.has('id')?fixtureCase:[fixtureCase]);
                   if(u.pathname==='/rest/v1/avofis_intake_work')return json(null);
-                  if(u.pathname==='/rest/v1/rpc/avofis_offer_admin_read'&&req.method()==='POST')return json(null);
+                  if(u.pathname==='/rest/v1/rpc/avofis_offer_admin_read'&&req.method()==='POST')return json(offer);
+                  if(u.pathname==='/rest/v1/rpc/avofis_offer_decide'&&req.method()==='POST'){assert.equal(mode,'authorized');const b=req.postDataJSON();assert.equal(b.p_id,fixtureCase.id);assert.equal(b.p_revision,1);assert.equal(b.p_accept,true);assert.equal(b.p_amount,1100);assert.equal(b.p_reason,'Revize kapsam');assert.deepEqual(b.p_fields,['Bilgi']);revisions++;offer.offer_version++;offer.amount_cents=b.p_amount;offer.decision=b.p_reason;offer.phase='OFFERED';offer.form_answers=null;return json({phase:offer.phase});}
+                  if(u.pathname==='/rest/v1/rpc/avofis_offer_admin_reply'&&req.method()==='POST'){assert.equal(mode,'authorized');const b=req.postDataJSON();assert.equal(b.p_id,fixtureCase.id);assert.equal(b.p_body,'Müzakere açıklaması');replies++;offer.messages.push({sender:'ADMIN',body:b.p_body,created_at:'2026-01-01T00:00:00Z'});return json(true);}
                   if(req.method()==='HEAD')return r.fulfill({status:200,headers});
                   if(req.method()==='GET')return json([]);
                   if(u.pathname==='/rest/v1/rpc/avofis_guest_admin_list'&&req.method()==='POST')return json([]);
                   writes++;return r.abort();
                 });
-                const p=await ctx.newPage();p.setDefaultTimeout(15000);
+                const p=await ctx.newPage();p.setDefaultTimeout(15000);p.on('dialog',d=>d.accept());
                 const errors=[];p.on('pageerror',e=>errors.push(String(e.message)));
                 if(mode==='anonymous'){
                   for(const path of routes){
@@ -118,6 +122,19 @@ jobs:
                   const caseNav=p.getByRole('navigation',{name:'Dosya işlem sekmeleri'});
                   await caseNav.waitFor();assert.equal(await caseNav.getByRole('button').count(),6);
                   await p.locator('#case-panel-original').waitFor();
+                  await caseNav.getByRole('button',{name:'Teklif ve iletişim'}).click();
+                  const desk=p.locator('#case-panel-offer');await desk.getByRole('heading',{name:'Değerlendirme ve teklif yönetimi'}).waitFor();
+                  await desk.getByText('Sentetik müzakere',{exact:true}).waitFor();
+                  await desk.getByLabel('Hizmet kapsamı, teklif açıklaması veya ret gerekçesi').fill('Revize kapsam');
+                  await desk.getByLabel('Toplam ücret teklifi (EUR)').fill('11.00');
+                  await desk.getByRole('button',{name:'Revize / son teklifi ilet'}).click();
+                  await desk.getByText('Teklif sürümü: 2',{exact:true}).waitFor();
+                  assert.equal(revisions,1);
+                  await desk.getByLabel('Açıklama / müzakere yanıtı').fill('Müzakere açıklaması');
+                  await desk.getByRole('button',{name:'Yanıtı ilet'}).click();
+                  await desk.getByText('Müzakere açıklaması',{exact:true}).waitFor();
+                  assert.equal(replies,1);assert.equal(offer.offer_version,2);
+                  console.log('PASS '+name+' admin revised offer and separate reply, synthetic RPC only');
                   await caseNav.getByRole('button',{name:'Evrak ve yazışma'}).click();
                   await p.getByLabel('Belge metni',{exact:true}).fill('Sentetik evrak taslağı');
                   await caseNav.getByRole('button',{name:'Müşteri yanıtı'}).click();
