@@ -131,8 +131,8 @@ jobs:
                   await desk.getByText('Teklif sürümü: 2',{exact:true}).waitFor();
                   assert.equal(revisions,1);
                   await desk.getByLabel('Açıklama / müzakere yanıtı').fill('Müzakere açıklaması');
-                  await desk.getByRole('button',{name:'Yanıtı ilet'}).click();
-                  await desk.getByText('Müzakere açıklaması',{exact:true}).waitFor();
+                  const replyResponse=p.waitForResponse(r=>r.url().endsWith('/avofis_offer_admin_reply')&&r.request().method()==='POST');await desk.getByRole('button',{name:'Yanıtı ilet'}).click();assert.equal((await replyResponse).status(),200);
+                  await desk.locator('p').filter({hasText:'Müzakere açıklaması'}).waitFor();
                   assert.equal(replies,1);assert.equal(offer.offer_version,2);
                   console.log('PASS '+name+' admin revised offer and separate reply, synthetic RPC only');
                   await caseNav.getByRole('button',{name:'Evrak ve yazışma'}).click();
