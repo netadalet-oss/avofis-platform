@@ -155,3 +155,21 @@ function directApplicationFallback(){
  console.log('PASS direct application fallback at end of catalog and topic list');
 }
 directApplicationFallback();
+
+function marketplaceMembershipPresentation(){
+ const dir='public';
+ const info='<section class="av-section av-membership-info"><div class="av-section-heading"><div><p class="av-eyebrow">AVOfis · Üyelik modeli</p><h2>Üyelik ve işlem koşulları</h2><p class="av-section-lead">Bağımsız hukuk hizmetleri için öngörülen erişim ve ücretlendirme modeli.</p></div></div><div class="av-membership-grid"><article class="av-card"><p class="av-eyebrow">Temel erişim</p><h3>Misafir / temel hesap</h3><p class="av-membership-price">0 EUR</p><p>İş ve uzmanlık konu başlıklarını inceleme. İlan ayrıntıları, kişisel bilgiler ve teklif işlemleri kapalıdır.</p></article><article class="av-card"><p class="av-eyebrow">Yıllık üyelik</p><h3>İşveren / profesyonel</h3><p class="av-membership-price">50 EUR <small>/ yıl</small></p><p>Sözleşme onayı ve ödeme doğrulaması sonrasında ilan ayrıntıları, portal üzerinden teklif, müzakere ve iş takibi.</p></article><article class="av-card"><p class="av-eyebrow">Hizmet işlemleri</p><h3>Platform komisyonu</h3><p class="av-membership-price">%5</p><p>Mesleki ve hukuki uygunluğu doğrulanmış işlemlerde, tahsil edilen hizmet bedelini alan profesyonelin platform payı.</p></article></div><p class="av-note">Ücretli üyelik ve gerçek tahsilat henüz etkin değildir. Vergi, ödeme sağlayıcısı ve mesleki uygunluk koşulları kesinleşmeden ödeme alınmaz. Kişisel iletişim bilgileri ilanlarda veya tekliflerde yayımlanmaz; kanuni açıklama yükümlülükleri saklıdır.</p><div class="av-actions"><a class="av-btn-secondary" href="/dosyalarim?view=account">Hesap merkezi</a><a href="/hukuk-isleri">İş platformu</a></div></section>';
+ const market=dir+'/hukuk-isleri.html';let html=fs.readFileSync(market,'utf8');
+ const marker='<section class="av-section"><h2>İş ilanları</h2>';
+ assert.equal(html.split(marker).length,2,'Unexpected marketplace layout');
+ fs.writeFileSync(market,html.replace(marker,info+marker));
+ for(const name of ['profesyonel.html','isveren.html']){
+  const file=dir+'/'+name;let h=fs.readFileSync(file,'utf8');
+  assert.equal(h.split('</main>').length,2,'Unexpected role workspace');
+  h=h.replace('</main>','<section class="panel av-membership-link"><h2>Üyelik koşulları</h2><p>Yıllık üyelik: 50 EUR. Uygun işlemlerde hizmet bedeli üzerinden %5 platform payı. Etkinleşme öncesi koşullar ve kapsam için üyelik modelini inceleyin.</p><a class="av-btn-secondary" href="/hukuk-isleri">Üyelik modelini incele</a></section></main>');
+  fs.writeFileSync(file,h);
+ }
+ fs.appendFileSync(dir+'/av-portal.css','\n.av-membership-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.av-membership-price{font-size:clamp(23px,3vw,30px)!important;font-weight:700;color:#20345f;margin:6px 0!important}.av-membership-price small{font-size:12px;color:#56657a;font-weight:500}.av-membership-info .av-note{margin-top:14px}.av-membership-link{margin-top:18px!important}@media(max-width:850px){.av-membership-grid{grid-template-columns:1fr}}\n');
+ console.log('PASS membership model informational display, live payment remains disabled');
+}
+marketplaceMembershipPresentation();
