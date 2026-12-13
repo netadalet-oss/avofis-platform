@@ -1,0 +1,44 @@
+-- Synthetic refund and finance permissions only.
+SET ROLE authenticated;
+SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000001","aal":"aal2","is_anonymous":false,"amr":[{"method":"password"}]}',false);
+SELECT public.check_true(public.avofis_market_finance_summary() IS NULL,'office admin not automatically finance manager');
+SELECT public.check_true(public.avofis_market_admin_identity_v2('00000000-0000-4000-8000-000000000070','Synthetic verification purpose') IS NULL,'office admin not automatically identity manager');
+RESET ROLE;
+INSERT INTO avofis_market_private.market_manager VALUES('00000000-0000-4000-8000-000000000001',true,true);
+SET ROLE authenticated;
+SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000001","aal":"aal1","is_anonymous":false,"amr":[{"method":"password"}]}',false);
+SELECT public.check_true(public.avofis_market_finance_summary() IS NULL,'finance MFA required');
+SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000001","aal":"aal2","is_anonymous":false,"amr":[{"method":"password"}]}',false);
+SELECT public.check_true(public.avofis_market_admin_identity_v2('00000000-0000-4000-8000-000000000070','short') IS NULL,'identity purpose mandatory');
+SELECT public.check_true(public.avofis_market_admin_identity_v2('00000000-0000-4000-8000-000000000070','Synthetic verification purpose')->>'employer_email'='fixture@example.invalid','authorized audited identity access');
+SELECT public.check_true(public.avofis_market_finance_summary()->>'net_platform_receipts_cents'='15000','finance sees only platform receipts');
+SELECT public.check_true(public.avofis_market_finance_summary()->>'service_gross_cents'='100000','service gross is separate statistic');
+SELECT public.check_true(public.avofis_market_finance_summary()->>'professional_share_cents'='95000','professional share separate statistic');
+SELECT public.check_true(jsonb_array_length(public.avofis_market_finance_journal(now()-interval '1 day',now()+interval '1 day'))=3,'three balanced journal entries');
+SELECT public.check_true(public.avofis_market_finance_journal(now()-interval '2 years',now()) IS NULL,'report range limited');
+RESET ROLE;
+SELECT public.check_true((SELECT count(*) FROM avofis_market_private.identity_audit)=1,'one identity access audit');
+INSERT INTO avofis_market_private.refund_evidence(id,member_payment_id,gross_refund_cents,portal_refund_cents,professional_refund_cents,currency,mode,provider_account,provider_event,provider_refund)
+VALUES('00000000-0000-4000-8000-000000000076','00000000-0000-4000-8000-000000000072',4900,4900,0,'EUR','TEST','acct_fixture','refund_evt_a','refund_a');
+SELECT public.check_true(NOT avofis_market_private.apply_test_refund('00000000-0000-4000-8000-000000000076'),'incorrect membership refund denied');
+UPDATE avofis_market_private.refund_evidence SET gross_refund_cents=5000,portal_refund_cents=5000 WHERE id='00000000-0000-4000-8000-000000000076';
+SELECT public.check_true(avofis_market_private.apply_test_refund('00000000-0000-4000-8000-000000000076'),'full membership refund');
+SELECT public.check_true(avofis_market_private.apply_test_refund('00000000-0000-4000-8000-000000000076'),'refund retry idempotent');
+SELECT public.check_true(avofis_market_private.activate_test_membership('00000000-0000-4000-8000-000000000072'),'original payment replay no new period');
+SELECT public.check_true(NOT avofis_market_private.member('00000000-0000-4000-8000-000000000003'),'refunded membership inactive');
+INSERT INTO avofis_market_private.refund_evidence(id,split_id,gross_refund_cents,portal_refund_cents,professional_refund_cents,currency,mode,provider_account,provider_event,provider_refund)
+VALUES('00000000-0000-4000-8000-000000000077','00000000-0000-4000-8000-000000000075',100000,5000,95000,'EUR','TEST','acct_fixture','refund_evt_b','refund_b');
+SELECT public.check_true(avofis_market_private.apply_test_refund('00000000-0000-4000-8000-000000000077'),'full split refund posts portal portion only');
+SELECT public.check_true(avofis_market_private.apply_test_refund('00000000-0000-4000-8000-000000000077'),'commission refund replay idempotent');
+SELECT public.check_true((SELECT count(*) FROM avofis_market_private.journal WHERE entry_kind='REVERSAL')=2,'two reversal entries only');
+SELECT public.check_true((SELECT sum(amount_cents) FROM avofis_market_private.journal WHERE entry_kind='REVERSAL')=10000,'no third party principal in refund ledger');
+SET ROLE authenticated;
+SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000001","aal":"aal2","is_anonymous":false,"amr":[{"method":"password"}]}',false);
+SELECT public.check_true(public.avofis_market_finance_summary()->>'net_platform_receipts_cents'='5000','net receipts after both refunds');
+SELECT public.check_true(public.avofis_market_finance_summary()->>'tax_status'='PENDING_REVIEW','test ledger not final tax accounting');
+SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000003","aal":"aal1","is_anonymous":false,"amr":[{"method":"password"}]}',false);
+SELECT public.check_true(public.avofis_market_membership_status()->>'active'='false','refunded member loses access');
+SELECT public.check_true(public.avofis_market_public_professionals()='[]'::jsonb,'refunded member listing removed');
+SELECT public.check_true(public.avofis_market_finance_summary() IS NULL,'member cannot view finance');
+SELECT public.expect_denied($q$SELECT avofis_market_private.apply_test_refund('00000000-0000-4000-8000-000000000076')$q$,'member cannot issue refund');
+RESET ROLE;
