@@ -26,7 +26,7 @@ jobs:
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           import {chromium} from 'playwright';
-          const host='https://larenlex-is-platformu-kullanim-rehberi-98dbdcwcn.vercel.app',uid='00000000-0000-4000-8000-000000000033';
+          const host='https://larenlex-is-platformu-kullanim-rehberi-1r2czx1k7.vercel.app',uid='00000000-0000-4000-8000-000000000033';
           const groups=['calisma','oturum','sosyal','vergi','konut','tuketici','banka','borc','aile','ticaret','sinir','sozlesme','ulasim','egitim','gumruk','veri','uyusmazlik'];
           const inventory=Array.from({length:554},(_,i)=>({service_id:'P1/'+(i+1),service_name:'Sentetik konu '+(i+1),group_id:groups[i%17]}));
           const browser=await chromium.launch();
@@ -56,6 +56,11 @@ jobs:
               });
               const p=await ctx.newPage();p.setDefaultTimeout(20000);const errors=[];p.on('pageerror',e=>errors.push(String(e.message)));
               await p.goto(host);
+              const reveal=async loc=>{const ancestors=loc.locator('xpath=ancestor::details');for(const a of await ancestors.all()){if(await a.getAttribute('open')===null)await a.locator(':scope > summary').click();}};
+              const bounded=async()=>assert(await p.locator('.front-priority-grid,.front-family>.bounded-children,.av-legal-grid,.front-category-grid,.front-priority-leaves,.bounded-children,.dual-nav,.dual-nav .dual-children,.front-service-items,.av-legal-group ul,.front-example-topics,.catalog-category-items,#results').evaluateAll(es=>es.every(e=>e.children.length<=5)),'maximum five choices');
+              await p.locator('.front-priority-grid > .front-family').first().waitFor();
+              assert.equal(await p.locator('.front-priority-grid > .front-family').count(),5);
+              await bounded();
               assert.equal(await p.locator('.av-topic-apply').count(),0);
               assert.equal(await p.locator('#av-account-entry').count(),0);
               assert.equal(await p.locator('#home-larenlex .front-feed').count(),2);
@@ -63,7 +68,7 @@ jobs:
               assert.equal(await p.locator('#home-larenlex .front-feed-item').count(),8);
               assert.equal(await p.locator('#hukuk-konulari .av-legal-group').count(),8);
               assert.equal(await p.locator('#hukuk-konulari .av-legal-group .av-other').count(),8);
-              assert(await p.locator('#hukuk-konulari .av-legal-group').first().isVisible());
+              assert.equal(await p.locator('.av-legal-grid > .front-family').count(),4);
               assert.equal(await p.locator('#home-larenlex').evaluate(e=>Array.from(e.children).map(x=>x.id||'hero').join(',')),'hero,hukuk-konulari,ll-agenda,ll-articles,ll-imprint');
               assert.equal(await p.locator('#home-larenlex h1').innerText(),'Türkiye ve Avrupa arasında hukuki destek');
               assert.equal(await p.locator('.front-priority-card').count(),10);
@@ -77,8 +82,8 @@ jobs:
                 ['mobility','İş arama ve çalışma koşulları hakkında hukuki destek','İş bulma garantisi','çalışma durumunuz']
               ]){
                 const priority=p.locator('[data-priority='+id+']');
-                await priority.locator(':scope > summary').click();
-                await priority.getByRole('link',{name:title,exact:true}).click();
+                await reveal(priority);await priority.locator(':scope > summary').click();
+                const leaf=priority.getByRole('link',{name:title,exact:true,includeHidden:true});await reveal(leaf);await leaf.click();
                 const pf=p.frameLocator('#intake-frame');
                 await pf.locator('#submit-panel').waitFor();
                 assert.equal(await pf.locator('#intake-topic-title').innerText(),title);
@@ -92,10 +97,10 @@ jobs:
               const card=p.locator('#hukuk-konulari .av-legal-group').first();
               assert.equal(await p.locator('#hukuk-konulari [data-card-group]').count(),17);
               assert.equal(await p.locator('#hukuk-konulari .av-legal-group > summary small').count(),8);
-              await card.locator(':scope > summary').click();
+              await reveal(card);await card.locator(':scope > summary').click();
               const nested=card.locator('[data-card-group=aile]');
               await nested.locator(':scope > summary').click();
-              await nested.locator('.front-service-leaf').first().waitFor();
+              await nested.locator('.front-service-leaf').first().waitFor({state:'attached'});await reveal(nested.locator('.front-service-leaf').first());await bounded();
               assert.equal(await nested.locator('.front-service-leaf').count(),inventory.filter(x=>x.group_id==='aile').length);
               assert(await nested.locator('.front-service-other').isVisible());
               await nested.locator('.front-service-leaf').first().click();
@@ -153,7 +158,7 @@ jobs:
               assert((await p.locator('#aw-listings').innerText()).includes('kurgusaldır'));
               assert.equal(await p.locator('#aw-listings article a,#aw-listings article button,#aw-listings article form').count(),0);
               const awCard=p.locator('[data-example-category=research]');
-              await awCard.locator(':scope > summary').click();
+              await reveal(awCard);await awCard.locator(':scope > summary').click();
               assert.equal(await awCard.locator('.front-example-sub').count(),2);
               await awCard.locator('.front-example-sub > summary').first().click();
               await awCard.locator('[data-example-filter="research:case-law"]').click();
@@ -166,13 +171,16 @@ jobs:
               assert((await p.locator('#aw-listing-status').innerText()).includes('örnek ilan bulunmuyor'));
               await p.locator('#aw-listing-reset').click();
               assert.equal(await p.locator('#aw-listings [data-example-job]:visible').count(),6);
+              await p.locator('#aw-market-query').fill('Mevzuat değişikliklerinin incelenmesi');assert.equal(await p.locator('#aw-listings [data-example-job]:visible').count(),1);
+              await p.locator('#aw-listing-reset').click();await p.locator('#aw-market-category').selectOption('review');assert.equal(await p.locator('#aw-listings [data-example-job]:visible').count(),2);await p.locator('#aw-listing-reset').click();
+              await bounded();
               await p.evaluate(()=>location.hash='aw-membership');await p.locator('#aw-membership').waitFor();
               assert((await p.locator('#aw-membership').innerText()).includes('50 EUR'));
-              assert.equal(await p.locator('#home-avwork h1').evaluate(e=>getComputedStyle(e).color),'rgb(255, 255, 255)');
+              assert.equal(await p.locator('#home-avwork h1').evaluate(e=>getComputedStyle(e).color),'rgb(23, 54, 93)');
               assert.equal(await p.locator('.av-work').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(255, 255, 255)');
               assert.equal(await p.locator('#aw-bulletins .front-feed-head').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(23, 54, 93)');
               assert.equal(await p.locator('#aw-bulletins .front-feed-item h3 a').first().evaluate(e=>getComputedStyle(e).color),'rgb(23, 54, 93)');
-              assert.equal(await p.locator('#home-avwork .front-hero .front-kicker').evaluate(e=>getComputedStyle(e).color),'rgb(223, 191, 89)');
+              assert.equal(await p.locator('#home-avwork .front-hero .front-kicker').evaluate(e=>getComputedStyle(e).color),'rgb(23, 100, 79)');
               assert.equal(await p.locator('#aw-bulletins .front-feed-meta').first().evaluate(e=>getComputedStyle(e).color),'rgb(23, 100, 79)');
               assert(!(await p.locator('#home-avwork').innerText()).includes('henüz canlı ortamda etkin değildir'));
               assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'AvWork overflow');
@@ -184,9 +192,8 @@ jobs:
 
               if(name==='mobile')await p.locator('#av-menu-toggle').click();
               const branch=p.locator('[data-service-group=aile]');
-              const ancestors=await branch.evaluate(e=>{const out=[];for(let x=e;x&&x.tagName==='DETAILS';){out.unshift(x.querySelector(':scope > summary').textContent.trim());x=x.parentElement.closest('details');}return out;});
-              for(const label of ancestors)await p.locator('[data-home-menu=larenlex] summary').filter({hasText:label}).first().click();
-              await branch.locator('.dual-service-leaf').first().waitFor();
+              await reveal(branch);await branch.locator(':scope > summary').click();
+              await branch.locator('.dual-service-leaf').first().waitFor({state:'attached'});await reveal(branch.locator('.dual-service-leaf').first());await bounded();
               assert.equal(await branch.locator('.dual-service-leaf').count(),inventory.filter(x=>x.group_id==='aile').length);
               await branch.locator('.dual-service-leaf').first().click();
               const dialog=p.locator('#intake-dialog'),frame=p.frameLocator('#intake-frame');
@@ -202,19 +209,18 @@ jobs:
               await p.locator('#topics-panel').waitFor();
               assert(!(await p.locator('#intake-start').isVisible()));
               await p.goto(host+'/hizmet-katalogu');
-              await p.locator('.catalog-category').first().waitFor();
+              await p.locator('.catalog-category').first().waitFor({state:'attached'});
               assert.equal(await p.locator('.catalog-category').count(),17);
               assert.equal(await p.locator('.catalog-card[data-service]').count(),554);
               assert.equal(await p.locator('.catalog-category[open]').count(),0);
-              assert.equal(await p.locator('.catalog-category-items > :last-child.catalog-other').count(),17);
-              await p.locator('.catalog-category[data-group=aile] summary').click();
-              await p.locator('.catalog-category[data-group=aile] .catalog-card[data-service] h3 a').first().click();
+              assert.equal(await p.locator('.catalog-other').count(),17);await bounded();
+              const ccat=p.locator('.catalog-category[data-group=aile]');await reveal(ccat);await ccat.locator(':scope > summary').click();const cfirst=ccat.locator('.catalog-card[data-service] h3 a').first();await reveal(cfirst);await cfirst.click();
               await frame.locator('#intake-brief').waitFor();
               assert((await frame.locator('#intake-topic-title').innerText()).includes('Sentetik konu'));
               assert(/aile/i.test(await frame.locator('#intake-topic-docs').innerText()));
-              await p.locator('#intake-dialog-close').click();await dialog.waitFor({state:'hidden'});await p.locator('.catalog-category[data-group=aile] summary').waitFor();
-              if(!(await p.locator('.catalog-category[data-group=aile]').getAttribute('open')!==null))await p.locator('.catalog-category[data-group=aile] summary').click();
-              await p.locator('.catalog-category[data-group=aile] .catalog-other a').click();
+              await p.locator('#intake-dialog-close').click();await dialog.waitFor({state:'hidden'});await p.locator('.catalog-category[data-group=aile] > summary').waitFor();
+              if(!(await p.locator('.catalog-category[data-group=aile]').getAttribute('open')!==null))await p.locator('.catalog-category[data-group=aile] > summary').click();
+              const other=ccat.locator('.catalog-other a');await reveal(other);await other.click();
               await frame.locator('#intake-brief').waitFor();
               assert(/Diğer/.test(await frame.locator('#intake-topic-title').innerText()));
               await frame.locator('#intake-prepare').waitFor();
