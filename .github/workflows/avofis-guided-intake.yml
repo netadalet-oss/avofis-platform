@@ -26,7 +26,7 @@ jobs:
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           import {chromium} from 'playwright';
-          const host='https://larenlex-is-platformu-kullanim-rehberi-9bf7ctox7.vercel.app',uid='00000000-0000-4000-8000-000000000033';
+          const host='https://larenlex-is-platformu-kullanim-rehberi-3brf163if.vercel.app',uid='00000000-0000-4000-8000-000000000033';
           const groups=['calisma','oturum','sosyal','vergi','konut','tuketici','banka','borc','aile','ticaret','sinir','sozlesme','ulasim','egitim','gumruk','veri','uyusmazlik'];
           const inventory=Array.from({length:554},(_,i)=>({service_id:'P1/'+(i+1),service_name:'Sentetik konu '+(i+1),group_id:groups[i%17]}));
           const browser=await chromium.launch();
@@ -57,6 +57,30 @@ jobs:
               const p=await ctx.newPage();p.setDefaultTimeout(20000);const errors=[];p.on('pageerror',e=>errors.push(String(e.message)));
               await p.goto(host);
               assert.equal(await p.locator('.av-topic-apply').count(),0);
+              assert.equal(await p.locator('#av-account-entry').count(),0);
+              assert.equal(await p.locator('#home-larenlex .front-feed').count(),2);
+              assert.equal(await p.locator('#home-avwork .front-feed').count(),2);
+              assert.equal(await p.locator('#home-larenlex .front-feed-item').count(),8);
+              assert.equal(await p.locator('#home-larenlex .front-hero a,#home-avwork .front-hero a').count(),0);
+              assert(!(await p.locator('main').innerText()).includes('Gerçek ödeme ve tüm nihai dosya işlevleri henüz etkin değildir.'));
+              assert.equal(await p.locator('#home-larenlex h1').evaluate(e=>getComputedStyle(e).color),'rgb(240, 209, 138)');
+              const feed=p.locator('#ll-bulletins .front-feed-window');
+              await p.mouse.move(viewport.width-2,2);
+              await p.waitForFunction(()=>document.querySelector('#ll-bulletins .front-feed-window').scrollTop>5);
+              await p.locator('#ll-bulletins .front-feed-toggle').click();
+              assert.equal(await p.locator('#ll-bulletins .front-feed-toggle').getAttribute('aria-pressed'),'true');
+              const stopped=await feed.evaluate(e=>e.scrollTop);await p.waitForTimeout(500);assert.equal(await feed.evaluate(e=>e.scrollTop),stopped);
+              await p.emulateMedia({reducedMotion:'reduce'});assert.equal(await p.locator('#ll-essays .front-feed-toggle').getAttribute('aria-pressed'),'true');
+              await p.locator('#tab-avwork').click();await p.locator('#aw-bulletins').waitFor();
+              assert.equal(await p.locator('#home-avwork .front-feed-item').count(),8);
+              assert(!(await p.locator('#home-avwork').innerText()).includes('henüz canlı ortamda etkin değildir'));
+              assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'AvWork overflow');
+              await p.locator('#tab-larenlex').click();
+              await p.goto(host+'/hukuk-yayinlari#karar-okuma');
+              assert.equal(await p.locator('.front-essay').count(),3);
+              assert(await p.locator('#karar-okuma').isVisible());
+              await p.goto(host);
+
               if(name==='mobile')await p.locator('#av-menu-toggle').click();
               const branch=p.locator('[data-service-group=aile]');
               const ancestors=await branch.evaluate(e=>{const out=[];for(let x=e;x&&x.tagName==='DETAILS';){out.unshift(x.querySelector(':scope > summary').textContent.trim());x=x.parentElement.closest('details');}return out;});
@@ -128,7 +152,7 @@ jobs:
               assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2));
               await p.goto(host+'/dosyalarim?view=account&area=avwork');await p.locator('#auth-panel').waitFor();assert((await p.locator('#account-context').innerText()).includes('AvWork'));assert(!(await p.locator('#submit-panel').isVisible()));assert.equal(await p.locator('#auth-mode-tabs').count(),1);
               assert.equal(errors.length,0,JSON.stringify(errors));
-              console.log('PASS '+name+' 554 services, nested leaf navigation, final-page application button, unified account modes, topic guidance, draft preserved after failed OTP, explicit verified submit; zero real writes');
+              console.log('PASS '+name+' 554 services, editorial streams, motion controls, gold headlines, nested leaf navigation, final-page application button, unified account modes, topic guidance, draft preserved after failed OTP, explicit verified submit; zero real writes');
               await ctx.close();
             }
           }finally{await browser.close();}
