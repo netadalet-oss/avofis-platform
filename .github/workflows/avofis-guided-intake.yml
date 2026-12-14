@@ -26,7 +26,7 @@ jobs:
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           import {chromium} from 'playwright';
-          const host='https://larenlex-is-platformu-kullanim-rehberi-gfi1ndfvc.vercel.app',uid='00000000-0000-4000-8000-000000000033';
+          const host='https://larenlex-is-platformu-kullanim-rehberi-17nj6o18q.vercel.app',uid='00000000-0000-4000-8000-000000000033';
           const groups=['calisma','oturum','sosyal','vergi','konut','tuketici','banka','borc','aile','ticaret','sinir','sozlesme','ulasim','egitim','gumruk','veri','uyusmazlik'];
           const inventory=Array.from({length:554},(_,i)=>({service_id:'P1/'+(i+1),service_name:'Sentetik konu '+(i+1),group_id:groups[i%17]}));
           const browser=await chromium.launch();
@@ -55,6 +55,22 @@ jobs:
                 return r.abort();
               });
               const p=await ctx.newPage();p.setDefaultTimeout(20000);const errors=[];p.on('pageerror',e=>errors.push(String(e.message)));
+              await p.goto(host);
+              assert.equal(await p.locator('.av-topic-apply').count(),0);
+              if(name==='mobile')await p.locator('#av-menu-toggle').click();
+              const branch=p.locator('[data-service-group=aile]');
+              const ancestors=await branch.evaluate(e=>{const out=[];for(let x=e;x&&x.tagName==='DETAILS';){out.unshift(x.querySelector(':scope > summary').textContent.trim());x=x.parentElement.closest('details');}return out;});
+              for(const label of ancestors)await p.locator('[data-home-menu=larenlex] summary').filter({hasText:label}).first().click();
+              await branch.locator('.dual-service-leaf').first().waitFor();
+              assert.equal(await branch.locator('.dual-service-leaf').count(),inventory.filter(x=>x.group_id==='aile').length);
+              await branch.locator('.dual-service-leaf').first().click();
+              await p.locator('#intake-start').waitFor();
+              assert(!(await p.locator('#submit-panel').isVisible()));
+              assert(!(await p.locator('#auth-panel').isVisible()));
+              assert(await p.locator('#submit').isDisabled());
+              await p.goto(host+'/basvuru');
+              await p.locator('#topics-panel').waitFor();
+              assert(!(await p.locator('#intake-start').isVisible()));
               await p.goto(host+'/hizmet-katalogu');
               await p.locator('.catalog-category').first().waitFor();
               assert.equal(await p.locator('.catalog-category').count(),17);
@@ -71,7 +87,7 @@ jobs:
               await p.locator('.catalog-category[data-group=aile] .catalog-other a').click();
               await p.locator('#intake-brief').waitFor();
               assert(/Diğer/.test(await p.locator('#intake-topic-title').innerText()));
-              await p.locator('#intake-prepare').waitFor();
+              await p.locator('#intake-start').waitFor();assert(!(await p.locator('#submit-panel').isVisible()));await p.locator('#intake-start').click();await p.locator('#intake-prepare').waitFor();
               assert(!(await p.locator('#auth-panel').isVisible()));
               assert(await p.locator('#submit').isDisabled());
               assert.equal(await p.evaluate(()=>!!(document.querySelector('#submit-panel').compareDocumentPosition(document.querySelector('#auth-panel'))&Node.DOCUMENT_POSITION_FOLLOWING)),true);
@@ -80,6 +96,9 @@ jobs:
               await p.locator('#ack').check();
               await p.locator('#intake-prepare').click();
               await p.locator('#otp-panel').waitFor();
+              await p.locator('[data-auth-mode=register]').click();assert(await p.locator('#signup').isVisible());assert(!(await p.locator('#login').isVisible()));
+              await p.locator('[data-auth-mode=login]').click();assert(await p.locator('#login').isVisible());assert(!(await p.locator('#signup').isVisible()));
+              await p.locator('[data-auth-mode=code]').click();assert(await p.locator('#otp-panel').isVisible());assert.equal(await p.locator('#subject').inputValue(),'Sentetik hukuki konu');
               assert(await p.locator('#submit').isDisabled());
               assert.equal(writes.length,0);
               await p.locator('#otp-contact').fill('fixture@example.invalid');
@@ -107,8 +126,9 @@ jobs:
               assert((await p.locator('#welcome').innerText()).includes(writes[0].id));
               assert(await p.locator('#submit').isDisabled());
               assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2));
+              await p.goto(host+'/dosyalarim?view=account&area=avwork');await p.locator('#auth-panel').waitFor();assert((await p.locator('#account-context').innerText()).includes('AvWork'));assert(!(await p.locator('#submit-panel').isVisible()));assert.equal(await p.locator('#auth-mode-tabs').count(),1);
               assert.equal(errors.length,0,JSON.stringify(errors));
-              console.log('PASS '+name+' 554 services, 17 categories and Other paths, topic guidance, draft preserved after failed OTP, explicit verified submit; zero real writes');
+              console.log('PASS '+name+' 554 services, nested leaf navigation, final-page application button, unified account modes, topic guidance, draft preserved after failed OTP, explicit verified submit; zero real writes');
               await ctx.close();
             }
           }finally{await browser.close();}
