@@ -610,3 +610,57 @@ function completeCategoryCards(){
  console.log('PASS complete nested card navigation, sentence descriptions and non-intercepting editorial scrolling');
 }
 completeCategoryCards();
+
+function priorityCrossBorderServices(){
+ const p='public/index.html';let h=fs.readFileSync(p,'utf8');
+ const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+ // These are named preliminary assessment routes, not new verified catalogue/form IDs.
+ const areas=[
+ ['tr-eu','Türkiye’den Avrupa’ya hukuki destek','Türkiye’de yaşayanların Avrupa’daki dava, resmî işlem ve özel hukuk ilişkilerine yönelik destek.',[
+ ['Avrupa’da dava ve resmî işlemlerin takibi','M18','sinir'],['Avrupa’da özel hukuk ilişkileri ve sözleşmeler','M18','sinir'],['Avrupa’da alacak, borç ve malvarlığı işlemleri','M18','sinir'],['Avrupa’da ticari işler ve yatırımlar','M20','ticaret'],['Avrupa’da eğitim, çalışma, turizm, göç ve vize','M19','oturum']]],
+ ['eu-tr','Avrupa’dan Türkiye’ye hukuki destek','Avrupa’da yaşayanların Türkiye’deki hukuki, ticari ve kişisel işlemlerine yönelik destek.',[
+ ['Türkiye’de dava ve resmî işlemlerin takibi','M18','sinir'],['Türkiye’de özel hukuk ilişkileri ve sözleşmeler','M18','sinir'],['Türkiye’de miras, taşınmaz ve malvarlığı işlemleri','M18','sinir'],['Türkiye’de uzlaşma ve arabuluculuk','M18','uyusmazlik'],['Türkiye’de ticari işler ve alım satım','M20','ticaret']]],
+ ['echr','Avrupa İnsan Hakları Mahkemesi (AİHM)','İnsan hakları ihlali iddiaları, başvuru koşulları, dosya hazırlığı ve süreç takibine ilişkin hukuki değerlendirme.',[
+ ['AİHM başvurusu — ön değerlendirme','M04','insanhaklari'],['AİHM başvurusu — belge ve dosya hazırlığı','M04','insanhaklari'],['AİHM başvurusu — mevcut başvurunun takibi','M04','insanhaklari']]],
+ ['disputes','Dava, resmî işlem ve uyuşmazlık takibi','Türkiye ve Avrupa’daki yargısal ve idari süreçler için hukuki inceleme ve yetkili hukukçu desteği.',[
+ ['Dava ve dosya takibi — Türkiye','M18','sinir'],['Dava ve dosya takibi — Avrupa','M18','sinir'],['Resmî kurum işlemleri ve itirazlar','M17','uyusmazlik'],['Uzlaşma ve arabuluculuk — ön değerlendirme','M04','uyusmazlik']]],
+ ['private','Özel hukuk, sözleşmeler ve alacaklar','Borç ve alacak, alım satım, sözleşme ve özel hukuk uyuşmazlıklarına ilişkin danışmanlık.',[
+ ['Borç ve alacak ilişkileri','M04','borc'],['Alım satım ve tüketici ilişkileri','M04','tuketici'],['Sözleşme hazırlığı ve incelemesi','M07','sozlesme'],['Özel hukuk uyuşmazlıkları','M04','uyusmazlik']]],
+ ['business','Ticari işler ve işlemler','Türkiye ve Avrupa’da işletmelerin ticari sözleşme, alım satım ve dış ticaret ihtiyaçları.',[
+ ['Ticari sözleşmeler ve işletme ilişkileri','M20','ticaret'],['İthalat, ihracat ve gümrük işlemleri','M20','gumruk'],['Ticari alacak ve uyuşmazlıklar','M20','ticaret']]],
+ ['employment','İşçi ve işveren uyuşmazlıkları','İş sözleşmeleri, çalışma koşulları, işçilik alacakları ve iş ilişkisinden doğan uyuşmazlıklar.',[
+ ['İşçi ve işveren uyuşmazlıkları','M04','calisma'],['İş sözleşmeleri ve işçilik alacakları','M04','calisma'],['Sosyal güvenlik ve emeklilik','M04','sosyal']]],
+ ['property','Emlak ve gayrimenkul danışmanlığı','Taşınmaz alım satımı, kira, mülkiyet ve emlak uyuşmazlıklarında hukuki destek.',[
+ ['Emlak alım satımında hukuki danışmanlık','M04','konut'],['Kira ve emlak uyuşmazlıkları','M04','konut'],['Mülkiyet ve taşınmaz işlemleri','M04','konut']]],
+ ['mobility','Eğitim, iş bulma, turizm, göç ve vize','Uluslararası eğitim, iş arama, seyahat ve yerleşim süreçlerinin hukuki yönlerine ilişkin danışmanlık.',[
+ ['Eğitim ve öğrenci işlemleri','M19','egitim'],['İş arama ve çalışma koşulları hakkında hukuki destek','M19','calisma'],['Turizm ve seyahat işlemleri','M04','ulasim'],['Göç, oturum ve vize işlemleri','M19','oturum']]],
+ ['advice','Genel hukuki danışmanlık','Her türlü hukuki konuda ihtiyacınızın ve uygun çalışma yolunun ön değerlendirmesi.',[
+ ['Hukuki danışmanlık ve ön değerlendirme','M04',''],['Uzlaşma, müzakere ve arabuluculuk desteği','M04','uyusmazlik'],['Diğer hukuki konular','M04','']]]
+ ];
+ const link=(title,mod,group)=>'/basvuru?'+new URLSearchParams({module:mod,service:title,...(group?{group}:{})});
+ const leaf=(title,mod,group,cls)=>'<a class="'+cls+'" href="'+esc(link(title,mod,group))+'">'+esc(title)+'</a>';
+ const topics=(title,rows)=>[...rows,[title+' — Diğer','M04','']];
+ const start='<div class="front-intro"><p class="front-kicker">LarenLex · Hukuk ofisi</p>';
+ const i=h.indexOf(start),j=h.indexOf('</div><svg',i);assert(i>=0&&j>i);
+ h=h.slice(0,i)+start+'<h1>Türkiye ve Avrupa arasında hukuki destek</h1><p>Türkiye’de yaşayanların Avrupa’daki, Avrupa’da yaşayanların Türkiye’deki hukuki iş ve işlemleri için LarenLex; dava ve resmî işlem takibi, özel hukuk ilişkileri, sözleşmeler, ticari işler ve uyuşmazlık çözümü alanlarında hukuki değerlendirme ve danışmanlık sunmayı amaçlar.</p><p>Avrupa İnsan Hakları Mahkemesi başvuruları, işçi ve işveren uyuşmazlıkları, gayrimenkul, eğitim, çalışma, turizm, göç ve vize konularında ihtiyaçlarınızı ilgili hizmet başlığından iletebilirsiniz.</p>'+h.slice(j);
+ const mark='<div class="av-legal-grid">';const k=h.indexOf(mark,h.indexOf('id="hukuk-konulari"'));assert(k>=0);
+ const priority='<section class="front-priority" aria-labelledby="ll-priority-title"><h3 id="ll-priority-title">Öne çıkan hizmet alanları</h3><div class="front-priority-grid">'+areas.map(([id,title,desc,rows])=>'<details class="front-priority-card" data-priority="'+id+'"><summary><span><strong>'+esc(title)+'</strong><small>'+esc(desc)+'</small></span></summary><div class="front-priority-leaves">'+topics(title,rows).map(([t,m,g])=>leaf(t,m,g,'front-priority-leaf')).join('')+'</div></details>').join('')+'</div></section><h3 class="front-catalog-heading">Tüm hukuk alanları</h3>';
+ h=h.slice(0,k)+priority+h.slice(k);
+ const nav='<nav class="dual-nav" aria-label="LarenLex menüsü">';assert.equal(h.split(nav).length,2);
+ const sidebar='<details class="dual-branch" data-level="0"><summary><span class="dual-expand" aria-hidden="true"></span><span class="dual-branch-label">Öncelikli hizmetler</span></summary><div class="dual-children">'+areas.map(([id,title,desc,rows])=>'<details class="dual-branch" data-level="1"><summary><span class="dual-expand" aria-hidden="true"></span><span class="dual-branch-label">'+esc(title)+'</span></summary><div class="dual-children">'+topics(title,rows).map(([t,m,g])=>leaf(t,m,g,'dual-leaf').replace('class="dual-leaf"','class="dual-leaf" data-level="2"')).join('')+'</div></details>').join('')+'</div></details>';
+ h=h.replace(nav,nav+sidebar);
+ fs.writeFileSync(p,h);
+ const cp='public/customer.mjs';let c=fs.readFileSync(cp,'utf8');
+ const marker='const key=Object.hasOwn(intakeInfo,g)?g:';
+ assert.equal(c.split(marker).length,2);
+ c=c.replace(marker,'const key=normalized.startsWith("aihm başvurusu")?"echr":normalized.includes("arabuluculuk")?"mediation":normalized.includes("dava ve")||normalized.includes("dava ve dosya")?"caseFollowup":normalized.includes("iş arama")?"jobSupport":normalized.includes("göç, oturum ve vize")?"visa":Object.hasOwn(intakeInfo,g)?g:');
+ const declaration='const intakeInfo={';assert.equal(c.split(declaration).length,2);
+ c=c.replace(declaration,declaration+'"echr":["AİHM başvurusu açısından olay, ileri sürülen hak ihlali, ulusal başvuru yolları, süre ve başvuru koşulları incelenir. Başvuru yapılabilirliği somut dosya üzerinden değerlendirilir.","Ulusal mahkeme kararları, tebliğ ve kesinleşme tarihleri, önceki başvuru belgeleri ve ihlal iddiasının kısa özeti."],"mediation":["Uyuşmazlığın niteliği, müzakere, uzlaşma ve arabuluculuk seçenekleri ile yetkili uzman desteği değerlendirilir.","Uyuşmazlığa ilişkin sözleşme, talepler, önceki görüşmeler ve varsa arabuluculuk daveti."],"caseFollowup":["İlgili ülkedeki dava veya resmî işlem aşaması, süreler, temsil yetkisi ve izlenebilecek hukuki yollar değerlendirilir.","Mahkeme veya kurum adı, dosya numarası, varsa karar veya bildirim ve önemli tarihler."],"jobSupport":["İş arama ve çalışma sürecinin hukuki yönleri, çalışma hakkı, sözleşme ve ilgili belge koşulları değerlendirilir. İş bulma garantisi verilmez.","İlgili ülke, çalışma durumunuz, varsa iş teklifi veya sözleşme ve gerekli belgeler."],"visa":["Göç, oturum ve vize talebinin amacı, ilgili ülke, mevcut durum ve belge gereksinimleri incelenir.","Seyahat veya oturum amacı, ilgili ülke, önceki kurum kararları ve önemli tarihler."],');
+ fs.writeFileSync(cp,c);
+ fs.appendFileSync('public/av-portal.css','\n'+[
+ 'body.dual-home .front-priority{margin:0 0 24px}body.dual-home .front-priority h3,body.dual-home .front-catalog-heading{font-size:16px;margin:12px 0;color:#17365D}body.dual-home .front-priority-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}body.dual-home .front-priority-card{border:1px solid #d7e1eb;border-top:3px solid #DFBF59;border-radius:8px;background:#fff;overflow:hidden}body.dual-home .front-priority-card:nth-child(-n+3){background:#f5f8fc}body.dual-home .front-priority-card[open]{grid-column:1/-1;border-color:#17644f}body.dual-home .front-priority-card>summary{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;min-height:130px;padding:17px 15px;cursor:pointer;list-style:none}body.dual-home .front-priority-card>summary::-webkit-details-marker{display:none}body.dual-home .front-priority-card>summary:after{content:"+";font-size:20px;color:#17644f;flex:none}body.dual-home .front-priority-card[open]>summary:after{content:"−"}body.dual-home .front-priority-card strong{display:block;color:#17365D;font-size:15px;line-height:1.45}body.dual-home .front-priority-card small{display:block;color:#465064;font-size:12px;line-height:1.6;margin-top:6px}body.dual-home .front-priority-leaves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;padding:10px 15px;border-top:1px solid #d7e1eb;background:white}body.dual-home .front-priority-leaf{padding:10px 2px;border-bottom:1px solid #e4e9ef;font-size:13px;line-height:1.55;text-decoration:none;overflow-wrap:anywhere}body.dual-home .front-priority-leaf:hover{color:#17644f;text-decoration:underline}',
+ '@media(max-width:850px){body.dual-home .front-priority-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){body.dual-home .front-priority-grid{gap:8px}body.dual-home .front-priority-card>summary{padding:12px;min-height:155px}body.dual-home .front-priority-card strong{font-size:14px}body.dual-home .front-priority-leaves{grid-template-columns:1fr}}@media(max-width:350px){body.dual-home .front-priority-grid{grid-template-columns:1fr}}'
+ ].join('\n')+'\n');
+ console.log('PASS priority Turkey-Europe legal routes, ECHR and specialist preliminary guidance; original catalogue preserved');
+}
+priorityCrossBorderServices();
