@@ -26,7 +26,7 @@ jobs:
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           import {chromium} from 'playwright';
-          const host='https://larenlex-is-platformu-kullanim-rehberi-7polxxikz.vercel.app',uid='00000000-0000-4000-8000-000000000033';
+          const host='https://larenlex-is-platformu-kullanim-rehberi-i0bdzm603.vercel.app',uid='00000000-0000-4000-8000-000000000033';
           const groups=['calisma','oturum','sosyal','vergi','konut','tuketici','banka','borc','aile','ticaret','sinir','sozlesme','ulasim','egitim','gumruk','veri','uyusmazlik'];
           const inventory=Array.from({length:554},(_,i)=>({service_id:'P1/'+(i+1),service_name:'Sentetik konu '+(i+1),group_id:groups[i%17]}));
           const browser=await chromium.launch();
@@ -63,9 +63,12 @@ jobs:
               assert.equal(await p.locator('#home-larenlex .front-feed-item').count(),8);
               assert.equal(await p.locator('#home-larenlex .front-hero a,#home-avwork .front-hero a').count(),0);
               assert(!(await p.locator('main').innerText()).includes('Gerçek ödeme ve tüm nihai dosya işlevleri henüz etkin değildir.'));
-              assert.equal(await p.locator('#home-larenlex h1').evaluate(e=>getComputedStyle(e).color),'rgb(223, 191, 89)');
-              assert.equal(await p.locator('.av-work').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(3, 10, 34)');
-              assert.equal(await p.locator('#ll-bulletins .front-feed-head h2').evaluate(e=>getComputedStyle(e).color),'rgb(223, 191, 89)');
+              assert.equal(await p.locator('#home-larenlex h1').evaluate(e=>getComputedStyle(e).color),'rgb(255, 255, 255)');
+              assert.equal(await p.locator('.av-work').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(255, 255, 255)');
+              assert.equal(await p.locator('#ll-bulletins .front-feed-head h2').evaluate(e=>getComputedStyle(e).color),'rgb(255, 255, 255)');
+              assert.equal(await p.locator('.av-top').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(3, 10, 34)');
+              assert.equal(await p.locator('#home-larenlex .front-hero .front-kicker').evaluate(e=>getComputedStyle(e).color),'rgb(223, 191, 89)');
+              assert.equal(await p.locator('#ll-bulletins .front-feed-meta').first().evaluate(e=>getComputedStyle(e).color),'rgb(23, 100, 79)');
               const feed=p.locator('#ll-bulletins .front-feed-window');
               await p.mouse.move(viewport.width-2,2);
               await p.waitForFunction(()=>document.querySelector('#ll-bulletins .front-feed-window').scrollTop>5);
@@ -79,6 +82,8 @@ jobs:
               assert.equal(await p.locator('.av-work').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(255, 255, 255)');
               assert.equal(await p.locator('#aw-bulletins .front-feed-head').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(3, 10, 34)');
               assert.equal(await p.locator('#aw-bulletins .front-feed-item h3 a').first().evaluate(e=>getComputedStyle(e).color),'rgb(3, 10, 34)');
+              assert.equal(await p.locator('#home-avwork .front-hero .front-kicker').evaluate(e=>getComputedStyle(e).color),'rgb(223, 191, 89)');
+              assert.equal(await p.locator('#aw-bulletins .front-feed-meta').first().evaluate(e=>getComputedStyle(e).color),'rgb(23, 100, 79)');
               assert(!(await p.locator('#home-avwork').innerText()).includes('henüz canlı ortamda etkin değildir'));
               assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'AvWork overflow');
               await p.locator('#tab-larenlex').click();
