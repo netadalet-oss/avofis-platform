@@ -288,7 +288,7 @@ function leafApplication(){
  html=html.replaceAll('href="/basvuru" data-av-view="new"','href="/hizmet-katalogu"').replaceAll('<span class="av-nav-text">Yeni başvuru</span>','<span class="av-nav-text">Hizmet seçimi</span>');
  fs.writeFileSync(hp,html);
  const jp=dir+'/customer.mjs';let js=fs.readFileSync(jp,'utf8');
- js=edit(js,'prepared=false;','prepared=false,started=false;');
+ js=edit(js,'activeOffer=null,preferredOfferSection=null,prepared=false;','activeOffer=null,preferredOfferSection=null,prepared=false,started=false;');
  js=edit(js,'const isNew=getView()==="new",verified=!!api.getUser();','const isNew=getView()==="new",verified=!!api.getUser(),q=new URLSearchParams(location.search),leaf=isNew&&(q.get("service")?.trim()||modules.some(m=>m.id===q.get("module")));const accountArea=q.get("area")==="avwork"?"AvWork":"LarenLex";$("account-context").textContent=accountArea==="AvWork"?"Ortak AVOfis hesabınızla giriş yapın. AvWork ücretli üyelik ve işlem yetkisi ayrıca doğrulanır; gerçek tahsilat henüz etkin değildir.":isNew?"Başvurunuzu mevcut hesabınızla veya yeni doğrulanmış hesabınızla iletebilirsiniz.":"AVOfis ortak hesap merkezi.";');
  js=edit(js,'authPanel.dataset.intakeStage=prepared||verified?"verify":"draft";','authPanel.dataset.intakeStage=started&&(prepared||verified)?"verify":"draft";');
  js=edit(js,'$("intake-brief").hidden=!isNew;\n  $("intake-send-area").hidden=!isNew;','$("intake-brief").hidden=!leaf;\n  $("intake-start").disabled=busy||!leaf;\n  $("intake-start").hidden=started;\n  $("submit-panel").hidden=!leaf||!started;\n  $("intake-send-area").hidden=!leaf||!started;');
@@ -296,8 +296,8 @@ function leafApplication(){
  js=edit(js,'$("intake-prepare").addEventListener("click",()=>{','$("intake-start").addEventListener("click",()=>{if(busy)return;started=true;updateGate();$("submit-panel").scrollIntoView({block:"start"});$("subject").focus({preventScroll:true});});\n $("intake-prepare").addEventListener("click",()=>{');
  js=edit(js,'if(!prepared||!$("intake-form").checkValidity()||!$("ack").checked)return;','if(!started||getView()!=="new"||!prepared||!$("intake-form").checkValidity()||!$("ack").checked)return;');
  js=edit(js,'if(wasOn){prepared=false;$("intake-form").reset();','if(wasOn){prepared=false;started=false;$("intake-form").reset();');
- js=edit(js,'setAuthMode("code");updateGate();authPanel.scrollIntoView','setAuthMode("code");updateGate();authPanel.scrollIntoView');
  fs.writeFileSync(jp,js);
+ for(const name of ['profesyonel.html','isveren.html','hukuk-isleri.html']){const p=dir+'/'+name;const x=fs.readFileSync(p,'utf8');fs.writeFileSync(p,x.replaceAll('href="/dosyalarim?view=account"','href="/dosyalarim?view=account&amp;area=avwork"'));}
  const home=dir+'/index.html';let h=fs.readFileSync(home,'utf8');h=h.replaceAll('href="/basvuru?module=M04">Diğer','href="/basvuru?module=M04&service=Di%C4%9Fer%20hukuk%20konular%C4%B1">Diğer');fs.writeFileSync(home,h);
  const script=dir+'/dual-home.mjs';fs.appendFileSync(script,`
 import {URL_BASE,PUBLIC_KEY} from './workbench-config.mjs';
