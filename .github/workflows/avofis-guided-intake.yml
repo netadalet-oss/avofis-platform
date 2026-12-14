@@ -26,7 +26,7 @@ jobs:
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           import {chromium} from 'playwright';
-          const host='https://larenlex-is-platformu-kullanim-rehberi-ddqs0n0yq.vercel.app',uid='00000000-0000-4000-8000-000000000033';
+          const host='https://larenlex-is-platformu-kullanim-rehberi-84zndux27.vercel.app',uid='00000000-0000-4000-8000-000000000033';
           const groups=['calisma','oturum','sosyal','vergi','konut','tuketici','banka','borc','aile','ticaret','sinir','sozlesme','ulasim','egitim','gumruk','veri','uyusmazlik'];
           const inventory=Array.from({length:554},(_,i)=>({service_id:'P1/'+(i+1),service_name:'Sentetik konu '+(i+1),group_id:groups[i%17]}));
           const browser=await chromium.launch();
@@ -66,8 +66,23 @@ jobs:
               assert(await p.locator('#hukuk-konulari .av-legal-group').first().isVisible());
               assert.equal(await p.locator('#home-larenlex').evaluate(e=>Array.from(e.children).map(x=>x.id||'hero').join(',')),'hero,hukuk-konulari,ll-agenda,ll-articles,ll-imprint');
               const card=p.locator('#hukuk-konulari .av-legal-group').first();
-              await card.locator('summary').click();assert(await card.locator('li.av-legal-sub a').first().isVisible());
-              await card.locator('summary').click();
+              assert.equal(await p.locator('#hukuk-konulari [data-card-group]').count(),17);
+              assert.equal(await p.locator('#hukuk-konulari .av-legal-group > summary small').count(),8);
+              await card.locator(':scope > summary').click();
+              const nested=card.locator('[data-card-group=aile]');
+              await nested.locator(':scope > summary').click();
+              await nested.locator('.front-service-leaf').first().waitFor();
+              assert.equal(await nested.locator('.front-service-leaf').count(),inventory.filter(x=>x.group_id==='aile').length);
+              assert(await nested.locator('.front-service-other').isVisible());
+              await nested.locator('.front-service-leaf').first().click();
+              await p.locator('#intake-dialog').waitFor();
+              await p.frameLocator('#intake-frame').locator('#submit-panel').waitFor();
+              assert((await p.frameLocator('#intake-frame').locator('#intake-topic-title').innerText()).includes('Sentetik konu'));
+              assert.equal(new URL(p.url()).pathname,'/');
+              await p.locator('#intake-dialog-close').click();await p.locator('#intake-dialog').waitFor({state:'hidden'});
+              assert(await nested.locator('.front-service-leaf').first().isVisible());
+              await nested.locator(':scope > summary').click();
+              await card.locator(':scope > summary').click();
               assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'LarenLex overflow');
               assert.equal(await p.locator('#home-larenlex .front-hero a,#home-avwork .front-hero a').count(),0);
               assert(!(await p.locator('main').innerText()).includes('Gerçek ödeme ve tüm nihai dosya işlevleri henüz etkin değildir.'));
@@ -83,6 +98,22 @@ jobs:
               await p.locator('#ll-bulletins .front-feed-toggle').click();
               assert.equal(await p.locator('#ll-bulletins .front-feed-toggle').getAttribute('aria-pressed'),'true');
               const stopped=await feed.evaluate(e=>e.scrollTop);await p.waitForTimeout(500);assert.equal(await feed.evaluate(e=>e.scrollTop),stopped);
+              assert.equal(await feed.evaluate(e=>getComputedStyle(e).overflowY),'hidden');
+              assert.equal(await feed.evaluate(e=>getComputedStyle(e).overscrollBehaviorY),'auto');
+              await feed.evaluate(e=>e.scrollIntoView({block:'center'}));
+              const beforeScroll=await p.evaluate(()=>window.scrollY);
+              const innerBefore=await feed.evaluate(e=>e.scrollTop);
+              const box=await feed.boundingBox();const px=Math.round(box.x+box.width/2),py=Math.round(box.y+box.height/2);
+              if(name==='mobile'){
+                const cdp=await ctx.newCDPSession(p);
+                await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:px,y:py}]});
+                for(let i=1;i<=5;i++){await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:px,y:py-i*20}]});await p.waitForTimeout(25);}
+                await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+                await cdp.detach();
+              }else{await p.mouse.move(px,py);await p.mouse.wheel(0,180);}
+              await p.waitForFunction(y=>window.scrollY>y+20,beforeScroll);
+              assert.equal(await feed.evaluate(e=>e.scrollTop),innerBefore,'feed must not trap manual scroll');
+              
               await p.emulateMedia({reducedMotion:'reduce'});await p.waitForFunction(()=>document.querySelector('#ll-essays .front-feed-toggle').getAttribute('aria-pressed')==='true');
               assert.equal(await p.locator('.front-values').count(),0);
               assert.equal(await p.locator('#home-larenlex .front-intro>p:not(.front-kicker)').count(),2);
@@ -94,12 +125,21 @@ jobs:
               assert.equal(await p.locator('#home-avwork').evaluate(e=>Array.from(e.children).map(x=>x.id||'hero').join(',')),'hero,aw-categories,aw-listings,aw-agenda,aw-articles,aw-imprint');
               assert.equal(await p.locator('#aw-categories .front-category-card').count(),6);
               assert.equal(await p.locator('#aw-listings [data-example-job]:visible').count(),6);
-              assert.equal(await p.locator('#aw-listings .front-example-label').count(),6);
+              assert.equal(await p.locator('#aw-listings .front-example-label').count(),12);assert.equal(await p.locator('#aw-listings .front-listing-description').count(),12);assert.equal(await p.locator('#aw-categories .front-category-card > summary small').count(),6);
               assert((await p.locator('#aw-listings').innerText()).includes('kurgusaldır'));
               assert.equal(await p.locator('#aw-listings article a,#aw-listings article button,#aw-listings article form').count(),0);
-              await p.locator('[data-example-category=research]').click();
+              const awCard=p.locator('[data-example-category=research]');
+              await awCard.locator(':scope > summary').click();
+              assert.equal(await awCard.locator('.front-example-sub').count(),2);
+              await awCard.locator('.front-example-sub > summary').first().click();
+              await awCard.locator('[data-example-filter="research:case-law"]').click();
               assert.equal(await p.locator('#aw-listings [data-example-job]:visible').count(),1);
-              assert(await p.locator('[data-example-job=research]').isVisible());
+              assert(await p.locator('[data-example-job=research][data-example-topic=case-law]').isVisible());
+              await awCard.locator('[data-example-filter=research]').click();
+              assert.equal(await p.locator('#aw-listings [data-example-job]:visible').count(),2);
+              await awCard.locator('[data-example-filter="research:other"]').click();
+              assert.equal(await p.locator('#aw-listings [data-example-job]:visible').count(),0);
+              assert((await p.locator('#aw-listing-status').innerText()).includes('örnek ilan bulunmuyor'));
               await p.locator('#aw-listing-reset').click();
               assert.equal(await p.locator('#aw-listings [data-example-job]:visible').count(),6);
               await p.evaluate(()=>location.hash='aw-membership');await p.locator('#aw-membership').waitFor();
@@ -202,7 +242,7 @@ jobs:
               assert(embeddedHeaders['cache-control'].includes('no-store'));
               await p.goto(host+'/dosyalarim?view=account&area=avwork');await p.locator('#auth-panel').waitFor();assert((await p.locator('#account-context').innerText()).includes('AvWork'));assert(!(await p.locator('#submit-panel').isVisible()));assert.equal(await p.locator('#auth-mode-tabs').count(),1);
               assert.equal(errors.length,0,JSON.stringify(errors));
-              console.log('PASS '+name+' 554 services, editorial streams, motion controls, brighter navy, ordered category cards, fictional employer listings, separate publications and imprint, nested leaf modal and scoped frame policy, unified account modes, topic guidance, draft preserved after failed OTP, explicit verified submit; zero real writes');
+              console.log('PASS '+name+' 554 services, editorial streams, motion controls, brighter navy, nested category card leaves, touch/wheel page scrolling without feed trapping, fictional employer listings, separate publications and imprint, nested leaf modal and scoped frame policy, unified account modes, topic guidance, draft preserved after failed OTP, explicit verified submit; zero real writes');
               await ctx.close();
             }
           }finally{await browser.close();}
