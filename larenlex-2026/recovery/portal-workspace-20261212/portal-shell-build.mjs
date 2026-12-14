@@ -414,3 +414,16 @@ function originalBrandPalette(){
  console.log('PASS exact historical LarenLex Gold contract; AvWork navy and white');
 }
 originalBrandPalette();
+
+function balancedCorporatePalette(){
+ // Shared primary palette. Historic gold and earlier green are restrained accents.
+ const css=[
+ "body.av-portal,body.av-portal:is([data-home-mode=avwork],[data-palette=avwork]){--brand-base:#FFFFFF;--brand-panel:#FFFFFF;--brand-raised:#f3f5f8;--brand-title:#030A22;--brand-accent:#17644f;--brand-text:#030A22;--brand-muted:#465064;--brand-line:rgba(3,10,34,.18);--brand-card:#FFFFFF;--brand-action-bg:#030A22;--brand-action-text:#FFFFFF;--brand-header-title:#FFFFFF;--brand-header-text:#FFFFFF;--brand-header-line:rgba(255,255,255,.25);--brand-focus:#17644f;--brand-hover:#f3f5f8;--brand-gold:#DFBF59;--brand-green:#17644f;--brand-green-dark:#123e36;--dual-brand:#030A22;--dual-accent:#17644f;--dual-soft:#f3f5f8;--dual-gold:#DFBF59;--gold:#DFBF59;--av-teal:#17644f;--av-green:#17644f;background:#FFFFFF;color:#030A22;color-scheme:light}",
+ "body.av-portal .av-sidebar{background:#FFFFFF;color:#030A22}body.av-portal .av-top{background:#030A22;border-bottom:2px solid #DFBF59}body.av-portal .av-logo strong,body.av-portal .av-monogram{color:#DFBF59}body.av-portal .front-hero,body.av-portal:is([data-home-mode=avwork],[data-palette=avwork]) .front-hero{background:#030A22;border-color:rgba(223,191,89,.35)}body.av-portal .front-hero .front-kicker,body.av-portal .front-emblem{color:#DFBF59}body.av-portal .av-work .front-hero h1{color:#FFFFFF}body.av-portal .front-feed-head{background:#030A22;border-bottom:2px solid #DFBF59}body.av-portal .av-work .front-feed-head h2{color:#FFFFFF}body.av-portal .front-feed-head .front-kicker{color:#DFBF59}",
+ "body.av-portal .front-feed-meta,body.av-portal .front-all,body.av-portal .av-work .front-all,body.av-portal .av-work .front-essay a,body.av-portal .av-work .av-btn-secondary{color:#17644f}body.av-portal .dual-num{background:#eaf5ef;color:#123e36}body.av-portal .av-nav a[aria-current=page]{border-left:3px solid #17644f}body.av-portal .dual-tabs a[aria-current=page]{border-bottom:2px solid #DFBF59}body.av-portal .dual-nav .dual-expand{color:#17644f}body.av-portal .av-work .av-btn-secondary{border-color:#9bbdb4}body.av-portal .front-feed-item h3 a{color:#030A22}body.av-portal .front-feed-item h3 a:hover{color:#17644f}",
+ "body.av-portal .av-work .av-section>h2,body.av-portal .av-work .dual-section>h2{border-left:3px solid #DFBF59;padding-left:10px}"
+ ].join('\n');
+ fs.appendFileSync('public/av-portal.css','\n'+css+'\n');
+ console.log('PASS shared navy-white corporate palette, restrained gold and green accents');
+}
+balancedCorporatePalette();
