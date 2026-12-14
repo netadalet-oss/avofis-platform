@@ -26,7 +26,7 @@ jobs:
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           import {chromium} from 'playwright';
-          const host='https://larenlex-is-platformu-kullanim-rehberi-84zndux27.vercel.app',uid='00000000-0000-4000-8000-000000000033';
+          const host='https://larenlex-is-platformu-kullanim-rehberi-98dbdcwcn.vercel.app',uid='00000000-0000-4000-8000-000000000033';
           const groups=['calisma','oturum','sosyal','vergi','konut','tuketici','banka','borc','aile','ticaret','sinir','sozlesme','ulasim','egitim','gumruk','veri','uyusmazlik'];
           const inventory=Array.from({length:554},(_,i)=>({service_id:'P1/'+(i+1),service_name:'Sentetik konu '+(i+1),group_id:groups[i%17]}));
           const browser=await chromium.launch();
@@ -65,6 +65,30 @@ jobs:
               assert.equal(await p.locator('#hukuk-konulari .av-legal-group .av-other').count(),8);
               assert(await p.locator('#hukuk-konulari .av-legal-group').first().isVisible());
               assert.equal(await p.locator('#home-larenlex').evaluate(e=>Array.from(e.children).map(x=>x.id||'hero').join(',')),'hero,hukuk-konulari,ll-agenda,ll-articles,ll-imprint');
+              assert.equal(await p.locator('#home-larenlex h1').innerText(),'Türkiye ve Avrupa arasında hukuki destek');
+              assert.equal(await p.locator('.front-priority-card').count(),10);
+              assert.equal(await p.locator('.front-priority-card > summary small').count(),10);
+              assert.equal(await p.locator('.front-priority-card').evaluateAll(es=>es.slice(0,3).map(e=>e.dataset.priority).join(',')),'tr-eu,eu-tr,echr');
+              assert.equal(await p.locator('.front-priority-leaf').count(),47);
+              for(const [id,title,scope,docs] of [
+                ['tr-eu','Avrupa’da dava ve resmî işlemlerin takibi','temsil yetkisi','dosya numarası'],
+                ['eu-tr','Türkiye’de uzlaşma ve arabuluculuk','arabuluculuk','arabuluculuk daveti'],
+                ['echr','AİHM başvurusu — ön değerlendirme','başvuru koşulları','Ulusal mahkeme kararları'],
+                ['mobility','İş arama ve çalışma koşulları hakkında hukuki destek','İş bulma garantisi','çalışma durumunuz']
+              ]){
+                const priority=p.locator('[data-priority='+id+']');
+                await priority.locator(':scope > summary').click();
+                await priority.getByRole('link',{name:title,exact:true}).click();
+                const pf=p.frameLocator('#intake-frame');
+                await pf.locator('#submit-panel').waitFor();
+                assert.equal(await pf.locator('#intake-topic-title').innerText(),title);
+                assert((await pf.locator('#intake-topic-scope').innerText()).includes(scope));
+                assert((await pf.locator('#intake-topic-docs').innerText()).includes(docs));
+                assert(await pf.locator('#submit').isDisabled());
+                await p.locator('#intake-dialog-close').click();
+                await p.locator('#intake-dialog').waitFor({state:'hidden'});
+                await priority.locator(':scope > summary').click();
+              }
               const card=p.locator('#hukuk-konulari .av-legal-group').first();
               assert.equal(await p.locator('#hukuk-konulari [data-card-group]').count(),17);
               assert.equal(await p.locator('#hukuk-konulari .av-legal-group > summary small').count(),8);
@@ -242,7 +266,7 @@ jobs:
               assert(embeddedHeaders['cache-control'].includes('no-store'));
               await p.goto(host+'/dosyalarim?view=account&area=avwork');await p.locator('#auth-panel').waitFor();assert((await p.locator('#account-context').innerText()).includes('AvWork'));assert(!(await p.locator('#submit-panel').isVisible()));assert.equal(await p.locator('#auth-mode-tabs').count(),1);
               assert.equal(errors.length,0,JSON.stringify(errors));
-              console.log('PASS '+name+' 554 services, editorial streams, motion controls, brighter navy, nested category card leaves, touch/wheel page scrolling without feed trapping, fictional employer listings, separate publications and imprint, nested leaf modal and scoped frame policy, unified account modes, topic guidance, draft preserved after failed OTP, explicit verified submit; zero real writes');
+              console.log('PASS '+name+' 554 services, editorial streams, motion controls, brighter navy, priority Turkey-Europe and ECHR topic guidance, nested category card leaves, touch/wheel page scrolling without feed trapping, fictional employer listings, separate publications and imprint, nested leaf modal and scoped frame policy, unified account modes, topic guidance, draft preserved after failed OTP, explicit verified submit; zero real writes');
               await ctx.close();
             }
           }finally{await browser.close();}
