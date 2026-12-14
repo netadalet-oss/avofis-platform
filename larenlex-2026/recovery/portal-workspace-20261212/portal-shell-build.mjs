@@ -678,13 +678,13 @@ function fiveItemNavigationAndMarketplace(){
  let p=fs.readFileSync(dir+'/professional-front.mjs','utf8');
  p='import {boundChoices,rangeGroup,groupNode} from "./bounded-nav.mjs";\n'+p;
  const marker='items.replaceChildren(frag);branch.dataset.loaded="true";status.textContent=items.children.length+" hizmet";';
- assert.equal(p.split(marker).length,2);p=p.replace(marker,'items.replaceChildren(frag);const count=items.children.length;boundChoices(items,5,(a,b)=>rangeGroup(a,b));branch.dataset.loaded="true";status.textContent=count+" hizmet";');
+ assert.equal(p.split(marker).length,2);p=p.replace(marker,'items.replaceChildren(frag);const count=items.children.length;boundChoices(items,3,(a,b)=>rangeGroup(a,b));branch.dataset.loaded="true";status.textContent=count+" hizmet";');
  p+='\n'+[
  'function namedGroups(parent,selector,names){if(!parent)return;const cards=[...parent.querySelectorAll(":scope > "+selector)];let i=0;for(const [label,n] of names){const part=cards.slice(i,i+n);if(!part.length)continue;const g=groupNode(label);g.root.classList.add("front-family");parent.insertBefore(g.root,part[0]);g.body.append(...part);i+=n;}if(i!==cards.length)throw Error("category coverage");}',
  'namedGroups(document.querySelector(".front-priority-grid"),".front-priority-card",[["Sınır ötesi hukuk",2],["İnsan hakları ve dava takibi",2],["Özel hukuk ve ticaret",2],["Çalışma ve gayrimenkul",2],["Yaşam, göç ve danışmanlık",2]]);',
  'namedGroups(document.querySelector(".av-legal-grid"),".av-legal-group",[["Kişiler ve çalışma yaşamı",2],["Sınır ötesi işlemler ve malvarlığı",2],["Ticari ve kamusal ilişkiler",2],["Haklar ve diğer konular",2]]);',
  'namedGroups(document.querySelector(".front-category-grid"),".front-category-card",[["Araştırma ve inceleme",2],["Belge hazırlığı ve çeviri",2],["Uyum ve diğer çalışmalar",2]]);',
- 'for(const e of document.querySelectorAll(".front-priority-leaves"))boundChoices(e,5,(a,b)=>rangeGroup(a,b));',
+ 'for(const e of document.querySelectorAll(".front-priority-leaves"))if(e.children.length>5){const choices=[...e.children];for(const [label,part] of [["Dava ve özel hukuk",choices.slice(0,3)],["Diğer ilgili işlemler",choices.slice(3)]]){const g=groupNode(label);e.append(g.root);g.body.append(...part);}}',
  'for(const e of [...document.querySelectorAll(".dual-nav .dual-children")].reverse())if(!e.parentElement.hasAttribute("data-service-group"))boundChoices(e,5,(a,b)=>rangeGroup(a,b,true));',
  'for(const nav of document.querySelectorAll(".dual-nav"))boundChoices(nav,5,(a,b)=>rangeGroup(a,b,true));',
  'for(const branch of document.querySelectorAll(".front-service-list")){const items=branch.querySelector(".front-service-items");items.classList.add("bounded-service-items");}',
