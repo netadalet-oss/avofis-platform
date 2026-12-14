@@ -26,7 +26,7 @@ jobs:
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           import {chromium} from 'playwright';
-          const host='https://larenlex-is-platformu-kullanim-rehberi-1r2czx1k7.vercel.app',uid='00000000-0000-4000-8000-000000000033';
+          const host='https://larenlex-is-platformu-kullanim-rehberi-jugnxfe0n.vercel.app',uid='00000000-0000-4000-8000-000000000033';
           const groups=['calisma','oturum','sosyal','vergi','konut','tuketici','banka','borc','aile','ticaret','sinir','sozlesme','ulasim','egitim','gumruk','veri','uyusmazlik'];
           const inventory=Array.from({length:554},(_,i)=>({service_id:'P1/'+(i+1),service_name:'Sentetik konu '+(i+1),group_id:groups[i%17]}));
           const browser=await chromium.launch();
@@ -59,6 +59,7 @@ jobs:
               const reveal=async loc=>{const ancestors=loc.locator('xpath=ancestor::details');for(const a of await ancestors.all()){if(await a.getAttribute('open')===null)await a.locator(':scope > summary').click();}};
               const bounded=async()=>assert(await p.locator('.front-priority-grid,.front-family>.bounded-children,.av-legal-grid,.front-category-grid,.front-priority-leaves,.bounded-children,.dual-nav,.dual-nav .dual-children,.front-service-items,.av-legal-group ul,.front-example-topics,.catalog-category-items,#results').evaluateAll(es=>es.every(e=>e.children.length<=5)),'maximum five choices');
               await p.locator('.front-priority-grid > .front-family').first().waitFor();
+              await p.evaluate(async()=>{const {boundChoices,rangeGroup}=await import('/bounded-nav.mjs');for(const limit of [3,5])for(const count of [1,3,5,6,9,25,27,32,33,81,96,125,554]){const root=document.createElement('div');for(let i=0;i<count;i++){const e=document.createElement('a');e.dataset.testIndex=String(i);root.append(e);}boundChoices(root,limit,(a,b)=>rangeGroup(a,b));if(root.children.length>limit||[...root.querySelectorAll('.bounded-children')].some(e=>e.children.length>limit)||root.querySelectorAll('a').length!==count||[...root.querySelectorAll('a')].some((e,i)=>e.dataset.testIndex!==String(i)))throw Error('partition '+limit+'/'+count);}});
               assert.equal(await p.locator('.front-priority-grid > .front-family').count(),5);
               await bounded();
               assert.equal(await p.locator('.av-topic-apply').count(),0);
