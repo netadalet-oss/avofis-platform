@@ -1,0 +1,75 @@
+name: AVOfis dual home acceptance
+on:
+  push:
+    branches:
+      - work/avofis-menu-activation-20261211
+    paths:
+      - '.github/workflows/avofis-dual-home.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Test two workspaces and their own navigation
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/avofis-dual-home"
+          cd "$RUNNER_TEMP/avofis-dual-home"
+          npm install --no-audit --no-fund --save-exact playwright@1.58.2
+          npx playwright install --with-deps chromium
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {chromium} from 'playwright';
+          const host='https://larenlex-is-platformu-kullanim-rehberi-7l873guzm.vercel.app';
+          const browser=await chromium.launch();
+          try{
+            for(const [name,viewport] of [['desktop',{width:1440,height:900}],['mobile',{width:393,height:873}]]){
+              const ctx=await browser.newContext({viewport,isMobile:name==='mobile',hasTouch:name==='mobile'});
+              await ctx.route('**/*',r=>new URL(r.request().url()).origin===host&&['GET','HEAD'].includes(r.request().method())?r.continue():r.abort());
+              const p=await ctx.newPage();p.setDefaultTimeout(20000);const errors=[];p.on('pageerror',e=>errors.push(String(e.message)));
+              await p.goto(host);await p.locator('#tab-larenlex').waitFor();
+              assert.equal(await p.locator('.dual-tabs a').count(),2);
+              assert(await p.locator('#home-larenlex').isVisible());assert(!(await p.locator('#home-avwork').isVisible()));
+              assert.equal(await p.locator('[data-home-menu=larenlex] details').count(),4);
+              assert.equal(await p.locator('[data-home-menu=avwork] details').count(),4);
+              assert.equal(await p.locator('.av-legal-group').count(),8);
+              assert.equal(await p.locator('.av-topic-apply').count(),17);
+              assert.equal(await p.locator('#ll-process .dual-steps article').count(),6);
+              for(const id of ['ll-news','ll-nl','ll-echr','ll-aym','ll-sources'])assert(await p.locator('#'+id).isVisible());
+              assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),'https://avofis.com/');
+              assert.equal(await p.locator('meta[name=robots]').getAttribute('content'),'index,follow');
+              if(name==='mobile')await p.locator('#av-menu-toggle').click();
+              const left=p.locator('[data-home-menu=larenlex] details').first();
+              await left.locator('summary').click();assert(await left.locator('a').first().isVisible());
+              await left.locator('summary').click();assert(!(await left.locator('a').first().isVisible()));
+              if(name==='mobile')await p.keyboard.press('Escape');
+              await p.locator('#tab-avwork').click();await p.locator('#home-avwork').waitFor();
+              assert(!(await p.locator('#home-larenlex').isVisible()));assert.equal(await p.locator('#tab-avwork').getAttribute('aria-current'),'page');
+              assert.equal(await p.locator('#aw-process .dual-steps article').count(),6);
+              assert(await p.getByText('50 EUR / yıl',{exact:true}).isVisible());
+              assert(await p.locator('#aw-payment').innerText().then(s=>s.includes('%5')&&s.includes('henüz canlı ortamda etkin değildir')));
+              if(name==='mobile')await p.locator('#av-menu-toggle').click();
+              const right=p.locator('[data-home-menu=avwork] details').first();
+              await right.locator('summary').click();assert(await right.locator('a').first().isVisible());
+              assert(!(await p.locator('[data-home-menu=larenlex]').isVisible()));
+              if(name==='mobile')await p.keyboard.press('Escape');
+              await p.goto(host+'/#aw-membership');await p.locator('#home-avwork').waitFor();
+              await p.locator('#tab-larenlex').click();await p.locator('#home-larenlex').waitFor();
+              assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'horizontal overflow');
+              await p.locator('.av-legal-group').first().locator('summary').click();
+              assert(await p.locator('.av-legal-group').first().locator('.av-other a').isVisible());
+              await p.locator('.av-topic-apply').first().click();await p.waitForURL(u=>u.pathname==='/basvuru');
+              assert(await p.locator('#intake-brief').isVisible());assert(await p.locator('#submit').isDisabled());
+              assert.equal(await p.locator('meta[name=robots]').getAttribute('content'),'noindex,nofollow');
+              assert.equal(errors.length,0,JSON.stringify(errors));
+              console.log('PASS '+name+' LarenLex and AvWork, separate expandable sidebars, court sources, membership policy, existing guided application, zero real writes');
+              await ctx.close();
+            }
+          }finally{await browser.close();}
+          JS
