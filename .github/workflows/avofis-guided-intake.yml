@@ -26,7 +26,7 @@ jobs:
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           import {chromium} from 'playwright';
-          const host='https://larenlex-is-platformu-kullanim-rehberi-71sg7pkd1.vercel.app',uid='00000000-0000-4000-8000-000000000033';
+          const host='https://larenlex-is-platformu-kullanim-rehberi-ddqs0n0yq.vercel.app',uid='00000000-0000-4000-8000-000000000033';
           const groups=['calisma','oturum','sosyal','vergi','konut','tuketici','banka','borc','aile','ticaret','sinir','sozlesme','ulasim','egitim','gumruk','veri','uyusmazlik'];
           const inventory=Array.from({length:554},(_,i)=>({service_id:'P1/'+(i+1),service_name:'Sentetik konu '+(i+1),group_id:groups[i%17]}));
           const browser=await chromium.launch();
@@ -61,6 +61,14 @@ jobs:
               assert.equal(await p.locator('#home-larenlex .front-feed').count(),2);
               assert.equal(await p.locator('#home-avwork .front-feed').count(),2);
               assert.equal(await p.locator('#home-larenlex .front-feed-item').count(),8);
+              assert.equal(await p.locator('#hukuk-konulari .av-legal-group').count(),8);
+              assert.equal(await p.locator('#hukuk-konulari .av-legal-group .av-other').count(),8);
+              assert(await p.locator('#hukuk-konulari .av-legal-group').first().isVisible());
+              assert.equal(await p.locator('#home-larenlex').evaluate(e=>Array.from(e.children).map(x=>x.id||'hero').join(',')),'hero,hukuk-konulari,ll-agenda,ll-articles,ll-imprint');
+              const card=p.locator('#hukuk-konulari .av-legal-group').first();
+              await card.locator('summary').click();assert(await card.locator('li.av-legal-sub a').first().isVisible());
+              await card.locator('summary').click();
+              assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'LarenLex overflow');
               assert.equal(await p.locator('#home-larenlex .front-hero a,#home-avwork .front-hero a').count(),0);
               assert(!(await p.locator('main').innerText()).includes('Gerçek ödeme ve tüm nihai dosya işlevleri henüz etkin değildir.'));
               assert.equal(await p.locator('#home-larenlex h1').evaluate(e=>getComputedStyle(e).color),'rgb(255, 255, 255)');
@@ -83,6 +91,19 @@ jobs:
               assert(await p.locator('#ll-case-library').getAttribute('open')!==null);
               await p.locator('#tab-avwork').click();await p.locator('#aw-bulletins').waitFor();
               assert.equal(await p.locator('#home-avwork .front-feed-item').count(),8);
+              assert.equal(await p.locator('#home-avwork').evaluate(e=>Array.from(e.children).map(x=>x.id||'hero').join(',')),'hero,aw-categories,aw-listings,aw-agenda,aw-articles,aw-imprint');
+              assert.equal(await p.locator('#aw-categories .front-category-card').count(),6);
+              assert.equal(await p.locator('#aw-listings [data-example-job]:visible').count(),6);
+              assert.equal(await p.locator('#aw-listings .front-example-label').count(),6);
+              assert((await p.locator('#aw-listings').innerText()).includes('kurgusaldır'));
+              assert.equal(await p.locator('#aw-listings article a,#aw-listings article button,#aw-listings article form').count(),0);
+              await p.locator('[data-example-category=research]').click();
+              assert.equal(await p.locator('#aw-listings [data-example-job]:visible').count(),1);
+              assert(await p.locator('[data-example-job=research]').isVisible());
+              await p.locator('#aw-listing-reset').click();
+              assert.equal(await p.locator('#aw-listings [data-example-job]:visible').count(),6);
+              await p.evaluate(()=>location.hash='aw-membership');await p.locator('#aw-membership').waitFor();
+              assert((await p.locator('#aw-membership').innerText()).includes('50 EUR'));
               assert.equal(await p.locator('#home-avwork h1').evaluate(e=>getComputedStyle(e).color),'rgb(255, 255, 255)');
               assert.equal(await p.locator('.av-work').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(255, 255, 255)');
               assert.equal(await p.locator('#aw-bulletins .front-feed-head').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(23, 54, 93)');
@@ -181,7 +202,7 @@ jobs:
               assert(embeddedHeaders['cache-control'].includes('no-store'));
               await p.goto(host+'/dosyalarim?view=account&area=avwork');await p.locator('#auth-panel').waitFor();assert((await p.locator('#account-context').innerText()).includes('AvWork'));assert(!(await p.locator('#submit-panel').isVisible()));assert.equal(await p.locator('#auth-mode-tabs').count(),1);
               assert.equal(errors.length,0,JSON.stringify(errors));
-              console.log('PASS '+name+' 554 services, editorial streams, motion controls, brighter navy, narrative home, disclosure sections, nested leaf modal and scoped frame policy, unified account modes, topic guidance, draft preserved after failed OTP, explicit verified submit; zero real writes');
+              console.log('PASS '+name+' 554 services, editorial streams, motion controls, brighter navy, ordered category cards, fictional employer listings, separate publications and imprint, nested leaf modal and scoped frame policy, unified account modes, topic guidance, draft preserved after failed OTP, explicit verified submit; zero real writes');
               await ctx.close();
             }
           }finally{await browser.close();}
