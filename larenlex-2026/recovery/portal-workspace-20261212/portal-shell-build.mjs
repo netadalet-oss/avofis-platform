@@ -291,7 +291,7 @@ function leafApplication(){
  js=edit(js,'activeOffer=null,preferredOfferSection=null,prepared=false;','activeOffer=null,preferredOfferSection=null,prepared=false,started=false;');
  js=edit(js,'const isNew=getView()==="new",verified=!!api.getUser();','const isNew=getView()==="new",verified=!!api.getUser(),q=new URLSearchParams(location.search),leaf=isNew&&(q.get("service")?.trim()||modules.some(m=>m.id===q.get("module")));const accountArea=q.get("area")==="avwork"?"AvWork":"LarenLex";$("account-context").textContent=accountArea==="AvWork"?"Ortak AVOfis hesabınızla giriş yapın. AvWork ücretli üyelik ve işlem yetkisi ayrıca doğrulanır; gerçek tahsilat henüz etkin değildir.":isNew?"Başvurunuzu mevcut hesabınızla veya yeni doğrulanmış hesabınızla iletebilirsiniz.":"AVOfis ortak hesap merkezi.";');
  js=edit(js,'authPanel.dataset.intakeStage=prepared||verified?"verify":"draft";','authPanel.dataset.intakeStage=started&&(prepared||verified)?"verify":"draft";');
- js=edit(js,'$("intake-brief").hidden=!isNew;\n  $("intake-send-area").hidden=!isNew;','$("intake-brief").hidden=!leaf;\n  $("intake-start").disabled=busy||!leaf;\n  $("intake-start").hidden=started;\n  $("submit-panel").hidden=!leaf||!started;\n  $("intake-send-area").hidden=!leaf||!started;');
+ js=edit(js,'$("intake-brief").hidden=!isNew;\n  $("intake-send-area").hidden=!isNew;','$("intake-brief").hidden=!leaf;\n  $("topics-panel").hidden=!isNew||!!leaf;\n  $("intake-start").disabled=busy||!leaf;\n  $("intake-start").hidden=started;\n  $("submit-panel").hidden=!leaf||!started;\n  $("intake-send-area").hidden=!leaf||!started;');
  js=edit(js,'$("submit").disabled=busy||!verified||!prepared||!$("intake-form").checkValidity();','$("submit").disabled=busy||!leaf||!started||!verified||!prepared||!$("intake-form").checkValidity();');
  js=edit(js,'$("intake-prepare").addEventListener("click",()=>{','$("intake-start").addEventListener("click",()=>{if(busy)return;started=true;updateGate();$("submit-panel").scrollIntoView({block:"start"});$("subject").focus({preventScroll:true});});\n $("intake-prepare").addEventListener("click",()=>{');
  js=edit(js,'if(!prepared||!$("intake-form").checkValidity()||!$("ack").checked)return;','if(!started||getView()!=="new"||!prepared||!$("intake-form").checkValidity()||!$("ack").checked)return;');
@@ -314,7 +314,7 @@ for(const branch of document.querySelectorAll('[data-service-group]')){
 function accountLink(){const a=document.getElementById('av-account-entry');if(a)a.href='/dosyalarim?view=account&area='+document.body.dataset.homeMode;for(const e of document.querySelectorAll('[data-home-menu=avwork] a[href="/dosyalarim?view=account"]'))e.href='/dosyalarim?view=account&area=avwork';}
 window.addEventListener('hashchange',accountLink);accountLink();
 `);
- fs.appendFileSync(dir+'/av-portal.css','\\n.dual-home .dual-service-leaf{font-size:11.5px!important}.dual-load-status{font-size:11px;color:#526477;padding:4px 8px}#intake-start{font-weight:700;min-width:132px}#account-context{color:#526477}\\n');
+ fs.appendFileSync(dir+'/av-portal.css','\\n.dual-home .dual-service-leaf{font-size:11.5px!important}.dual-load-status{font-size:11px;color:#526477;padding:4px 8px}#intake-start{font-weight:700;min-width:132px}body[data-intake-view=new] .av-work #topics-panel:not([hidden]){display:block}#account-context{color:#526477}\\n');
  console.log('PASS leaf service application and common account flow');
 }
 leafApplication();
