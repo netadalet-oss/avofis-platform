@@ -26,7 +26,7 @@ jobs:
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           import {chromium} from 'playwright';
-          const host='https://larenlex-is-platformu-kullanim-rehberi-17nj6o18q.vercel.app',uid='00000000-0000-4000-8000-000000000033';
+          const host='https://larenlex-is-platformu-kullanim-rehberi-9bf7ctox7.vercel.app',uid='00000000-0000-4000-8000-000000000033';
           const groups=['calisma','oturum','sosyal','vergi','konut','tuketici','banka','borc','aile','ticaret','sinir','sozlesme','ulasim','egitim','gumruk','veri','uyusmazlik'];
           const inventory=Array.from({length:554},(_,i)=>({service_id:'P1/'+(i+1),service_name:'Sentetik konu '+(i+1),group_id:groups[i%17]}));
           const browser=await chromium.launch();
