@@ -6,6 +6,8 @@ const node=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)
 const link=(text,href)=>{const a=node('a',text);a.href=href;a.className='catalog-action';return a;};
 const normalize=s=>String(s).normalize('NFC').toLocaleLowerCase('tr-TR').trim();
 const params=new URLSearchParams(location.search);
+// Internal, placeholder and ambiguous titles quarantined from public discovery; source IDs retained for review.
+const excludedPublicIds=new Set(["P4/152","P4/154","P4/253","P4/254","P4/255","P4/256","P4/257","P4/258","P4/259","P4/260","P4/261","P4/262","P4/263","P4/264","P4/81","P4/82","P4/83","P4/84","P4/86","P4/87","P4/90","P3/51","P3/52","P3/53","P3/535","P3/54","P5/356","P5/357","P5/361","P5/364","P5/366","P4/294","P4/295","P4/296","P4/292","P4/293","P4/302","P4/330","P4/331","P4/332","P4/143","P4/145","P4/151","P4/140","P4/142","P4/153"]);
 let services=[],ready=false;
 const hierarchy=[
  ['Türkiye – Avrupa ve hareketlilik',['sinir','oturum','ulasim','egitim']],
@@ -61,7 +63,7 @@ async function load(){
   const r=await fetch(URL_BASE+'/rest/v1/ll_public_service_inventory?'+q,{headers:{apikey:PUBLIC_KEY,Accept:'application/json'},cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
   if(!r.ok)throw Error('unavailable');
   const list=await r.json();if(!Array.isArray(list)||list.length!==554||new Set(list.map(s=>s.service_id)).size!==554||list.some(s=>!/^P\d+\/\d+$/.test(s.service_id)||!names.has(s.group_id)||typeof s.service_name!=='string'||!s.service_name.trim()))throw Error('inventory mismatch');
-  services=list;ready=true;show();
+  services=list.filter(s=>!excludedPublicIds.has(s.service_id));ready=true;show();
  }catch{$('count').textContent='Hizmet kataloğu doğrulanamadı. Yeniden deneyebilirsiniz.';$('retry').hidden=false;}
 }
 $('retry').addEventListener('click',load);load();
