@@ -7,14 +7,35 @@ const link=(text,href)=>{const a=node('a',text);a.href=href;a.className='catalog
 const normalize=s=>String(s).normalize('NFC').toLocaleLowerCase('tr-TR').trim();
 const params=new URLSearchParams(location.search);
 let services=[],ready=false;
-for(const [id,title] of groups)$('category').add(new Option(title,id));
+const hierarchy=[
+ ['Türkiye – Avrupa ve hareketlilik',['sinir','oturum','ulasim','egitim']],
+ ['Çalışma ve sosyal haklar',['calisma','sosyal','veri']],
+ ['Özel hukuk ve yaşam',['konut','tuketici','aile','sozlesme']],
+ ['Ticaret ve mali işlemler',['ticaret','gumruk','banka','borc','vergi']],
+ ['Uyuşmazlık çözümü',['uyusmazlik']]
+];
+const category=$('category');
+const parent=document.createElement('select');
+parent.id='category-parent';parent.setAttribute('aria-label','Ana hizmet grubu');
+parent.add(new Option('Tüm hizmet grupları',''));
+hierarchy.forEach(([title],i)=>parent.add(new Option(title,String(i))));
+category.before(parent);
+function populate(selected=''){
+ category.replaceChildren(new Option('Tüm alt kategoriler',''));
+ const ids=parent.value===''?[]:hierarchy[Number(parent.value)][1];
+ for(const id of ids)category.add(new Option(names.get(id),id));
+ category.value=ids.includes(selected)?selected:'';
+ category.hidden=parent.value==='';
+}
 const group=params.get('group')||'';
-$('category').value=names.has(group)?group:'';
+const initial=hierarchy.findIndex(([,ids])=>ids.includes(group));
+parent.value=initial<0?( /^[0-4]$/.test(params.get('parent')||'')?params.get('parent'):''):String(initial);populate(group);
+parent.addEventListener('change',()=>{populate();show();});
 $('query').value=(params.get('q')||'').slice(0,120);
 function show(){
  if(!ready)return;
  const q=normalize($('query').value),g=$('category').value;
- const found=services.filter(s=>(!g||s.group_id===g)&&(!q||normalize(s.service_id+' '+s.service_name+' '+names.get(s.group_id)).includes(q)));
+ const found=services.filter(s=>(g?s.group_id===g:parent.value===''||hierarchy[Number(parent.value)][1].includes(s.group_id))&&(!q||normalize(s.service_id+' '+s.service_name+' '+names.get(s.group_id)).includes(q)));
  $('count').textContent=found.length+' hizmet bulundu';
  const frag=document.createDocumentFragment();
  for(const s of found){
@@ -28,10 +49,10 @@ function show(){
  }
  if(!found.length)frag.append(node('p','Bu aramayla eşleşen hizmet yok. Kategori veya aramayı değiştirin.'));
  $('results').replaceChildren(frag);
- const next=new URLSearchParams();if(g)next.set('group',g);if($('query').value.trim())next.set('q',$('query').value.trim());history.replaceState(null,'',location.pathname+(next.size?'?'+next:''));
+ const next=new URLSearchParams();if(g)next.set('group',g);else if(parent.value!=='')next.set('parent',parent.value);if($('query').value.trim())next.set('q',$('query').value.trim());history.replaceState(null,'',location.pathname+(next.size?'?'+next:''));
 }
 $('query').addEventListener('input',show);$('category').addEventListener('change',show);
-$('reset').addEventListener('click',()=>{$('query').value='';$('category').value='';show();});
+$('reset').addEventListener('click',()=>{$('query').value='';parent.value='';populate();show();});
 async function load(){
  ready=false;$('retry').hidden=true;$('count').textContent='Hizmetler yükleniyor…';$('results').replaceChildren();
  try{
