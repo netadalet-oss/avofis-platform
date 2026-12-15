@@ -4,7 +4,8 @@ on:
     branches:
       - work/avofis-menu-activation-20261211
     paths:
-      - 'larenlex-2026/recovery/catalog-activation-20261211/browser.mjs'
+      - 'larenlex-2026/recovery/catalog-activation-20261211/**'
+      - 'larenlex-2026/recovery/portal-workspace-20261212/portal-shell-build.mjs'
       - '.github/workflows/avofis-catalog-acceptance.yml'
   workflow_dispatch:
 permissions:
@@ -17,12 +18,14 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - name: Test full public inventory and original navigation with real reads
+      - name: Check source syntax and deployed catalog with real reads
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/avofis-catalog"
-          cp larenlex-2026/recovery/catalog-activation-20261211/browser.mjs "$RUNNER_TEMP/avofis-catalog/"
+          node --check larenlex-2026/recovery/catalog-activation-20261211/catalog.mjs
+          node --check larenlex-2026/recovery/portal-workspace-20261212/portal-shell-build.mjs
+          cp larenlex-2026/recovery/catalog-activation-20261211/preview-browser.mjs "$RUNNER_TEMP/avofis-catalog/"
           cd "$RUNNER_TEMP/avofis-catalog"
           npm install --no-audit --no-fund --save-exact playwright@1.58.2
           npx playwright install --with-deps chromium
-          node browser.mjs
+          node preview-browser.mjs
