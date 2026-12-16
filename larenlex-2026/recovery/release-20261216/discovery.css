@@ -1,0 +1,29 @@
+body.av-portal .ll-finder{display:flex;gap:8px;margin:18px 0;max-width:680px;background:white;border-radius:12px;padding:6px;border:1px solid #becdd6;align-items:center}
+body.av-portal .ll-finder input{flex:1;min-width:0;border:0;background:white;color:#112c44;padding:12px;font:inherit}
+body.av-portal .ll-finder button{background:#154165;color:white;border:0;padding:13px 20px;font-weight:650;border-radius:9px;white-space:nowrap;cursor:pointer}
+body.av-portal .ll-areas{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))!important;align-items:start;gap:12px}
+.ll-area{background:#fff;border:1px solid #cbd6df;border-radius:12px;overflow:hidden;padding:0 12px;color:#0b3452}
+.ll-area>summary{display:flex;align-items:center;gap:12px;cursor:pointer;min-height:84px;font-size:16px}
+.ll-area>summary span{color:#8e601f;font-size:14px;font-variant-numeric:tabular-nums}
+.ll-area>summary:after{content:'+';margin-left:auto;font-size:20px}
+.ll-area[open]>summary:after{content:'−'}
+.ll-area>a{display:block;padding:14px 0;color:#155982}
+.aw-links{display:flex;flex-wrap:wrap;gap:6px 22px;padding:14px 0 20px}
+.aw-links a,.aw-market-results details a{color:#12634b;font-weight:650;text-decoration:none}
+.aw-links a:hover,.aw-market-results details a:hover{text-decoration:underline}
+body.av-portal .aw-market-results .ll-finder{max-width:none;margin-top:0}
+body.av-portal .aw-market-results .ll-finder button{background:#12634b}
+.aw-market-layout .aw-market-filters label{display:block;margin:16px 0 5px}
+.aw-market-layout .aw-market-filters select{display:block;width:100%;max-width:100%;border:1px solid #aebfb7;background:white;padding:10px;border-radius:8px;color:#18362e}
+.aw-market-layout [hidden],.filters [hidden]{display:none!important}
+.aw-market-results,.aw-market-filters{min-width:0}
+.aw-tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.aw-tags span{font-size:13px;background:#edf5ef;padding:5px 10px;color:#21503d;border-radius:16px}
+.aw-market-results details summary{color:#12634b;cursor:pointer;font-weight:600}
+.aw-market-results details p{line-height:1.55}
+body.av-portal .filters select[size]{height:auto;min-height:9em;padding:4px}
+.filters option{padding:5px;white-space:normal}
+#results article details a{display:block;white-space:normal;margin:6px 0}
+#service-pages{display:flex;gap:8px;margin:8px 0}
+#service-pages[hidden]{display:none}
+@media(max-width:720px){body.av-portal .aw-market-layout{display:grid;grid-template-columns:minmax(0,1fr)}body.av-portal .ll-finder{flex-wrap:wrap}body.av-portal .ll-finder input{flex-basis:160px;font-size:16px}.ll-area>summary{min-height:66px}.aw-links{font-size:14px}.filters select{max-width:100%}}

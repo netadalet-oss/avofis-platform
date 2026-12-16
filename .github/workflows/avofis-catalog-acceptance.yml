@@ -4,6 +4,7 @@ on:
     branches:
       - work/avofis-menu-activation-20261211
     paths:
+      - 'larenlex-2026/recovery/release-20261216/**'
       - 'larenlex-2026/recovery/catalog-activation-20261211/**'
       - 'larenlex-2026/recovery/portal-workspace-20261212/portal-shell-build.mjs'
       - '.github/workflows/avofis-catalog-acceptance.yml'
@@ -24,6 +25,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/avofis-catalog"
           node --check larenlex-2026/recovery/catalog-activation-20261211/catalog.mjs
           node --check larenlex-2026/recovery/portal-workspace-20261212/portal-shell-build.mjs
+          cp larenlex-2026/recovery/release-20261216/publication.json "$RUNNER_TEMP/avofis-catalog/"
           cp larenlex-2026/recovery/catalog-activation-20261211/preview-browser.mjs "$RUNNER_TEMP/avofis-catalog/"
           cd "$RUNNER_TEMP/avofis-catalog"
           npm install --no-audit --no-fund --save-exact playwright@1.58.2

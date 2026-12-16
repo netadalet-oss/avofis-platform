@@ -1,0 +1,3880 @@
+{
+ "P1/1": {
+  "status": "service",
+  "group": "uyusmazlik",
+  "name": "İlk hukukî görüşme, olay takvimi ve talep formülasyonu",
+  "parent": null,
+  "source": null
+ },
+ "P1/10": {
+  "status": "component",
+  "group": "uyusmazlik",
+  "name": "Müşterinin talep edebileceği çözüm ve karşı tarafın muhtemel itirazlarını analiz etmek",
+  "parent": "P1/1",
+  "source": null
+ },
+ "P1/100": {
+  "status": "service",
+  "group": "sosyal",
+  "name": "UWV dosya incelemesi ve karar süresi",
+  "parent": null,
+  "source": null
+ },
+ "P1/101": {
+  "status": "service",
+  "group": "sosyal",
+  "name": "UWV bezwaar hoorzitting: dinlenilme, belge sunumu ve tutanak kontrolü",
+  "parent": null,
+  "source": null
+ },
+ "P1/102": {
+  "status": "service",
+  "group": "sosyal",
+  "name": "UWV uyuşmazlığında üst yargı/uzman sevki ve süre koruma dosyası",
+  "parent": null,
+  "source": null
+ },
+ "P1/103": {
+  "status": "service",
+  "group": "sosyal",
+  "name": "PD U1 ve sınır ötesi işsizlik sigortalılık dönemlerinin doğrulanması",
+  "parent": null,
+  "source": null
+ },
+ "P1/104": {
+  "status": "service",
+  "group": "sosyal",
+  "name": "Sınır ötesi işsizlik: yetkili ülke, PD U1 ve PD U2 ayırımı",
+  "parent": null,
+  "source": null
+ },
+ "P1/11": {
+  "status": "service",
+  "group": "uyusmazlik",
+  "name": "Ödenmemiş ücret, bedel, faiz veya masraf için açıklamalı hesap dökümü çıkarmak",
+  "parent": null,
+  "source": null
+ },
+ "P1/12": {
+  "status": "component",
+  "group": "uyusmazlik",
+  "name": "Delil, fatura, dekont ve mesajların güvenilir kronolojik envanteri",
+  "parent": "P1/1",
+  "source": null
+ },
+ "P1/122": {
+  "status": "service",
+  "group": "calisma",
+  "name": "İşe başlamadan önce iş sözleşmesi risk incelemesi",
+  "parent": null,
+  "source": null
+ },
+ "P1/123": {
+  "status": "service",
+  "group": "calisma",
+  "name": "Belirli ve belirsiz süreli sözleşme koşullarının karşılaştırılması",
+  "parent": null,
+  "source": null
+ },
+ "P1/124": {
+  "status": "service",
+  "group": "calisma",
+  "name": "Deneme süresi, rekabet yasağı ve gizlilik hükümlerinin üç ayrı kontrolü",
+  "parent": null,
+  "source": null
+ },
+ "P1/125": {
+  "status": "service",
+  "group": "calisma",
+  "name": "Bordro–iş sözleşmesi–CAO ücret mutabakatı",
+  "parent": null,
+  "source": null
+ },
+ "P1/126": {
+  "status": "service",
+  "group": "calisma",
+  "name": "Eksik maaş, tatil ücreti ve fazla mesai alacağını belgelemek",
+  "parent": null,
+  "source": null
+ },
+ "P1/127": {
+  "status": "service",
+  "group": "calisma",
+  "name": "İşten çıkarma bildirimini ve sözleşmenin sona erme koşullarını incelemek",
+  "parent": null,
+  "source": null
+ },
+ "P1/128": {
+  "status": "service",
+  "group": "calisma",
+  "name": "VSO karşılıklı fesih sözleşmesini değerlendirmek ve düzeltme taslağı hazırlamak",
+  "parent": null,
+  "source": null
+ },
+ "P1/129": {
+  "status": "service",
+  "group": "calisma",
+  "name": "İşverenin uyarı, ihtar ve devamsızlık yazılarına işçi cevabı",
+  "parent": null,
+  "source": null
+ },
+ "P1/13": {
+  "status": "component",
+  "group": "uyusmazlik",
+  "name": "Müşteri belgelerinde eksiklik, tarih ve içerik çelişkisi denetimi",
+  "parent": "P1/1",
+  "source": null
+ },
+ "P1/130": {
+  "status": "service",
+  "group": "calisma",
+  "name": "Hastalık bildirimi ve işverenle idarî yazışma",
+  "parent": null,
+  "source": null
+ },
+ "P1/131": {
+  "status": "service",
+  "group": "calisma",
+  "name": "İşyeri ayrımcılığı, taciz ve kötü muamele şikâyet dosyası",
+  "parent": null,
+  "source": null
+ },
+ "P1/132": {
+  "status": "service",
+  "group": "calisma",
+  "name": "İşverenle ücret ödeme, işe dönüş veya fesih koşullarının müzakeresini yapmak",
+  "parent": null,
+  "source": null
+ },
+ "P1/133": {
+  "status": "service",
+  "group": "calisma",
+  "name": "Vardiya, izin ve fazla mesai uyuşmazlığında uzlaşma",
+  "parent": null,
+  "source": null
+ },
+ "P1/134": {
+  "status": "service",
+  "group": "calisma",
+  "name": "Üç aylık hak düşürücü süre ve 2026 üst sınırı",
+  "parent": null,
+  "source": null
+ },
+ "P1/135": {
+  "status": "service",
+  "group": "calisma",
+  "name": "İş sözleşmesinde ülke ve görev yeri değişikliği ek protokolü",
+  "parent": null,
+  "source": null
+ },
+ "P1/136": {
+  "status": "service",
+  "group": "calisma",
+  "name": "İşverenin zarar/ücret kesintisi/avans iddiasına karşı itiraz",
+  "parent": null,
+  "source": null
+ },
+ "P1/137": {
+  "status": "service",
+  "group": "calisma",
+  "name": "İşçi–işveren görüşmesini tarafların onayıyla tarafsız usulde organize etme",
+  "parent": null,
+  "source": null
+ },
+ "P1/138": {
+  "status": "component",
+  "group": "calisma",
+  "name": "İş uyuşmazlığı delillerini kanton usulüne göre dosyalama",
+  "parent": "P4/324",
+  "source": null
+ },
+ "P1/139": {
+  "status": "service",
+  "group": "calisma",
+  "name": "Avukat gerektirmeyen kanton iş uyuşmazlığında gerekli usul ve yazılı yetkiyle temsil sağlamak",
+  "parent": null,
+  "source": null
+ },
+ "P1/14": {
+  "status": "component",
+  "group": "uyusmazlik",
+  "name": "Uyuşmazlık çözüm yolunu ayırma: müzakere, klacht, bezwaar veya dava",
+  "parent": "P1/1",
+  "source": null
+ },
+ "P1/15": {
+  "status": "service",
+  "group": "uyusmazlik",
+  "name": "Anlaşılır dilde hukukî görüş ve uygulanabilir müşteri özeti",
+  "parent": null,
+  "source": null
+ },
+ "P1/16": {
+  "status": "internal",
+  "group": "uyusmazlik",
+  "name": "Danışmanlık dosyasını yazılı sonuç, teslim ve kapanış raporuyla kapatma",
+  "parent": null,
+  "source": null
+ },
+ "P1/2": {
+  "status": "component",
+  "group": "uyusmazlik",
+  "name": "Uyuşmazlığın hukuk alanına, talep ve dava türüne göre tasnifi",
+  "parent": "P1/1",
+  "source": null
+ },
+ "P1/3": {
+  "status": "component",
+  "group": "uyusmazlik",
+  "name": "Karşı tarafı, karar veren kurumu ve doğru şikâyet/başvuru kanalını tespit etmek",
+  "parent": "P1/1",
+  "source": null
+ },
+ "P1/367": {
+  "status": "service",
+  "group": "aile",
+  "name": "Medeni hâl kayıt örnekleri için iş bazlı belge listesi",
+  "parent": null,
+  "source": null
+ },
+ "P1/368": {
+  "status": "service",
+  "group": "aile",
+  "name": "Türkiye medeni hâl kayıt tutarsızlıklarının kaynak bazında tespiti",
+  "parent": null,
+  "source": null
+ },
+ "P1/369": {
+  "status": "service",
+  "group": "aile",
+  "name": "Medeni hâl sicilindeki hatanın düzeltilmesi",
+  "parent": null,
+  "source": null
+ },
+ "P1/370": {
+  "status": "service",
+  "group": "aile",
+  "name": "Aile birleşimi için akrabalık, evlilik ve doğum delillerinin başvuru türüne göre düzenlenmesi",
+  "parent": null,
+  "source": null
+ },
+ "P1/371": {
+  "status": "service",
+  "group": "aile",
+  "name": "Yabancı evlilik ve boşanmanın Hollanda kaydına bildirilmesi",
+  "parent": null,
+  "source": null
+ },
+ "P1/372": {
+  "status": "service",
+  "group": "aile",
+  "name": "Aile adres ve medeni hâl değişikliklerinin doğru kurumlara bildirim koordinasyonu",
+  "parent": null,
+  "source": null
+ },
+ "P1/373": {
+  "status": "service",
+  "group": "aile",
+  "name": "Türkiye nüfus kayıtlarının yetkili makam üzerinden temini",
+  "parent": null,
+  "source": null
+ },
+ "P1/374": {
+  "status": "service",
+  "group": "aile",
+  "name": "Kinderbijslag ve kindgebonden budget için çocuk, bakım ve hane delillerinin hazırlanması",
+  "parent": null,
+  "source": null
+ },
+ "P1/375": {
+  "status": "service",
+  "group": "aile",
+  "name": "Miras veya mal paylaşımı anlaşmazlığında gönüllü uzlaşma",
+  "parent": null,
+  "source": null
+ },
+ "P1/376": {
+  "status": "service",
+  "group": "aile",
+  "name": "Aile içi uyuşmazlıkta risk, temsil çatışması ve güvenli uzman sevki",
+  "parent": null,
+  "source": null
+ },
+ "P1/377": {
+  "status": "service",
+  "group": "aile",
+  "name": "Ad, soyad ve tarih uyuşmazlığı için kaynak karşılaştırmalı açıklama dosyası",
+  "parent": null,
+  "source": null
+ },
+ "P1/378": {
+  "status": "service",
+  "group": "aile",
+  "name": "Apostil ve tercüme yükümlülüğünü belge türüne ve varış ülkesine göre belirleme",
+  "parent": null,
+  "source": null
+ },
+ "P1/379": {
+  "status": "service",
+  "group": "aile",
+  "name": "Hollanda ölüm kaydı için aileye belediye evrak rehberliği",
+  "parent": null,
+  "source": null
+ },
+ "P1/380": {
+  "status": "service",
+  "group": "aile",
+  "name": "Yurtdışındaki ölümü Hollanda resmî makamlarına bildirme belge paketi",
+  "parent": null,
+  "source": null
+ },
+ "P1/381": {
+  "status": "service",
+  "group": "aile",
+  "name": "Hollanda’dan Türkiye’ye cenaze nakil belgelerinin koordinasyonu",
+  "parent": null,
+  "source": null
+ },
+ "P1/382": {
+  "status": "service",
+  "group": "aile",
+  "name": "Cenaze sigortası poliçesi, hizmet kapsamı ve ödenmiş fatura denetimi",
+  "parent": null,
+  "source": null
+ },
+ "P1/383": {
+  "status": "service",
+  "group": "aile",
+  "name": "Cenaze sigortası ret veya eksik ödeme kararına sigortacı şikâyeti",
+  "parent": null,
+  "source": null
+ },
+ "P1/384": {
+  "status": "service",
+  "group": "aile",
+  "name": "SVB Anw dul ve hak sahibi ödeneği için başvuru-belge hazırlığı",
+  "parent": null,
+  "source": null
+ },
+ "P1/385": {
+  "status": "service",
+  "group": "aile",
+  "name": "Ölüm sonrası AOW, banka, enerji ve belediye bildirim takibi",
+  "parent": null,
+  "source": null
+ },
+ "P1/386": {
+  "status": "service",
+  "group": "aile",
+  "name": "Vefat eden işçinin son ücret, izin ve ayrı ölüm ödeneğini belgelemek",
+  "parent": null,
+  "source": null
+ },
+ "P1/387": {
+  "status": "service",
+  "group": "aile",
+  "name": "Ölüm sonrası banka hesabı erişimi için mirasçılık ve temsil belge kontrolü",
+  "parent": null,
+  "source": null
+ },
+ "P1/388": {
+  "status": "service",
+  "group": "aile",
+  "name": "Türkiye ölüm belgesi ve nüfus kayıt aktarımı",
+  "parent": null,
+  "source": null
+ },
+ "P1/389": {
+  "status": "service",
+  "group": "aile",
+  "name": "Gönüllü mirasçı görüşmesi öncesi belge ve gündem hazırlığı",
+  "parent": null,
+  "source": null
+ },
+ "P1/390": {
+  "status": "service",
+  "group": "aile",
+  "name": "Noter ve avukat yetki alanına giren miras ve taşınmaz devri koordinasyonu",
+  "parent": null,
+  "source": null
+ },
+ "P1/391": {
+  "status": "service",
+  "group": "aile",
+  "name": "Cenaze nakil/taşıma/hizmet sözleşmesinde bedel ve ifa uyuşmazlığı",
+  "parent": null,
+  "source": null
+ },
+ "P1/392": {
+  "status": "service",
+  "group": "aile",
+  "name": "Mirasçı ve kurumların son ölüm bildirimlerinin takip edilmesi",
+  "parent": null,
+  "source": null
+ },
+ "P1/393": {
+  "status": "service",
+  "group": "egitim",
+  "name": "Zorgverzekering poliçe ve prim uyuşmazlığını incelemek",
+  "parent": null,
+  "source": null
+ },
+ "P1/394": {
+  "status": "service",
+  "group": "egitim",
+  "name": "Sağlık sigortacısının tedavi bedeli ret kararına şikâyet hazırlamak",
+  "parent": null,
+  "source": null
+ },
+ "P1/395": {
+  "status": "service",
+  "group": "egitim",
+  "name": "CAK katkı payı ve idari ödeme kararına itiraz belgesi hazırlamak",
+  "parent": null,
+  "source": null
+ },
+ "P1/396": {
+  "status": "service",
+  "group": "egitim",
+  "name": "Sağlık borcu ve prim gecikmesi için ödeme kolaylığı görüşmesi hazırlamak",
+  "parent": null,
+  "source": null
+ },
+ "P1/397": {
+  "status": "service",
+  "group": "egitim",
+  "name": "Zorgtoeslag gelirine ilişkin eksik belgeyi tamamlama",
+  "parent": null,
+  "source": null
+ },
+ "P1/398": {
+  "status": "service",
+  "group": "egitim",
+  "name": "Wmo belediye yardım kararlarına karşı itiraz hazırlamak",
+  "parent": null,
+  "source": null
+ },
+ "P1/399": {
+  "status": "service",
+  "group": "egitim",
+  "name": "Engellilik hizmeti veya bakım desteği ret kararının gerekçesini incelemek",
+  "parent": null,
+  "source": null
+ },
+ "P1/4": {
+  "status": "component",
+  "group": "uyusmazlik",
+  "name": "Müşteri tarafından sağlanan karar, sözleşme ve tebligatları açıklamak",
+  "parent": "P1/1",
+  "source": null
+ },
+ "P1/400": {
+  "status": "service",
+  "group": "egitim",
+  "name": "CIZ/Wlz veya belediye/Wmo değerlendirmesi için idarî belge envanteri ve ek yazısı",
+  "parent": null,
+  "source": null
+ },
+ "P1/401": {
+  "status": "service",
+  "group": "egitim",
+  "name": "Sağlık kurumunun yanlış faturasına açıklama ve iade talebi hazırlamak",
+  "parent": null,
+  "source": null
+ },
+ "P1/402": {
+  "status": "service",
+  "group": "egitim",
+  "name": "Hastanın kayıt erişimi, düzeltme veya şikâyet yazısını hazırlamak",
+  "parent": null,
+  "source": null
+ },
+ "P1/403": {
+  "status": "service",
+  "group": "egitim",
+  "name": "Tıbbî raporların içerik değiştirmeden dosya sırasını oluşturma ve teslim teyidi",
+  "parent": null,
+  "source": null
+ },
+ "P1/404": {
+  "status": "service",
+  "group": "egitim",
+  "name": "Yurt dışında yaşayan emeklinin sağlık sigortası katkı belgesi ve uluslararası kapsam dosyasını hazırlamak",
+  "parent": null,
+  "source": null
+ },
+ "P1/405": {
+  "status": "service",
+  "group": "egitim",
+  "name": "Sosyal destek başvurularına ilişkin kurum görüşmelerini organize etmek",
+  "parent": null,
+  "source": null
+ },
+ "P1/406": {
+  "status": "service",
+  "group": "egitim",
+  "name": "kurum fatura ve idarî iletişim uyuşmazlığında görüşme",
+  "parent": null,
+  "source": null
+ },
+ "P1/407": {
+  "status": "service",
+  "group": "egitim",
+  "name": "Hollanda kurumuna yabancı diploma ve transkript sunumu",
+  "parent": null,
+  "source": null
+ },
+ "P1/408": {
+  "status": "service",
+  "group": "egitim",
+  "name": "IDW diploma değerlendirmesi için asıl belge, not dökümü ve kimlik eşleştirme kontrolü",
+  "parent": null,
+  "source": null
+ },
+ "P1/409": {
+  "status": "service",
+  "group": "egitim",
+  "name": "Üniversite kayıt, collegegeld ve öğrenci statüsü kararlarında doğru şikâyet/itiraz rotası",
+  "parent": null,
+  "source": null
+ },
+ "P1/410": {
+  "status": "service",
+  "group": "egitim",
+  "name": "Özel okul ve kurs sözleşmesinde bedenktijd, opzegging, ontbinding ve iade hesabı",
+  "parent": null,
+  "source": null
+ },
+ "P1/411": {
+  "status": "service",
+  "group": "egitim",
+  "name": "Hatalı eğitim faturası: DUO lesgeld, kurumsal collegegeld ve özel fatura ayrımı",
+  "parent": null,
+  "source": null
+ },
+ "P1/412": {
+  "status": "service",
+  "group": "egitim",
+  "name": "Meslekî sertifika ve geçmiş eğitim belgelerinin temini",
+  "parent": null,
+  "source": null
+ },
+ "P1/413": {
+  "status": "service",
+  "group": "egitim",
+  "name": "Stajovereenkomst, leerdoel en stagevergoeding: werkelijke uitvoering toetsen",
+  "parent": null,
+  "source": null
+ },
+ "P1/414": {
+  "status": "service",
+  "group": "egitim",
+  "name": "Öğrenci konutu kira ve depozito uyuşmazlığında sözleşme, teslim ve tahsilat denetimi",
+  "parent": null,
+  "source": null
+ },
+ "P1/415": {
+  "status": "service",
+  "group": "egitim",
+  "name": "DUO-besluit: gerekend vanaf bekendmaking bezwaartermijn en gemotiveerd bezwaarschrift",
+  "parent": null,
+  "source": null
+ },
+ "P1/416": {
+  "status": "service",
+  "group": "egitim",
+  "name": "Hatalı öğrenci kimlik, diploma ve doğum tarihi kaydının düzeltilmesi",
+  "parent": null,
+  "source": null
+ },
+ "P1/417": {
+  "status": "service",
+  "group": "egitim",
+  "name": "Uluslararası eğitim kurumu: belge gönderim ve kabul şartlarının koordinasyonu",
+  "parent": null,
+  "source": null
+ },
+ "P1/418": {
+  "status": "service",
+  "group": "egitim",
+  "name": "Eğitim amaçlı Hollanda oturum izninde yetkili sponsorla belge envanteri ve koordinasyon",
+  "parent": null,
+  "source": null
+ },
+ "P1/5": {
+  "status": "service",
+  "group": "uyusmazlik",
+  "name": "Avukatlık tekeline girmeyen konularda gerekçeli yazılı hukukî görüş",
+  "parent": null,
+  "source": null
+ },
+ "P1/509": {
+  "status": "service",
+  "group": "veri",
+  "name": "Banka / operatörden AVG kişisel veri erişim talebi",
+  "parent": null,
+  "source": null
+ },
+ "P1/510": {
+  "status": "service",
+  "group": "veri",
+  "name": "Hatalı adres, kişi adı veya müşteri numarası için somut rectificatie başvurusu",
+  "parent": null,
+  "source": null
+ },
+ "P1/511": {
+  "status": "service",
+  "group": "veri",
+  "name": "Gereksiz kişisel verinin silinmesi (AVG m.17)",
+  "parent": null,
+  "source": null
+ },
+ "P1/512": {
+  "status": "service",
+  "group": "veri",
+  "name": "Sona eren sözleşmeden sonra gelen fatura ve kişisel veri kaydı itirazı",
+  "parent": null,
+  "source": null
+ },
+ "P1/513": {
+  "status": "service",
+  "group": "veri",
+  "name": "AVG cevapsızlık veya ret halinde AP şikâyet dosyası",
+  "parent": null,
+  "source": null
+ },
+ "P1/514": {
+  "status": "service",
+  "group": "veri",
+  "name": "Hatalı BKR kredi kaydı ve ölçülülük incelemesi",
+  "parent": null,
+  "source": null
+ },
+ "P1/515": {
+  "status": "service",
+  "group": "veri",
+  "name": "Kurumlar arası yanlış kimlik eşleşmesi için kayıt ve aktarım düzeltme desteği",
+  "parent": null,
+  "source": null
+ },
+ "P1/516": {
+  "status": "service",
+  "group": "veri",
+  "name": "Müşteri adına veri aktarımında vekâlet ve yetki kapsamı kontrolü",
+  "parent": null,
+  "source": null
+ },
+ "P1/517": {
+  "status": "service",
+  "group": "veri",
+  "name": "Düzeltilmiş kayıtlara ilişkin yeni kararın ve yazılı teyidin takibi",
+  "parent": null,
+  "source": null
+ },
+ "P1/518": {
+  "status": "service",
+  "group": "veri",
+  "name": "İşletmenin müşteri verisi hakkında gündelik şikâyete ölçülü ve hukukî cevap yazısı",
+  "parent": null,
+  "source": null
+ },
+ "P1/519": {
+  "status": "service",
+  "group": "veri",
+  "name": "Önceki danışman görüşünün bağımsız ikinci incelemesi",
+  "parent": null,
+  "source": null
+ },
+ "P1/536": {
+  "status": "service",
+  "group": "calisma",
+  "name": "Uitzendbureau–inlener–işçi üçgeninde ücret ve çalışma koşulları",
+  "parent": null,
+  "source": null
+ },
+ "P1/537": {
+  "status": "service",
+  "group": "calisma",
+  "name": "Hastalık sonrası işe dönüşte re-integratie / Plan van Aanpak belgelerinin işveren–çalışan yazışma ve usul yönünü incelemek; tıbbî değerlendirme yapmamak",
+  "parent": null,
+  "source": null
+ },
+ "P1/538": {
+  "status": "service",
+  "group": "calisma",
+  "name": "Küçük işveren için işe alım, görev değişikliği ve personel yazıları",
+  "parent": null,
+  "source": null
+ },
+ "P1/545": {
+  "status": "service",
+  "group": "egitim",
+  "name": "Hasta hizmeti, planlama veya idari usule ilişkin Wkkgz şikâyet başvurusu",
+  "parent": null,
+  "source": null
+ },
+ "P1/6": {
+  "status": "component",
+  "group": "uyusmazlik",
+  "name": "Hukukî kaynak ve mahkeme kararı araştırma desteği",
+  "parent": "P1/15",
+  "source": null
+ },
+ "P1/7": {
+  "status": "component",
+  "group": "uyusmazlik",
+  "name": "Hak, yükümlülük, seçenek ve risklerin karşılaştırmalı karar matrisi",
+  "parent": "P1/1",
+  "source": null
+ },
+ "P1/8": {
+  "status": "component",
+  "group": "uyusmazlik",
+  "name": "İşlem yol haritası, son gün ve belge kontrol planı",
+  "parent": "P1/1",
+  "source": null
+ },
+ "P1/9": {
+  "status": "service",
+  "group": "uyusmazlik",
+  "name": "İtiraz, zamanaşımı ve hak düşürücü sürelerdeki riskleri güncel resmî metinden belirlemek",
+  "parent": null,
+  "source": null
+ },
+ "P1/91": {
+  "status": "service",
+  "group": "sosyal",
+  "name": "UWV WW başvurusu için çalışma ve işten ayrılış kayıtlarını düzenlemek",
+  "parent": null,
+  "source": null
+ },
+ "P1/92": {
+  "status": "service",
+  "group": "sosyal",
+  "name": "WW reddi veya kesilmesi kararına yönelik gerekçeli itiraz dosyası hazırlamak",
+  "parent": null,
+  "source": null
+ },
+ "P1/93": {
+  "status": "service",
+  "group": "sosyal",
+  "name": "İzinli UWV kararlarına karşı yazılı yetkiyle bezwaar sunmak",
+  "parent": null,
+  "source": null
+ },
+ "P1/94": {
+  "status": "service",
+  "group": "sosyal",
+  "name": "UWV'nin geri ödeme veya cezai kesinti kararını incelemek",
+  "parent": null,
+  "source": null
+ },
+ "P1/95": {
+  "status": "service",
+  "group": "sosyal",
+  "name": "Ziektewet (ZW) başvurusunda yetkili bildirimin ve evrakın hazırlanması",
+  "parent": null,
+  "source": null
+ },
+ "P1/96": {
+  "status": "service",
+  "group": "sosyal",
+  "name": "WIA değerlendirmesi: idarî, işyeri ve re-integratie belgelerinin hazırlanması",
+  "parent": null,
+  "source": null
+ },
+ "P1/97": {
+  "status": "service",
+  "group": "sosyal",
+  "name": "UWV eksik belge isteminin usulî takibi ve tıbbî verinin ayrılması",
+  "parent": null,
+  "source": null
+ },
+ "P1/98": {
+  "status": "service",
+  "group": "sosyal",
+  "name": "UWV polisadministratie: işverenin çalışma ve ücret kayıtlarını karşılaştırma",
+  "parent": null,
+  "source": null
+ },
+ "P1/99": {
+  "status": "service",
+  "group": "sosyal",
+  "name": "WW kararındaki çalışma, referteperiode ve dagloon hesaplarının denetimi",
+  "parent": null,
+  "source": null
+ },
+ "P2/155": {
+  "status": "service",
+  "group": "konut",
+  "name": "Konut kira sözleşmesini ve özel şartlarını incelemek",
+  "parent": null,
+  "source": null
+ },
+ "P2/156": {
+  "status": "service",
+  "group": "konut",
+  "name": "Kiraya verilen depozitonun iadesini yazılı talep etmek",
+  "parent": null,
+  "source": null
+ },
+ "P2/157": {
+  "status": "service",
+  "group": "konut",
+  "name": "Haksız kira artışına ilişkin gerekçeli itiraz ve hesap dökümü hazırlamak",
+  "parent": null,
+  "source": null
+ },
+ "P2/158": {
+  "status": "service",
+  "group": "konut",
+  "name": "Huurcommissie kira bedeli uygunluk ve uyuşmazlık dosyasını oluşturmak",
+  "parent": null,
+  "source": null
+ },
+ "P2/159": {
+  "status": "service",
+  "group": "konut",
+  "name": "Huurcommissie yıllık servis gideri ve ön ödeme hesaplaşması",
+  "parent": null,
+  "source": null
+ },
+ "P2/160": {
+  "status": "service",
+  "group": "konut",
+  "name": "Konutun onarım/bakım eksikliği hakkında ev sahibine yazılı bildirim hazırlamak",
+  "parent": null,
+  "source": null
+ },
+ "P2/161": {
+  "status": "service",
+  "group": "konut",
+  "name": "Nem, küf, sızıntı ve ısıtma için teknik delil ve bildirim dosyası",
+  "parent": null,
+  "source": null
+ },
+ "P2/162": {
+  "status": "service",
+  "group": "konut",
+  "name": "Kira sona erme ve tahliye talebinin hukukî dayanağını ön incelemeye almak",
+  "parent": null,
+  "source": null
+ },
+ "P2/163": {
+  "status": "service",
+  "group": "konut",
+  "name": "Kiracıdan haksız kesilen ücretin iadesi için uyuşmazlık dosyası hazırlamak",
+  "parent": null,
+  "source": null
+ },
+ "P2/164": {
+  "status": "service",
+  "group": "konut",
+  "name": "Kiracının kira borcu nedeniyle ödeme planı veya uzlaşma görüşmesi yapmak",
+  "parent": null,
+  "source": null
+ },
+ "P2/165": {
+  "status": "service",
+  "group": "konut",
+  "name": "Ev sahibinin kiracıya yönelik sözleşme ihlali bildirimini hazırlamak",
+  "parent": null,
+  "source": null
+ },
+ "P2/166": {
+  "status": "service",
+  "group": "konut",
+  "name": "Depozito mahsubu ve kiralananda hasar iddialarının kalem bazlı denetimi",
+  "parent": null,
+  "source": null
+ },
+ "P2/167": {
+  "status": "service",
+  "group": "konut",
+  "name": "VvE ortak gider, genel kurul kararı ve bütçe uyuşmazlığı",
+  "parent": null,
+  "source": null
+ },
+ "P2/168": {
+  "status": "service",
+  "group": "konut",
+  "name": "Giriş ve çıkış teslim durumunun fotoğraf/tutanak üzerinden ispat karşılaştırması",
+  "parent": null,
+  "source": null
+ },
+ "P2/169": {
+  "status": "service",
+  "group": "konut",
+  "name": "Karşılıklı anlaşmalı kira sona erdirme ve çıkış protokolü",
+  "parent": null,
+  "source": null
+ },
+ "P2/170": {
+  "status": "service",
+  "group": "konut",
+  "name": "Kira davasında kanton sınırı",
+  "parent": null,
+  "source": null
+ },
+ "P2/171": {
+  "status": "service",
+  "group": "konut",
+  "name": "Konut ve işyeri satış sözleşmesi şartları ve kırmızı bayrak incelemesi",
+  "parent": null,
+  "source": null
+ },
+ "P2/172": {
+  "status": "service",
+  "group": "konut",
+  "name": "Satıcının ayıp açıklamaları, teslim ve gizli ayıp denetimi",
+  "parent": null,
+  "source": null
+ },
+ "P2/173": {
+  "status": "service",
+  "group": "konut",
+  "name": "Gayrimenkul ön müzakeresi, ödeme ve finansman koşulları",
+  "parent": null,
+  "source": null
+ },
+ "P2/174": {
+  "status": "service",
+  "group": "konut",
+  "name": "Gayrimenkulde satış bedeli, kapora, finansman şartı ve cezai şart itirazı",
+  "parent": null,
+  "source": null
+ },
+ "P2/175": {
+  "status": "service",
+  "group": "konut",
+  "name": "Satış sonrası nem, çatı ve tesisat ayıpları: ispat ve ihbar",
+  "parent": null,
+  "source": null
+ },
+ "P2/176": {
+  "status": "service",
+  "group": "konut",
+  "name": "Taşınmaz gizli ayıp bildirimi, satıcıya inceleme hakkı ve tazminat",
+  "parent": null,
+  "source": null
+ },
+ "P2/177": {
+  "status": "service",
+  "group": "konut",
+  "name": "Satış emlakçısı komisyonu ve bilgilendirme uyuşmazlığı",
+  "parent": null,
+  "source": null
+ },
+ "P2/178": {
+  "status": "service",
+  "group": "konut",
+  "name": "Noter ve tapu devri günü belge/ödeme koordinasyonu",
+  "parent": null,
+  "source": null
+ },
+ "P2/179": {
+  "status": "service",
+  "group": "konut",
+  "name": "Gayrimenkul uzlaşması, fiyat indirimi ve sınırlandırılmış finale kwijting",
+  "parent": null,
+  "source": null
+ },
+ "P2/180": {
+  "status": "service",
+  "group": "konut",
+  "name": "Taşınmazla devredilecek demirbaş ve eşya listesi uyuşmazlığı",
+  "parent": null,
+  "source": null
+ },
+ "P2/181": {
+  "status": "service",
+  "group": "konut",
+  "name": "Finansman/hipotek şartıyla konut satışının sona erdirilmesi",
+  "parent": null,
+  "source": null
+ },
+ "P2/182": {
+  "status": "service",
+  "group": "konut",
+  "name": "Sınır ötesi taşınmaz satışında iki ülke belge ve uzman koordinasyonu",
+  "parent": null,
+  "source": null
+ },
+ "P2/183": {
+  "status": "service",
+  "group": "konut",
+  "name": "Tapu devri, resmî senet ve ayrılmış para hesabında noter koordinasyonu",
+  "parent": null,
+  "source": null
+ },
+ "P2/184": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "İkinci el araç satış sözleşmesi ve ön teslim kontrol protokolü",
+  "parent": null,
+  "source": null
+ },
+ "P2/185": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "Araç ilanındaki vaatler ile teslim edilen aracın özelliklerinin uyumsuzluğu",
+  "parent": null,
+  "source": null
+ },
+ "P2/186": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "Kilometre düşürülmesi, gizli ayıp ve kilometre kayıtlarının teknik ispatı",
+  "parent": null,
+  "source": null
+ },
+ "P2/187": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "Arızalı araçta onarım, bedel indirimi veya sözleşmeden dönme",
+  "parent": null,
+  "source": null
+ },
+ "P2/188": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "tüketici satımında kanunî uygunluk, ek garanti ve ispat yükü",
+  "parent": null,
+  "source": null
+ },
+ "P2/189": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "Araç kaporasının/rezervasyon ücretinin hukukî niteliği ve iadesi",
+  "parent": null,
+  "source": null
+ },
+ "P2/190": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "Araç teslim gecikmesinde koruyucu ihtar, ek süre ve şartlı fesih",
+  "parent": null,
+  "source": null
+ },
+ "P2/191": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "Araç servis faturası, yaklaşık fiyat ve eksik/ayıplı işçilik uyuşmazlığı",
+  "parent": null,
+  "source": null
+ },
+ "P2/192": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "onarım servisi hasar ve tazminat ihtilafı",
+  "parent": null,
+  "source": null
+ },
+ "P2/193": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "RDW tescil/veri hatasının düzeltilmesi ve karara karşı itirazın ayrılması",
+  "parent": null,
+  "source": null
+ },
+ "P2/194": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "Satış sonrası vergi, BPM/MRB ve RDW tescil bedellerinin ayrıştırılması",
+  "parent": null,
+  "source": null
+ },
+ "P2/195": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "Araç ithalatında taşıma, yabancı tescil ve gümrük evraklarının tamamlanması",
+  "parent": null,
+  "source": null
+ },
+ "P2/196": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "Araç bedeli/ücret iadesine ilişkin karşılıklı sulh ve ödeme-teslim protokolü",
+  "parent": null,
+  "source": null
+ },
+ "P2/197": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "Kanton mahkemesinde araç ayıbı veya özel alacak dosyası",
+  "parent": null,
+  "source": null
+ },
+ "P2/241": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "NS tren gecikmesi, iptal ve bilet bedeli iadesi",
+  "parent": null,
+  "source": null
+ },
+ "P2/242": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "Otobüs, tramvay ve metroda bilet cezası, ek ücret ve yanlış check-in",
+  "parent": null,
+  "source": null
+ },
+ "P2/243": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "OV-chipkaart ve OVpay yanlış yolculuk ücreti veya eksik check işlemi",
+  "parent": null,
+  "source": null
+ },
+ "P2/244": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "OV-chipkaart/OVpay kart blokesi, kalan bakiye iadesi ve tahsil hatası",
+  "parent": null,
+  "source": null
+ },
+ "P2/245": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "Öğrenci, yaşlı ve engelli yolcu toplu taşıma indirim itirazları",
+  "parent": null,
+  "source": null
+ },
+ "P2/246": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "Toplu ulaşım aboneliğinin feshi ve ücret iadesi",
+  "parent": null,
+  "source": null
+ },
+ "P2/247": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "OV-fiets kira, geç iade, hasar, kayıp ve hırsızlık bedeli uyuşmazlığı",
+  "parent": null,
+  "source": null
+ },
+ "P2/248": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "Toplu taşıma gecikmesi/hizmet kusuru ve tazminat talebi",
+  "parent": null,
+  "source": null
+ },
+ "P2/249": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "Geschillencommissie Openbaar Vervoer başvuru desteği",
+  "parent": null,
+  "source": null
+ },
+ "P2/250": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "Bilet acentesi, aracı platform ve yolcu arasındaki iade uyuşmazlığı",
+  "parent": null,
+  "source": null
+ },
+ "P2/251": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "Yanlış güzergâh veya bilet türü ek ücretinin açıklanması ve düzeltilmesi",
+  "parent": null,
+  "source": null
+ },
+ "P2/252": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "taşıyıcı yazılı uzlaşma ve iade protokolü",
+  "parent": null,
+  "source": null
+ },
+ "P2/265": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "Enerji sözleşmesini ve fesih bedelini inceleme",
+  "parent": null,
+  "source": null
+ },
+ "P2/266": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "Yanlış enerji sayacı okuması ve yıllık hesaplaşma itirazı",
+  "parent": null,
+  "source": null
+ },
+ "P2/267": {
+  "status": "service",
+  "group": "tuketici",
+  "name": "Geç yıllık/son enerji faturası: şikâyet ve hesap kontrolü",
+  "parent": null,
+  "source": null
+ },
+ "P2/268": {
+  "status": "service",
+  "group": "tuketici",
+  "name": "İçme suyu tüketim ve fatura uyuşmazlığı",
+  "parent": null,
+  "source": null
+ },
+ "P2/269": {
+  "status": "service",
+  "group": "tuketici",
+  "name": "Taşınma sonrası eski adrese ait enerji son hesabının düzeltilmesi",
+  "parent": null,
+  "source": null
+ },
+ "P2/270": {
+  "status": "service",
+  "group": "tuketici",
+  "name": "Doorlopende incasso na beëindiging energieabonnement",
+  "parent": null,
+  "source": null
+ },
+ "P2/271": {
+  "status": "service",
+  "group": "tuketici",
+  "name": "Enerjide erken fesih bedeli veya yeni tarife uygulamasına itiraz",
+  "parent": null,
+  "source": null
+ },
+ "P2/272": {
+  "status": "service",
+  "group": "tuketici",
+  "name": "İstem dışı tedarikçi değişikliği ve kurulmamış enerji sözleşmesi",
+  "parent": null,
+  "source": null
+ },
+ "P2/273": {
+  "status": "service",
+  "group": "tuketici",
+  "name": "Enerji borcunda ödeme planı, korunma ve hesap mutabakatı",
+  "parent": null,
+  "source": null
+ },
+ "P2/274": {
+  "status": "service",
+  "group": "tuketici",
+  "name": "Enerji tedarikçisi uyuşmazlığında doğru şikâyet mercii",
+  "parent": null,
+  "source": null
+ },
+ "P2/275": {
+  "status": "service",
+  "group": "tuketici",
+  "name": "Kiracıya yansıtılan gaz, elektrik, su ve servis giderleri",
+  "parent": null,
+  "source": null
+ },
+ "P2/276": {
+  "status": "service",
+  "group": "tuketici",
+  "name": "Belediyeden enerji desteği, bijzondere bijstand ve schuldhulpverlening",
+  "parent": null,
+  "source": null
+ },
+ "P2/31": {
+  "status": "service",
+  "group": "vergi",
+  "name": "Gemeente kararının gerekçe ve başvuru yolu denetimi",
+  "parent": null,
+  "source": null
+ },
+ "P2/32": {
+  "status": "service",
+  "group": "vergi",
+  "name": "Belediye kararına karşı bezwaar: süre, hoorplicht ve dossierinzage",
+  "parent": null,
+  "source": null
+ },
+ "P2/33": {
+  "status": "service",
+  "group": "vergi",
+  "name": "Belediye bezwaar dinleme oturumunda temsil ve hoorzitting",
+  "parent": null,
+  "source": null
+ },
+ "P2/34": {
+  "status": "service",
+  "group": "vergi",
+  "name": "BRP kişisel veri ve tarihsel adres kaydı için rectificatieverzoek",
+  "parent": null,
+  "source": null
+ },
+ "P2/35": {
+  "status": "service",
+  "group": "vergi",
+  "name": "BRP uittreksel, burgerlijke stand afschrift ve uluslararası kullanılacak belge seçimi",
+  "parent": null,
+  "source": null
+ },
+ "P2/36": {
+  "status": "service",
+  "group": "vergi",
+  "name": "BRP adresonderzoek: adresin fiilen kullanımı, zienswijze ve re’sen silme tehdidi",
+  "parent": null,
+  "source": null
+ },
+ "P2/37": {
+  "status": "service",
+  "group": "vergi",
+  "name": "BRP ikamet/yerleşim kaydı ret veya gecikmesi",
+  "parent": null,
+  "source": null
+ },
+ "P2/38": {
+  "status": "service",
+  "group": "vergi",
+  "name": "Belediye harç, idarî ceza ve masraf kararlarının tür ayrımı",
+  "parent": null,
+  "source": null
+ },
+ "P2/39": {
+  "status": "service",
+  "group": "vergi",
+  "name": "Belediye vergileri ve yerel harçlar için gerekçeli itiraz",
+  "parent": null,
+  "source": null
+ },
+ "P2/40": {
+  "status": "service",
+  "group": "vergi",
+  "name": "Gemeente/Waa­ter­schap karma tahakkuk: afvalstoffenheffing, WOZ/OZB ve su idaresi ayrıştırması",
+  "parent": null,
+  "source": null
+ },
+ "P2/41": {
+  "status": "service",
+  "group": "vergi",
+  "name": "WOZ değerleme itirazı ve referans taşınmaz analizi",
+  "parent": null,
+  "source": null
+ },
+ "P2/42": {
+  "status": "service",
+  "group": "vergi",
+  "name": "Belediye Woo kamusal bilgi ve şahsî dosyaya erişim talepleri",
+  "parent": null,
+  "source": null
+ },
+ "P2/43": {
+  "status": "service",
+  "group": "vergi",
+  "name": "Gemeente sosyal destek, Wmo, bijstand ve hizmet kararlarına bezwaar",
+  "parent": null,
+  "source": null
+ },
+ "P2/44": {
+  "status": "service",
+  "group": "vergi",
+  "name": "Belediye işlem gecikmesi ve cevap yükümlülüğü takibi",
+  "parent": null,
+  "source": null
+ },
+ "P2/45": {
+  "status": "service",
+  "group": "vergi",
+  "name": "Belediye şikâyet dosyası ve lokale/Nationale ombudsman sevki",
+  "parent": null,
+  "source": null
+ },
+ "P2/46": {
+  "status": "service",
+  "group": "vergi",
+  "name": "Belediye Burgerzaken randevu koordinasyonu, kimlik kontrolü ve belge tesliminin ispatı",
+  "parent": null,
+  "source": null
+ },
+ "P2/524": {
+  "status": "service",
+  "group": "sozlesme",
+  "name": "Kesinleşmiş idarî kararın herziening/intrekking talebi",
+  "parent": null,
+  "source": null
+ },
+ "P2/525": {
+  "status": "service",
+  "group": "sozlesme",
+  "name": "Niet tijdig beslissen: ingebrekestelling ve usulî takip",
+  "parent": null,
+  "source": null
+ },
+ "P2/526": {
+  "status": "service",
+  "group": "sozlesme",
+  "name": "İdarî uyuşmazlıkta yetkili kurumla uzlaşma ve düzeltme önerisi",
+  "parent": null,
+  "source": null
+ },
+ "P2/527": {
+  "status": "service",
+  "group": "sozlesme",
+  "name": "Belastingteruggave mutabakatı: aanslag, kas ödemesi, mahsup ve faiz yolları",
+  "parent": null,
+  "source": null
+ },
+ "P2/528": {
+  "status": "service",
+  "group": "sozlesme",
+  "name": "Küçük işletmede BTW beyannamesi: fatura, rubrik ve ödeme mutabakatı",
+  "parent": null,
+  "source": null
+ },
+ "P2/529": {
+  "status": "service",
+  "group": "sozlesme",
+  "name": "Hollanda–Türkiye veya diğer ülke bağlantılı aynı gelir üzerindeki çifte vergilendirme sorununu ilk düzeyde vergi türü, ikamet ve belge yönünden karşılaştırmak; karmaşık anlaşma yorumunu uzman incelemesine ayırmak",
+  "parent": null,
+  "source": null
+ },
+ "P2/530": {
+  "status": "service",
+  "group": "sozlesme",
+  "name": "Buitenlands belastingplichtige: C/M beyan, gelir kaynağı ve temsil yetkisi kontrolü",
+  "parent": null,
+  "source": null
+ },
+ "P2/540": {
+  "status": "service",
+  "group": "konut",
+  "name": "Komşular arası gürültü, sınır, geçit ve ortak alan anlaşmazlığı",
+  "parent": null,
+  "source": null
+ },
+ "P2/541": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "Araç kiralama, depozito ve hasar kesintisi",
+  "parent": null,
+  "source": null
+ },
+ "P2/542": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "Mevcut araç leasinginde ücret, kilometre, hasar ve fesih uyuşmazlığı",
+  "parent": null,
+  "source": null
+ },
+ "P2/543": {
+  "status": "service",
+  "group": "vergi",
+  "name": "MRB ek tahakkuk, ceza ve ödeme itirazı",
+  "parent": null,
+  "source": null
+ },
+ "P2/65": {
+  "status": "service",
+  "group": "vergi",
+  "name": "Aanslag-onderbouwing: hesap unsurları, ön ödemeler ve itiraz yolu denetimi",
+  "parent": null,
+  "source": null
+ },
+ "P2/66": {
+  "status": "service",
+  "group": "vergi",
+  "name": "Kesin gelir vergisi tahakkukuna karşı gerekçeli bezwaar ve vekâlet",
+  "parent": null,
+  "source": null
+ },
+ "P2/67": {
+  "status": "service",
+  "group": "vergi",
+  "name": "BTW ve vennootschapsbelasting için ayrı karar/ödeme itiraz kanallarının kontrolü",
+  "parent": null,
+  "source": null
+ },
+ "P2/68": {
+  "status": "service",
+  "group": "vergi",
+  "name": "Belastingboete, belastingrente ve invorderingsrente kararlarını ön ayrıştırma",
+  "parent": null,
+  "source": null
+ },
+ "P2/69": {
+  "status": "service",
+  "group": "vergi",
+  "name": "Yanlış gelir, ikamet veya aile durumu kaydını açıklayıcı belgelerle düzeltmeye hazırlamak",
+  "parent": null,
+  "source": null
+ },
+ "P2/70": {
+  "status": "service",
+  "group": "vergi",
+  "name": "Vergi dosyasındaki çalışma ve ikamet günlerini karşılaştırmak",
+  "parent": null,
+  "source": null
+ },
+ "P2/71": {
+  "status": "service",
+  "group": "vergi",
+  "name": "IB-aangifte belge toplama ve müvekkil onaylı hazırlık kontrolü",
+  "parent": null,
+  "source": null
+ },
+ "P2/72": {
+  "status": "service",
+  "group": "vergi",
+  "name": "Hollanda–Türkiye gelir ve ikamet kayıtlarının çift kaynaklı karşılaştırılması",
+  "parent": null,
+  "source": null
+ },
+ "P2/73": {
+  "status": "service",
+  "group": "vergi",
+  "name": "Belastingontvanger: uitstel van betaling ve betalingsregeling talebi",
+  "parent": null,
+  "source": null
+ },
+ "P2/74": {
+  "status": "service",
+  "group": "vergi",
+  "name": "Vergi tahakkuku hesap ayrıntısı, gerekçe ve ilgili dosya belgelerini isteme",
+  "parent": null,
+  "source": null
+ },
+ "P2/75": {
+  "status": "service",
+  "group": "vergi",
+  "name": "Huurtoeslag ve zorgtoeslag geri alma kararında hesap ve orantılılık denetimi",
+  "parent": null,
+  "source": null
+ },
+ "P2/76": {
+  "status": "service",
+  "group": "vergi",
+  "name": "Toeslagen beschikking bezwaar: avans, kesin hesap, iade borcu ve ceza ayrımı",
+  "parent": null,
+  "source": null
+ },
+ "P2/77": {
+  "status": "service",
+  "group": "vergi",
+  "name": "Belastingdienst ve Dienst Toeslagen idarî para cezalarının gerekçeli itiraz analizi",
+  "parent": null,
+  "source": null
+ },
+ "P2/78": {
+  "status": "service",
+  "group": "vergi",
+  "name": "Müşterinin izniyle DigiD Machtigen veya eHerkenning yetkilendirmesini doğru kurmaya yardımcı olmak",
+  "parent": null,
+  "source": null
+ },
+ "P2/79": {
+  "status": "service",
+  "group": "vergi",
+  "name": "Gelir/vergi düzeltmesi sonrası diğer ödenek kurumlarına bildirim kontrol listesi oluşturmak",
+  "parent": null,
+  "source": null
+ },
+ "P3/419": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye nüfus ve medeni hâl kayıtlarının Hollanda’ya sunulmak üzere temini",
+  "parent": null,
+  "source": null
+ },
+ "P3/420": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye adres, doğum, evlilik veya ölüm kaydı tutarsızlığında açıklayıcı belgeyi hazırlamak",
+  "parent": null,
+  "source": null
+ },
+ "P3/421": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye SGK prim/hizmet dökümünün alınmasına ilişkin başvuru dosyası düzenlemek",
+  "parent": null,
+  "source": null
+ },
+ "P3/422": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Yurtdışı borçlanma başvurusunun müşteri tarafından yapılacak işlem belgelerini hazırlamak",
+  "parent": null,
+  "source": null
+ },
+ "P3/423": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye–Hollanda hizmet/sigortalılık dönemlerinin SGK–SVB arasında eşleştirilmesi",
+  "parent": null,
+  "source": null
+ },
+ "P3/424": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye'deki emeklilik/aylık hesabı uyuşmazlığında yerel uzman için delil dosyası hazırlamak",
+  "parent": null,
+  "source": null
+ },
+ "P3/425": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye'deki emekli maaşı, kesinti veya ödeme gecikmesi sorununun kurum yazışmasını koordine etmek",
+  "parent": null,
+  "source": null
+ },
+ "P3/426": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye'de emlak vergisi, belediye harcı ve abonelik uyuşmazlığında evrak/bilgi koordinasyonu yapmak",
+  "parent": null,
+  "source": null
+ },
+ "P3/427": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye'deki taşınmazın kira, depozito, tahsilat ve bakım uyuşmazlığı için uzaktan belge yönetmek",
+  "parent": null,
+  "source": null
+ },
+ "P3/428": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye'deki kiracı veya ev sahibiyle gönüllü uzlaşma görüşmesi için tarafları bir araya getirmek",
+  "parent": null,
+  "source": null
+ },
+ "P3/429": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye’de taşınmaz satışı öncesi tapu, takyidat ve belediye kayıt dosyası",
+  "parent": null,
+  "source": null
+ },
+ "P3/430": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Taşınmaz satışında noter/tapu resmî işlem koordinasyonu",
+  "parent": null,
+  "source": null
+ },
+ "P3/431": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye’de ikinci el araç satışında noter devri ve Güvenli Ödeme koordinasyonu",
+  "parent": null,
+  "source": null
+ },
+ "P3/432": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Araç satışından sonra ayıp, trafik cezası ve vergi borcunun belge bazlı ayrıştırılması",
+  "parent": null,
+  "source": null
+ },
+ "P3/433": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye'deki bankaya havale, kredi, kart veya bloke uyuşmazlığında yazışma evrakı düzenlemek",
+  "parent": null,
+  "source": null
+ },
+ "P3/434": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye'deki telekom fatura, abonelik ve numara uyuşmazlığında şikâyet dosyası hazırlamak",
+  "parent": null,
+  "source": null
+ },
+ "P3/435": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye'deki su/elektrik/doğalgaz şirketi fatura ve sözleşme itirazı belgelerini koordine etmek",
+  "parent": null,
+  "source": null
+ },
+ "P3/436": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye'de tüketici satın alma, iade ve garanti uyuşmazlığında ilgili kurum ve avukat kanalını belirlemek",
+  "parent": null,
+  "source": null
+ },
+ "P3/437": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Mirasçılık belgesi ve tereke envanteri",
+  "parent": null,
+  "source": null
+ },
+ "P3/438": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye'deki vergi dairesinden bilgi/borç dökümü istemine ilişkin evrakı yerel uzmanla koordine etmek",
+  "parent": null,
+  "source": null
+ },
+ "P3/439": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Gümrük uyuşmazlığında geçici taşıt, ithalat ve para cezasının ayrıştırılması",
+  "parent": null,
+  "source": null
+ },
+ "P3/440": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye'deki mahkeme/ icra dosyasının mevcut durumunu yetkili Türk avukatı üzerinden takip ettirmek",
+  "parent": null,
+  "source": null
+ },
+ "P3/441": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye'de mahkeme, icra veya özel hukuk mütalaası için avukat seçimi ve dosya aktarımını koordine etmek",
+  "parent": null,
+  "source": null
+ },
+ "P3/442": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türk konsolosluğu randevu, noterlik, tercüme ve tasdik işlemleri",
+  "parent": null,
+  "source": null
+ },
+ "P3/443": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türk kamu kurumunun ret veya eksik belge yazısının Hollanda’daki müşteriye açıklanması",
+  "parent": null,
+  "source": null
+ },
+ "P3/444": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye’de ticari ortak, satıcı veya tedarikçi uyuşmazlığının yerel avukata dosyalanması",
+  "parent": null,
+  "source": null
+ },
+ "P3/445": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye bağlantılı ölüm tescili, Formül C ve sınır ötesi cenaze nakli koordinasyonu",
+  "parent": null,
+  "source": null
+ },
+ "P3/446": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye’de tamamlanan işlem için sonuç dosyası, delil teslimi ve kalem bazlı masraf hesabı",
+  "parent": null,
+  "source": null
+ },
+ "P3/447": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye’de yaşayan eski Hollanda çalışanının AOW dosyasını kurma",
+  "parent": null,
+  "source": null
+ },
+ "P3/448": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye’den SVB’ye yaşam, çalışma, adres, medeni hâl ve sigortalılık belgeleri iletimi",
+  "parent": null,
+  "source": null
+ },
+ "P3/449": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye’de yaşayan dul eşin SVB Anw dosyası",
+  "parent": null,
+  "source": null
+ },
+ "P3/450": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye’deki emeklinin Hollanda AOW aylığındaki kesinti veya hesap farkını dosyalama",
+  "parent": null,
+  "source": null
+ },
+ "P3/451": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye’den Hollanda meslekî emeklilik fonu veya sigortacıyla belge ve bilgi yazışması",
+  "parent": null,
+  "source": null
+ },
+ "P3/452": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye’de yaşayan eski çalışanın Hollanda işvereninden ücret ve kullanılmamış izin alacağı",
+  "parent": null,
+  "source": null
+ },
+ "P3/453": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Eski Hollanda işvereninden bordro ve sözleşme delillerini toplama",
+  "parent": null,
+  "source": null
+ },
+ "P3/454": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Yurt dışından Hollanda vergi ve ödenek kararlarına itiraz",
+  "parent": null,
+  "source": "Bezwaar_toeslagbesluit_buitenland_v27.md,Bezwaar_belastingaanslag_buitenland_v27.md"
+ },
+ "P3/455": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye ikametli müşterinin Hollanda bankası hesap/bloke/transfer dosyasında şikâyet",
+  "parent": null,
+  "source": null
+ },
+ "P3/456": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye’de ikamet eden alıcının Hollanda’dan aldığı ayıplı mal veya araç için satıcıya ihtar ve uzlaşma yazışması",
+  "parent": null,
+  "source": null
+ },
+ "P3/457": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye’den Hollanda kira depozitosu ve son hesap uyuşmazlığı",
+  "parent": null,
+  "source": null
+ },
+ "P3/458": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye'de yaşayan kişinin Hollanda RDW araç devir veya kayıt yanlışlığı için belge paketini düzenlemek",
+  "parent": null,
+  "source": null
+ },
+ "P3/459": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye’ye taşınan kişinin NL sağlık sigortası iptali ve prim hesabı",
+  "parent": null,
+  "source": null
+ },
+ "P3/460": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Sınır ötesi enerji ve telekom aboneliği feshi ve son fatura itirazı",
+  "parent": null,
+  "source": "Opzegging_betwisting_energie_contract_v27.md,Opzegging_betwisting_telecom_abonnement_v27.md"
+ },
+ "P3/461": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye’deki yakınların vefat sonrası SVB/SGK haklarını ayırması",
+  "parent": null,
+  "source": null
+ },
+ "P3/462": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye’den belediye BRP/RNI kaydının düzeltilmesini takip",
+  "parent": null,
+  "source": null
+ },
+ "P3/463": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye’de yaşayan malikin Hollanda kiracısıyla kira ve bakım müzakeresi",
+  "parent": null,
+  "source": null
+ },
+ "P3/464": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye ikametli kişinin Hollanda gümrük ek tahakkuku veya paket masrafına itiraz dosyası",
+  "parent": null,
+  "source": null
+ },
+ "P3/465": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye ikametli kişinin Hollanda telekom/banka/sigorta tüketici şikâyetini kurum bazında dosyalama",
+  "parent": null,
+  "source": null
+ },
+ "P3/466": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye'de yaşayan kişinin Hollanda'da kayıp, geçersiz veya fazla ödenen abonelik bedelinin iadesini talep eden yazıyı hazırlamak",
+  "parent": null,
+  "source": null
+ },
+ "P3/467": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye ikametli müvekkil adına Hollanda’da günlük uyuşmazlıkta temsil yetkisini inceleme",
+  "parent": null,
+  "source": null
+ },
+ "P3/468": {
+  "status": "service",
+  "group": "sinir",
+  "name": "İdarî bezwaar için sınırlı vekâlet ve belge koordinasyonu",
+  "parent": null,
+  "source": null
+ },
+ "P3/469": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye'deki müşteri için Hollanda'da yüz yüze kurum randevusu ve iletişim desteği organize etmek",
+  "parent": null,
+  "source": null
+ },
+ "P3/47": {
+  "status": "service",
+  "group": "oturum",
+  "name": "Oturum kartındaki çalışma ve serbest meslek şerhinin açıklanması ve gerekirse düzeltilmesi",
+  "parent": null,
+  "source": null
+ },
+ "P3/470": {
+  "status": "internal",
+  "group": "sinir",
+  "name": "Dosya sonunda Hollanda kurumu cevabını Türkçe açıklama notu ve teslim evrakıyla müşteriye sunmak",
+  "parent": null,
+  "source": null
+ },
+ "P3/471": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye'deki eski Almanya çalışanı için Deutsche Rentenversicherung emeklilik evraklarını toplamak",
+  "parent": null,
+  "source": null
+ },
+ "P3/472": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye'deki eski Belçika çalışanının emeklilik başvuru belgelerini koordine etmek",
+  "parent": null,
+  "source": null
+ },
+ "P3/473": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Almanya/Belçika sosyal sigorta geçmişinin Türkiye SGK kaydıyla karşılaştırma dosyasını hazırlamak",
+  "parent": null,
+  "source": null
+ },
+ "P3/474": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Almanya / Belçika eski işveren ücret ve izin alacakları",
+  "parent": null,
+  "source": null
+ },
+ "P3/475": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Almanya/Belçika'da geçmiş çalışmaya ilişkin iş sözleşmesi ve hizmet belgelerini istemek",
+  "parent": null,
+  "source": null
+ },
+ "P3/476": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye'de yaşayan kişinin Almanya/Belçika konut kira depozitosu ve son fatura sorununu dosyalamak",
+  "parent": null,
+  "source": null
+ },
+ "P3/477": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Almanya/Belçika banka veya ödeme kuruluşunun tüketici şikâyet kanalını tespit etmek",
+  "parent": null,
+  "source": null
+ },
+ "P3/478": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Almanya/Belçika'daki araç satıcısıyla anlaşmazlık için fatura, teslim ve garanti belgelerini düzenlemek",
+  "parent": null,
+  "source": null
+ },
+ "P3/479": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Almanya/Belçika sağlık sigortası prim veya hizmet yazışmasına idarî destek sağlamak",
+  "parent": null,
+  "source": null
+ },
+ "P3/48": {
+  "status": "service",
+  "group": "oturum",
+  "name": "Düzenli süreli oturum uzatması: uygunluk, evrak ve başvuru takvimi",
+  "parent": null,
+  "source": null
+ },
+ "P3/480": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Almanya/Belçika sigorta şirketiyle hasar/ödeme uyuşmazlığının belge takibini koordine etmek",
+  "parent": null,
+  "source": null
+ },
+ "P3/481": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Almanya/Belçika’da ölüm sonrası sosyal yardım, cenaze sigortası veya emeklilik hakları için evrak hazırlamak",
+  "parent": null,
+  "source": null
+ },
+ "P3/482": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Almanya/Belçika resmî kurumlarından belge, cevap veya işlem durumu talebine lojistik destek vermek",
+  "parent": null,
+  "source": null
+ },
+ "P3/483": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Ülkelerin yerel hukukî yorum ve itiraz temsili gerektiren işlerini ilgili yetkili uzmanla yürütmek",
+  "parent": null,
+  "source": null
+ },
+ "P3/484": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye–Almanya/Belçika dosyasında tercüme, apostil ve yazılı sonuç koordinasyonu sağlamak",
+  "parent": null,
+  "source": null
+ },
+ "P3/485": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Almanya ve Belçika geçmiş çalışma/sigorta dönemlerinin dökümünü isteme",
+  "parent": null,
+  "source": null
+ },
+ "P3/486": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Sınır çalışanında yetkili sosyal güvenlik ülkesinin tespiti ön dosyası",
+  "parent": null,
+  "source": null
+ },
+ "P3/487": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Almanya/Belçika eski işvereninden çalışma belgesi ve ücret dökümü talebini düzenlemek",
+  "parent": null,
+  "source": null
+ },
+ "P3/488": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Komşu ülkedeki kira depozito, araç veya sigorta uyuşmazlığının evrakını hazırlamak",
+  "parent": null,
+  "source": null
+ },
+ "P3/489": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Alman/Belçika satıcıdan ayıplı ürün iadesi ve kanunî garanti",
+  "parent": null,
+  "source": null
+ },
+ "P3/49": {
+  "status": "component",
+  "group": "oturum",
+  "name": "Aile birleşiminde ilişki beyanı ve destekleyici belgeler",
+  "parent": "P3/50",
+  "source": "Relatieverklaring_En_Bijlagenindex_Gezinshereniging_v24.md"
+ },
+ "P3/490": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Sınır ötesi yolcu taşımacılığı gecikme veya hizmet kusuru talebini belgelemek",
+  "parent": null,
+  "source": null
+ },
+ "P3/491": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Ülkeler arası emeklilik, işsizlik veya sağlık sigortası evraklarını karşılaştırmak",
+  "parent": null,
+  "source": null
+ },
+ "P3/492": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Hollanda–Almanya/Belçika bankalar arası havale ve ödeme gecikmesinde şikâyet belgelerini hazırlamak",
+  "parent": null,
+  "source": null
+ },
+ "P3/493": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Almanya/Belçika makamına uygun dilde başvuru dosyası",
+  "parent": null,
+  "source": null
+ },
+ "P3/494": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Almanya RDG ve Belçika hukukî temsil sınırı",
+  "parent": null,
+  "source": null
+ },
+ "P3/495": {
+  "status": "internal",
+  "group": "sinir",
+  "name": "Yerel yetkili hukukçuya güvenli dosya sevki ve devri",
+  "parent": null,
+  "source": null
+ },
+ "P3/50": {
+  "status": "service",
+  "group": "oturum",
+  "name": "Hollanda TEV ve MVV başvurusu için dosya hazırlığı",
+  "parent": null,
+  "source": "TEV_MVV_Planning_En_Begeleidbrief_v24.md"
+ },
+ "P3/51": {
+  "status": "service",
+  "group": "oturum",
+  "name": "Vize kararının gerekçesini ve dosya örneğini isteme",
+  "parent": null,
+  "source": "Verzoek_Motivering_En_Visumdossier_v23.md"
+ },
+ "P3/52": {
+  "status": "service",
+  "group": "oturum",
+  "name": "Schengen vizesi reddine itiraz",
+  "parent": null,
+  "source": "Visum_Bezwaarschrift_v23.md"
+ },
+ "P3/53": {
+  "status": "service",
+  "group": "oturum",
+  "name": "Kısmen olumlu göç kararının olumsuz bölümüne itiraz",
+  "parent": null,
+  "source": "Gedeeltelijk_Gunstig_Besluit_Bezwaar_v23.md"
+ },
+ "P3/531": {
+  "status": "service",
+  "group": "oturum",
+  "name": "Hollanda’da ilk düzenli oturum başvurusu",
+  "parent": null,
+  "source": "Begeleidbrief_Eerste_Reguliere_Aanvraag_v24.md"
+ },
+ "P3/532": {
+  "status": "service",
+  "group": "sozlesme",
+  "name": "AB vatandaşının üçüncü ülke vatandaşı aile üyesi: AB hukukuna göre ikamet değerlendirmesi",
+  "parent": null,
+  "source": null
+ },
+ "P3/533": {
+  "status": "service",
+  "group": "oturum",
+  "name": "Öğrenci veya araştırmacı oturumunda sponsor ve kabul belgeleri",
+  "parent": null,
+  "source": "Onderzoek_gastovereenkomst_stukkenbegeleiding_v27.md,Sponsorstudie_stukkencontrole_v27.md"
+ },
+ "P3/534": {
+  "status": "service",
+  "group": "oturum",
+  "name": "Oturum izninde iş kaybı ve işveren değişikliği bildirimi",
+  "parent": null,
+  "source": "Werkverlies_en_werkgeverswijziging_gegevensbrief_v27.md"
+ },
+ "P3/535": {
+  "status": "service",
+  "group": "oturum",
+  "name": "Tanınmış sponsor değişikliğinin IND’ye bildirilmesi",
+  "parent": null,
+  "source": "Erkend_Referent_Wijziging_7088_Begeleidbrief_v23.md"
+ },
+ "P3/54": {
+  "status": "service",
+  "group": "oturum",
+  "name": "Oturum başlangıç tarihine veya çalışma kaydına itiraz",
+  "parent": null,
+  "source": "Bezwaar_Ingangsdatum_Arbeidsmarktaantekening_v23.md"
+ },
+ "P3/549": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Avrupa’da yaşayan kişinin Türkiye’deki eski işvereninden doğan ücret, izin ve çalışma belgesi ihtilafında evrakları derlemek; Türkiye hukukuna göre talep ve dava aşamasını yerel yetkili avukatla yürütmek",
+  "parent": null,
+  "source": null
+ },
+ "P3/55": {
+  "status": "service",
+  "group": "oturum",
+  "name": "Oturum kartının kaybı, çalınması, hasarı, hatalı verisi veya belgenin süresinin yenilenmesi",
+  "parent": null,
+  "source": null
+ },
+ "P3/550": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye banka hesabı kapatma, bloke ve şikâyet",
+  "parent": null,
+  "source": null
+ },
+ "P3/551": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Eski Hollanda sakininin hastane faturası ve tahsilat ihtilafının koordinasyonu",
+  "parent": null,
+  "source": null
+ },
+ "P3/552": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye’de yaşayan müşterinin Almanya veya Belçika vergi makamıyla belge, vergi kararı ve başvuru yazışmalarını lojistik/idarî yönden koordine etmek; ülke hukukuna özgü vergi mütalaasını yetkili uzmana bırakmak",
+  "parent": null,
+  "source": null
+ },
+ "P3/553": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye’de yaşayan kişinin Almanya veya Belçika’daki eski ikamet, nüfus, adres ve medeni hâl kayıtlarına ilişkin belge temini ve idarî düzeltme iletişimini koordine etmek",
+  "parent": null,
+  "source": null
+ },
+ "P3/554": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye’den ilk Hollanda Schengen vizesi / MVV / oturum başvurusunda ülke, merci ve randevu koordinasyonu",
+  "parent": null,
+  "source": null
+ },
+ "P3/56": {
+  "status": "component",
+  "group": "oturum",
+  "name": "Oturum geçmişinin belgelenmesi",
+  "parent": "P3/531",
+  "source": "Begeleidbrief_Verblijfshistorie_6009_v24.md"
+ },
+ "P3/57": {
+  "status": "service",
+  "group": "oturum",
+  "name": "Naturalisatie ile optie: vatandaşlık için idarî belge hazırlığı",
+  "parent": null,
+  "source": null
+ },
+ "P3/58": {
+  "status": "component",
+  "group": "oturum",
+  "name": "Oturum başvurusunda eksik belge tamamlama ve ek süre talebi",
+  "parent": "P3/531",
+  "source": "Aanvulling_Herstelverzuim_En_Verlengingsverzoek_v24.md"
+ },
+ "P3/59": {
+  "status": "service",
+  "group": "oturum",
+  "name": "IND karar süreleri, ingebrekestelling ve niet-tijdig-beslissen takibi",
+  "parent": null,
+  "source": null
+ },
+ "P3/60": {
+  "status": "service",
+  "group": "oturum",
+  "name": "Kimlik, aile ve medeni hâl belgeleri için kaynak/tercüme/legalizasyon zinciri",
+  "parent": null,
+  "source": null
+ },
+ "P3/61": {
+  "status": "service",
+  "group": "oturum",
+  "name": "İşveren-çalışan oturum/çalışma izni belge koordinasyonu",
+  "parent": null,
+  "source": null
+ },
+ "P3/62": {
+  "status": "service",
+  "group": "oturum",
+  "name": "İkamet kararı, iş sözleşmesi ve sponsor bildirimlerindeki tutarsızlıkların giderilmesi",
+  "parent": null,
+  "source": null
+ },
+ "P3/63": {
+  "status": "service",
+  "group": "oturum",
+  "name": "Sınır ötesi aile oturumu: ulusal aile, AB serbest dolaşım ve asiel-nareis ayrımı",
+  "parent": null,
+  "source": null
+ },
+ "P3/64": {
+  "status": "component",
+  "group": "oturum",
+  "name": "Acil göç dosyasını yetkili avukata yönlendirme",
+  "parent": "P3/531",
+  "source": "Spoedverwijzing_vreemdelingenadvocaat_v27.md"
+ },
+ "P4/140": {
+  "status": "service",
+  "group": "ticaret",
+  "name": "KOBİ’ler için satış ve hizmet sözleşmeleri",
+  "parent": null,
+  "source": "Dienstverleningsovereenkomst_MKB_NL_v56.md,Koopovereenkomst_MKB_NL_v56.md"
+ },
+ "P4/141": {
+  "status": "service",
+  "group": "ticaret",
+  "name": "Şirketin tedarikçi, taşeron ve kira sözleşmelerini incelemek",
+  "parent": null,
+  "source": null
+ },
+ "P4/142": {
+  "status": "service",
+  "group": "ticaret",
+  "name": "Ticari faturaya gerekçeli itiraz ve hesap mutabakatı",
+  "parent": null,
+  "source": "Betwisting_Handelsfactuur_NL_v56.md,Factuur_Reconciliatie_Protocol_NL_v56.md"
+ },
+ "P4/143": {
+  "status": "service",
+  "group": "ticaret",
+  "name": "Ticari borç için uzlaşma ve taksit teklifi",
+  "parent": null,
+  "source": "Minnelijk_Betalingsvoorstel_Zakelijk_NL_v55.md,Voorwaardelijke_VSO_Termijnen_NL_v55.md"
+ },
+ "P4/144": {
+  "status": "service",
+  "group": "ticaret",
+  "name": "Bayi, acente veya komisyon sözleşmesinin hukukî maddelerini açıklamak",
+  "parent": null,
+  "source": null
+ },
+ "P4/145": {
+  "status": "service",
+  "group": "ticaret",
+  "name": "Müşteri şikâyetine işletme adına gerekçeli yanıt",
+  "parent": null,
+  "source": "Gemotiveerd_Antwoord_Klantklacht_NL_v55.md,Klachtenonderzoek_En_Beslisregister_NL_v55.md"
+ },
+ "P4/146": {
+  "status": "service",
+  "group": "ticaret",
+  "name": "Mevcut ortaklar arasında görev, ödeme, yetki ve karar tutanağı",
+  "parent": null,
+  "source": null
+ },
+ "P4/147": {
+  "status": "service",
+  "group": "ticaret",
+  "name": "İşletmenin belediye ve KVK kayıtları için evrak hazırlamak",
+  "parent": null,
+  "source": null
+ },
+ "P4/148": {
+  "status": "service",
+  "group": "ticaret",
+  "name": "KVK işletme bilgisi değişikliğine yönelik doldurma ve belge desteği",
+  "parent": null,
+  "source": null
+ },
+ "P4/149": {
+  "status": "service",
+  "group": "ticaret",
+  "name": "İşletmenin izin veya ücret kararına karşı idarî başvuru dosyası hazırlamak",
+  "parent": null,
+  "source": null
+ },
+ "P4/150": {
+  "status": "service",
+  "group": "ticaret",
+  "name": "Günlük AVG/GDPR hak talebi ve gizlilik şikâyetinin veri sorumlusu adına yönetimi",
+  "parent": null,
+  "source": null
+ },
+ "P4/151": {
+  "status": "service",
+  "group": "ticaret",
+  "name": "Ayıplı hizmetin giderilmesi için ihtar ve uzlaşma",
+  "parent": null,
+  "source": "Ingebrekestelling_Herstel_Dienst_NL_v55.md,VSO_Gebrekkige_Dienst_Beperkt_NL_v55.md"
+ },
+ "P4/152": {
+  "status": "service",
+  "group": "ticaret",
+  "name": "Temerrüt ihtarına itiraz ve ödeme kayıtlarının incelenmesi",
+  "parent": null,
+  "source": "Betwisting_van_ingebrekestelling_en_verzoek_om_specificatie_NL_v58.md,Bewijs_en_betalingenoverzicht_zonder_schulderkenning_NL_v58.md"
+ },
+ "P4/153": {
+  "status": "service",
+  "group": "ticaret",
+  "name": "Uluslararası ticari uyuşmazlıkta yetkili mahkemenin değerlendirilmesi",
+  "parent": null,
+  "source": "Internationale_Bevoegdheid_Informatieverzoek_NL_v56.md,Internationale_Forum_En_Advocaat_Overdracht_NL_v56.md"
+ },
+ "P4/154": {
+  "status": "component",
+  "group": "ticaret",
+  "name": "Ticari dosyanın acil değerlendirme için devri",
+  "parent": "P4/153",
+  "source": "Dossieroverdracht_en_uitdrukkelijke_gegevensdeling_NL_v58.md,Verzoek_om_spoedbeoordeling_en_dossierovername_door_advocaat_NL_v58.md"
+ },
+ "P4/198": {
+  "status": "service",
+  "group": "banka",
+  "name": "Banka hesabının reddi, sınırlandırılması veya kapatılması şikâyet dosyası",
+  "parent": null,
+  "source": null
+ },
+ "P4/199": {
+  "status": "service",
+  "group": "banka",
+  "name": "Bloke edilen veya geciken havalenin açıklanmasını ve belgelendirilmesini talep etmek",
+  "parent": null,
+  "source": null
+ },
+ "P4/200": {
+  "status": "service",
+  "group": "banka",
+  "name": "Hatalı transfer / mükerrer ödeme: iade ve düzeltme yazışması",
+  "parent": null,
+  "source": null
+ },
+ "P4/201": {
+  "status": "service",
+  "group": "banka",
+  "name": "Kredi sözleşmesinde faiz, ek masraf ve bildirim maddelerinin belgeye dayalı denetimi",
+  "parent": null,
+  "source": null
+ },
+ "P4/202": {
+  "status": "service",
+  "group": "banka",
+  "name": "Banka ücret ve komisyonlarına itiraz, belge ve kısmi iade dosyası",
+  "parent": null,
+  "source": null
+ },
+ "P4/203": {
+  "status": "service",
+  "group": "banka",
+  "name": "Kredi geri ödeme güçlüğünde müşteri hazırlığı, gönüllü teklif ve ruhsat sınırı",
+  "parent": null,
+  "source": null
+ },
+ "P4/204": {
+  "status": "service",
+  "group": "banka",
+  "name": "Kredi başvurusu reddi: banka dosyası ve gerekçe/veri erişim talebi",
+  "parent": null,
+  "source": null
+ },
+ "P4/205": {
+  "status": "service",
+  "group": "banka",
+  "name": "Hollanda BKR kredi kaydına erişim ve düzeltme talebi",
+  "parent": null,
+  "source": "BKR_AVG_Verzoek_Stichting_BKR_NL_v44.md,BKR_Correctieverzoek_Kredietverstrekker_NL_v44.md"
+ },
+ "P4/206": {
+  "status": "service",
+  "group": "banka",
+  "name": "Yetkisiz kart / internet bankacılığı işlemi: güvenlik ve iade şikâyeti",
+  "parent": null,
+  "source": null
+ },
+ "P4/207": {
+  "status": "service",
+  "group": "banka",
+  "name": "Dolandırıcılık sonrası banka şikâyeti: kanıt teslim dosyası",
+  "parent": null,
+  "source": null
+ },
+ "P4/208": {
+  "status": "service",
+  "group": "banka",
+  "name": "Financiële dienstverlener: interne klacht en Kifid-ontvankelijkheid dossier",
+  "parent": null,
+  "source": null
+ },
+ "P4/209": {
+  "status": "service",
+  "group": "banka",
+  "name": "Kifid finansal şikâyet dosyasında yetki ve süre kabul kontrolü",
+  "parent": null,
+  "source": null
+ },
+ "P4/210": {
+  "status": "service",
+  "group": "banka",
+  "name": "Taksitli satış, BNPL veya tüketici kredisi ücretlerinin denetimi",
+  "parent": null,
+  "source": null
+ },
+ "P4/211": {
+  "status": "service",
+  "group": "banka",
+  "name": "İpotek ödeme ve gecikme bildirimlerinin hukukî yazışma kısmını değerlendirmek",
+  "parent": null,
+  "source": null
+ },
+ "P4/212": {
+  "status": "service",
+  "group": "banka",
+  "name": "Finansal ürün satışı, kredi veya yatırım tavsiyesi ve aracılığına girmeden hak arama desteği vermek",
+  "parent": null,
+  "source": null
+ },
+ "P4/253": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "Sefer iptalinde ücret iadesi veya alternatif ulaşım talebi",
+  "parent": null,
+  "source": "Keuze_terugbetaling_of_alternatief_vervoer_bij_annulering_NL_v58.md,Keuzeverklaring_terugbetaling_of_omboeking_NL_v58.md"
+ },
+ "P4/254": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "Uçuş gecikmesi nedeniyle tazminat talebi",
+  "parent": null,
+  "source": "Claim_wegens_aankomstvertraging_vlucht_nummer_NL_v58.md,Verzoek_vluchtgegevens_en_oorzaak_vertraging_NL_v58.md"
+ },
+ "P4/255": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "Geciken veya hasarlı bagaj için zarar talebi",
+  "parent": null,
+  "source": "Aanvulling_PIR_en_bagageschadeoverzicht_NL_v58.md,Schadeclaim_wegens_vertraagde_of_beschadigde_bagage_NL_v58.md"
+ },
+ "P4/256": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "İptal edilen otobüs yolculuğunda ücret iadesi",
+  "parent": null,
+  "source": "Verzoek_afstand_dienst_en_annuleringsoorzaak_NL_v58.md,Verzoek_om_terugbetaling_wegens_geannuleerde_busreis_NL_v58.md"
+ },
+ "P4/257": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "Paket tur sözleşmesine aykırılık ve giderim talebi",
+  "parent": null,
+  "source": "Klacht_over_gebrekkige_uitvoering_pakketreis_NL_v58.md,Verzoek_over_pakketreisafspraken_en_herstelmaatregelen_NL_v58.md"
+ },
+ "P4/258": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "Otel rezervasyonu iptalinde ücret iadesi uyuşmazlığı",
+  "parent": null,
+  "source": "Bewijsverzoek_boekingsvoorwaarden_en_annuleringstijd_NL_v58.md,Verzoek_om_restitutie_wegens_betwiste_hotelannulering_NL_v58.md"
+ },
+ "P4/259": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "Kayıp veya hasarlı gönderi nedeniyle tazminat talebi",
+  "parent": null,
+  "source": "Aansprakelijkstelling_wegens_zoekgeraakte_of_beschadigde_zending_NL_v58.md,Verzoek_transportlog_en_schaderapport_NL_v58.md"
+ },
+ "P4/260": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "Teslim edilmeyen gönderi için teslim veya iade talebi",
+  "parent": null,
+  "source": "Betwisting_bezorgbevestiging_en_verzoek_om_levering_of_restitutie_NL_v58.md,Verzoek_bewijs_daadwerkelijke_aflevering_NL_v58.md"
+ },
+ "P4/261": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "Ulaşımda ek ücretlere itiraz ve tarife dökümü talebi",
+  "parent": null,
+  "source": "Betalings_en_toestemmingsspecificatie_verzoek_NL_v58.md,Bezwaar_tegen_toeslagen_en_verzoek_om_tariefspecificatie_NL_v58.md"
+ },
+ "P4/262": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "Seyahat sigortasında hasar ve teminat talebi",
+  "parent": null,
+  "source": "Schademelding_en_verzoek_om_dekking_reisschade_NL_v58.md,Verzoek_polisvoorwaarden_en_interne_klachtprocedure_NL_v58.md"
+ },
+ "P4/263": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "Ulaşım şikâyetinde gerekçeli son yanıt ve başvuru yolları",
+  "parent": null,
+  "source": "Formele_klacht_en_verzoek_om_definitief_standpunt_NL_v58.md,Verzoek_klachtenreglement_en_bevoegdheid_externe_instantie_NL_v58.md"
+ },
+ "P4/264": {
+  "status": "service",
+  "group": "ulasim",
+  "name": "Ulaşım uyuşmazlığında haklar saklı tutularak uzlaşma",
+  "parent": null,
+  "source": "Voorstel_tot_beperkte_minnelijke_regeling_reisgeschil_NL_v58.md,Voorwaardelijke_regeling_en_rechtenvoorbehoud_NL_v58.md"
+ },
+ "P4/277": {
+  "status": "service",
+  "group": "tuketici",
+  "name": "Ayıplı veya eksik teslim edilen ürün için yasal talep yazısı hazırlamak",
+  "parent": null,
+  "source": null
+ },
+ "P4/278": {
+  "status": "service",
+  "group": "tuketici",
+  "name": "Mesafeli satışta cayma bildirimi, mal iadesi ve geri ödeme",
+  "parent": null,
+  "source": null
+ },
+ "P4/279": {
+  "status": "service",
+  "group": "tuketici",
+  "name": "Yanlış teslim edilen ürün ve hatalı fatura",
+  "parent": null,
+  "source": null
+ },
+ "P4/280": {
+  "status": "service",
+  "group": "tuketici",
+  "name": "Satıcının garanti şartı ve bedelsiz onarım yükümlülüğü",
+  "parent": null,
+  "source": null
+ },
+ "P4/281": {
+  "status": "service",
+  "group": "tuketici",
+  "name": "Taksitli alınan ayıplı üründe satıcı-kredi ilişkisi ve haklar",
+  "parent": null,
+  "source": null
+ },
+ "P4/282": {
+  "status": "service",
+  "group": "tuketici",
+  "name": "Online pazar yerinde satıcı/platform sorumluluğu ve bilgi talebi",
+  "parent": null,
+  "source": null
+ },
+ "P4/283": {
+  "status": "service",
+  "group": "tuketici",
+  "name": "Kredi kartı işlemine itiraz: chargeback ile yetkisiz işlemin ayrı usulleri",
+  "parent": null,
+  "source": null
+ },
+ "P4/284": {
+  "status": "service",
+  "group": "tuketici",
+  "name": "Yanıltıcı reklam ve sözleşmeye aykırı hizmet için doğru kuruma şikâyet",
+  "parent": null,
+  "source": null
+ },
+ "P4/285": {
+  "status": "service",
+  "group": "tuketici",
+  "name": "Opzegging sportschool, cursus en dienstenabonnementen",
+  "parent": null,
+  "source": null
+ },
+ "P4/286": {
+  "status": "service",
+  "group": "tuketici",
+  "name": "Tamirci, tadilatçı veya taşınma firmasının sözleşmeye aykırı hizmetini dosyalamak",
+  "parent": null,
+  "source": null
+ },
+ "P4/287": {
+  "status": "service",
+  "group": "tuketici",
+  "name": "Teslim, servis ve garanti kayıtlarından tüketici delil dosyası oluşturmak",
+  "parent": null,
+  "source": null
+ },
+ "P4/288": {
+  "status": "service",
+  "group": "tuketici",
+  "name": "İç şikâyet ve yetkili sektörel tüketici uyuşmazlık komisyonu",
+  "parent": null,
+  "source": null
+ },
+ "P4/289": {
+  "status": "service",
+  "group": "tuketici",
+  "name": "Ayıplı tüketici satışında onarım, değiştirme ve bedel uzlaşması",
+  "parent": null,
+  "source": null
+ },
+ "P4/290": {
+  "status": "service",
+  "group": "tuketici",
+  "name": "Particuliere tweedehands koop: gebrek, prijs en bewijs",
+  "parent": null,
+  "source": null
+ },
+ "P4/291": {
+  "status": "service",
+  "group": "tuketici",
+  "name": "Haksız veya sahte fatura ve tahsilat baskısına itiraz",
+  "parent": null,
+  "source": null
+ },
+ "P4/292": {
+  "status": "service",
+  "group": "borc",
+  "name": "Alacağın dayanağı ve teslim belgelerinin istenmesi",
+  "parent": null,
+  "source": "Mutatie_en_Levering_Bevestiging_NL_v31.md,Verzoek_Bewijsstukken_Vordering_NL_v31.md"
+ },
+ "P4/293": {
+  "status": "service",
+  "group": "borc",
+  "name": "Ödeme mahsubu ve takas beyanı uyuşmazlığı",
+  "parent": null,
+  "source": "Betalingsspecificatie_Toerekening_NL_v31.md,Voorwaardelijke_Verrekeningsverklaring_NL_v31.md"
+ },
+ "P4/294": {
+  "status": "component",
+  "group": "borc",
+  "name": "Alacak bakiyesi ve hesap çizelgesinin kontrolü",
+  "parent": "P4/292",
+  "source": "Rekenoverzicht_Verificatie_NL_v33.md,Rekenstaat_Chronologie_v33.xlsx,Saldo_Tijdlijn_Markering_NL_v33.md"
+ },
+ "P4/295": {
+  "status": "service",
+  "group": "borc",
+  "name": "Alacaklı için ödeme talebi ve tüketiciye ihtar",
+  "parent": null,
+  "source": "Betalingsverzoek_Schuldeiser_NL_v33.md,Veertiendagenbrief_Consument_NL_v33.md"
+ },
+ "P4/296": {
+  "status": "service",
+  "group": "borc",
+  "name": "Gönüllü borç yapılandırması ve ödeme planı",
+  "parent": null,
+  "source": "Afsprakenblad_Vrijwillig_Schuldoverleg_NL_v33.md,Voorstel_Vrijwillige_Betalingsregeling_NL_v33.md"
+ },
+ "P4/297": {
+  "status": "service",
+  "group": "borc",
+  "name": "Alacağın bir kısmında mutabakat sağlanmasına ilişkin anlaşma taslağı hazırlamak",
+  "parent": null,
+  "source": null
+ },
+ "P4/298": {
+  "status": "service",
+  "group": "borc",
+  "name": "Borçlu taraf için haksız faiz, masraf veya tahsilat ücretine itiraz yazısı hazırlamak",
+  "parent": null,
+  "source": null
+ },
+ "P4/299": {
+  "status": "service",
+  "group": "borc",
+  "name": "Eski veya yanlış borç kaydının düzeltilmesi ve silinmesi talebini düzenlemek",
+  "parent": null,
+  "source": null
+ },
+ "P4/300": {
+  "status": "service",
+  "group": "borc",
+  "name": "Haksız üçüncü kişi tahsilatına yönelik Wki uyum kontrolü ve şikâyet dosyası hazırlamak",
+  "parent": null,
+  "source": null
+ },
+ "P4/301": {
+  "status": "service",
+  "group": "borc",
+  "name": "Ödeme planı, taksit tarihi ve borcun kapanma belgesine ilişkin sözleşme taslağı hazırlamak",
+  "parent": null,
+  "source": null
+ },
+ "P4/302": {
+  "status": "service",
+  "group": "borc",
+  "name": "İcra edilebilir karar örneği ve takip durumunun sorgulanması",
+  "parent": null,
+  "source": "Verzoek_Grosse_en_Executiestatus_NL_v31.md,Voorcontrole_Deurwaarder_NL_v31.md"
+ },
+ "P4/303": {
+  "status": "service",
+  "group": "borc",
+  "name": "Haciz ve ilamlı icra gerektiren dosyanın gerechtsdeurwaarder için evrakını hazırlamak",
+  "parent": null,
+  "source": null
+ },
+ "P4/304": {
+  "status": "service",
+  "group": "borc",
+  "name": "İcra görevlisinin masraf dökümü ve ödeme bildirimini açıklamak",
+  "parent": null,
+  "source": null
+ },
+ "P4/305": {
+  "status": "service",
+  "group": "borc",
+  "name": "Borcun kapandığına dair yazılı ibra ve mutabakat metni hazırlamak",
+  "parent": null,
+  "source": null
+ },
+ "P4/306": {
+  "status": "service",
+  "group": "borc",
+  "name": "Wki kapsamındaki bağımsız üçüncü kişi tahsilatını üstlenmeme ve güvenli sevk",
+  "parent": null,
+  "source": null
+ },
+ "P4/307": {
+  "status": "service",
+  "group": "borc",
+  "name": "Türkiye'deki cebrî icra dosyası için evrak envanterini çıkarmak ve yetkili Türk avukatını yönlendirmek",
+  "parent": null,
+  "source": null
+ },
+ "P4/308": {
+  "status": "component",
+  "group": "uyusmazlik",
+  "name": "Müşteri görüşmesi öncesi hedef, kabul eşiği ve delil riski planı",
+  "parent": "P4/311",
+  "source": null
+ },
+ "P4/309": {
+  "status": "component",
+  "group": "uyusmazlik",
+  "name": "Taraf iddiaları, inkârları ve delilleri için karşılaştırmalı tablo",
+  "parent": "P4/311",
+  "source": null
+ },
+ "P4/310": {
+  "status": "component",
+  "group": "uyusmazlik",
+  "name": "Uzlaşma teklifinden önce yetki, çıkar çatışması ve karşı tarafa doğru sıfat bildirimi",
+  "parent": "P4/311",
+  "source": null
+ },
+ "P4/311": {
+  "status": "service",
+  "group": "uyusmazlik",
+  "name": "Tek tarafın danışmanı sıfatıyla uzlaşma müzakeresi ve sınırlı temsil",
+  "parent": null,
+  "source": null
+ },
+ "P4/312": {
+  "status": "service",
+  "group": "uyusmazlik",
+  "name": "Tarafların ortak talebiyle görüşme kolaylaştırma",
+  "parent": null,
+  "source": null
+ },
+ "P4/313": {
+  "status": "service",
+  "group": "uyusmazlik",
+  "name": "Kira depozitosu iade ve mahsup uyuşmazlığında şartlı sulh",
+  "parent": null,
+  "source": null
+ },
+ "P4/314": {
+  "status": "service",
+  "group": "uyusmazlik",
+  "name": "İş sözleşmesini anlaşmayla sona erdirme veya fesihsiz ücret ödeme planı",
+  "parent": null,
+  "source": null
+ },
+ "P4/315": {
+  "status": "service",
+  "group": "uyusmazlik",
+  "name": "satıcı bedel indirimi, iade ve tüketici hakkı ayrımı",
+  "parent": null,
+  "source": null
+ },
+ "P4/316": {
+  "status": "service",
+  "group": "uyusmazlik",
+  "name": "Komşuluk veya ticari ortaklık iletişim ve uzlaşı protokolü",
+  "parent": null,
+  "source": null
+ },
+ "P4/317": {
+  "status": "service",
+  "group": "uyusmazlik",
+  "name": "Banka/sigorta iç şikâyet sürecinde çözüm görüşmesi ve tutanak",
+  "parent": null,
+  "source": null
+ },
+ "P4/318": {
+  "status": "service",
+  "group": "uyusmazlik",
+  "name": "Ödenen borç için yazılı mutabakat",
+  "parent": null,
+  "source": null
+ },
+ "P4/319": {
+  "status": "component",
+  "group": "uyusmazlik",
+  "name": "Uzlaşma metninin imzaya hazırlanması",
+  "parent": "P4/311",
+  "source": null
+ },
+ "P4/320": {
+  "status": "service",
+  "group": "uyusmazlik",
+  "name": "Mahkeme bağlantısız gönüllü toplantı kolaylaştırıcılığı: iki taraf rızası, tarafsızlık ve gizlilik",
+  "parent": null,
+  "source": null
+ },
+ "P4/321": {
+  "status": "service",
+  "group": "uyusmazlik",
+  "name": "Arabuluculuk sıfatı üstlenmeden kayıtlı uzmana güvenli sevk",
+  "parent": null,
+  "source": null
+ },
+ "P4/322": {
+  "status": "service",
+  "group": "uyusmazlik",
+  "name": "Kantonrechter mutlak görev, dava değeri ve usul türü ön incelemesi",
+  "parent": null,
+  "source": null
+ },
+ "P4/323": {
+  "status": "component",
+  "group": "uyusmazlik",
+  "name": "Kanton delil dosyası: kira, iş, tüketici ve küçük alacak iddialarının produktionlara bağlanması",
+  "parent": "P4/324",
+  "source": null
+ },
+ "P4/324": {
+  "status": "service",
+  "group": "uyusmazlik",
+  "name": "Kanton davası veya cevap/verzoekschrift yazımında usul türüne göre taleplerin hazırlanması",
+  "parent": null,
+  "source": null
+ },
+ "P4/325": {
+  "status": "service",
+  "group": "uyusmazlik",
+  "name": "Sivil kanton davasında yazılı yetkiyle temsil",
+  "parent": null,
+  "source": null
+ },
+ "P4/326": {
+  "status": "component",
+  "group": "uyusmazlik",
+  "name": "Kanton rol/duruşma günlüğü ve mahkeme yazışmalarının süre-kayıt denetimi",
+  "parent": "P4/324",
+  "source": null
+ },
+ "P4/327": {
+  "status": "component",
+  "group": "uyusmazlik",
+  "name": "Kanton dosyasında üretim listesi, hesap cetveli ve süre kontrolü",
+  "parent": "P4/324",
+  "source": null
+ },
+ "P4/328": {
+  "status": "service",
+  "group": "uyusmazlik",
+  "name": "İdarî beroep gerekçelerinin hukuka ve delile bağlı hazırlanması",
+  "parent": null,
+  "source": null
+ },
+ "P4/329": {
+  "status": "service",
+  "group": "uyusmazlik",
+  "name": "İdarî yargıda usule uygun yazılı yetkili temsil",
+  "parent": null,
+  "source": null
+ },
+ "P4/330": {
+  "status": "service",
+  "group": "uyusmazlik",
+  "name": "Mahkeme harçları ve icra giderleri için döküm talebi",
+  "parent": null,
+  "source": "Verzoek_Specificatie_Ambtshandeling_NL_v43.md,Verzoek_Specificatie_Griffierecht_NL_v43.md"
+ },
+ "P4/331": {
+  "status": "component",
+  "group": "uyusmazlik",
+  "name": "Kanun yolu süresinde acil dosya devri",
+  "parent": "P4/324",
+  "source": "Spoedoverdracht_Advocaat_NL_v43.md,Termijn_en_Rechtsmiddel_Informatieverzoek_NL_v43.md"
+ },
+ "P4/332": {
+  "status": "component",
+  "group": "uyusmazlik",
+  "name": "Avukata dosya devri ve görev kapsamının teyidi",
+  "parent": "P4/324",
+  "source": "Toestemming_Overdracht_Dossier_NL_v43.md,Verzoek_Opdrachtbevestiging_Advocaat_NL_v43.md"
+ },
+ "P4/333": {
+  "status": "service",
+  "group": "uyusmazlik",
+  "name": "İcra dosyasının gerechtsdeurwaarder için hazırlanması ve teslim öncesi uygunluk denetimi",
+  "parent": null,
+  "source": null
+ },
+ "P4/546": {
+  "status": "service",
+  "group": "ticaret",
+  "name": "Ortakların kâr, görev, ödeme ve cari hesap uyuşmazlığında sınırlı uzlaşma",
+  "parent": null,
+  "source": null
+ },
+ "P4/547": {
+  "status": "service",
+  "group": "ticaret",
+  "name": "Hollanda–Türkiye bağlantılı basit mal/hizmet tedarik sözleşmesinin ödeme, teslim, garanti ve uyuşmazlık hükümlerini Hollanda hukukunun izin verdiği kapsamda düzenlemek; Türk hukukuna özgü mütalaayı yerel avukata ayırmak",
+  "parent": null,
+  "source": null
+ },
+ "P4/548": {
+  "status": "service",
+  "group": "borc",
+  "name": "Mahkeme hükmünün gönüllü ifası ve icra sınırı",
+  "parent": null,
+  "source": null
+ },
+ "P4/80": {
+  "status": "service",
+  "group": "gumruk",
+  "name": "Douane ek tahakkuk/ceza kararı: gümrük incelemesi ve bezwaar",
+  "parent": null,
+  "source": null
+ },
+ "P4/81": {
+  "status": "service",
+  "group": "gumruk",
+  "name": "Hollanda gümrük kararına itiraz",
+  "parent": null,
+  "source": "Aanvulling_dossier_en_bevestiging_ontvangst_bezwaar_NL_v58.md,Bezwaarschrift_tegen_douanebeschikking_kenmerk_NL_v58.md"
+ },
+ "P4/82": {
+  "status": "service",
+  "group": "gumruk",
+  "name": "Gümrük kıymeti ve vergi hesabının yeniden incelenmesi",
+  "parent": null,
+  "source": "Verzoek_berekeningsgrondslag_douanewaarde_NL_v58.md,Verzoek_om_specificatie_en_herberekening_invoerheffingen_NL_v58.md"
+ },
+ "P4/83": {
+  "status": "service",
+  "group": "gumruk",
+  "name": "Ürün tarife sınıflandırmasının gerekçesini isteme",
+  "parent": null,
+  "source": "Verzoek_om_motivering_tariefindeling_van_goederen_NL_v58.md,Verzoek_productclassificatie_en_gebruikstariefversie_NL_v58.md"
+ },
+ "P4/84": {
+  "status": "service",
+  "group": "gumruk",
+  "name": "Taşınma eşyası için gümrük muafiyeti başvurusu",
+  "parent": null,
+  "source": "Verzoek_om_beoordeling_verhuisgoederenvrijstelling_NL_v58.md,Verzoek_ontbrekende_stukken_voor_verhuisboedel_NL_v58.md"
+ },
+ "P4/85": {
+  "status": "service",
+  "group": "gumruk",
+  "name": "Yurt dışından araç ithalinde Douane, BPM ve RDW tescil belge listesi",
+  "parent": null,
+  "source": null
+ },
+ "P4/86": {
+  "status": "component",
+  "group": "gumruk",
+  "name": "İthalat ve gönderi takip belgelerinin talebi",
+  "parent": "P4/81",
+  "source": "Verzoek_om_exacte_ontbrekende_documenten_bij_inklaring_NL_v58.md,Verzoek_traceer_en_invoerdocumenten_NL_v58.md"
+ },
+ "P4/87": {
+  "status": "service",
+  "group": "gumruk",
+  "name": "Gümrükleme ve temsil ücretlerine itiraz",
+  "parent": null,
+  "source": "Betwisting_inklarings_en_vertegenwoordigingskosten_NL_v58.md,Verzoek_vooraf_bekendgemaakte_inklaringstarieven_NL_v58.md"
+ },
+ "P4/88": {
+  "status": "service",
+  "group": "gumruk",
+  "name": "Douane kararının yeniden incelenmesi: eksik bilgi ve belge tamamlama",
+  "parent": null,
+  "source": null
+ },
+ "P4/89": {
+  "status": "service",
+  "group": "gumruk",
+  "name": "Gümrük yazışması sonrasında iade veya düzeltme talebinin takibi",
+  "parent": null,
+  "source": null
+ },
+ "P4/90": {
+  "status": "component",
+  "group": "gumruk",
+  "name": "Dosyanın yetkili gümrük temsilcisine aktarılması",
+  "parent": "P4/81",
+  "source": "Dossieroverdracht_erkende_douanevertegenwoordiger_NL_v58.md,Verzoek_om_schriftelijke_offerte_en_bevestiging_douanevertegenwoo_NL_v58.md"
+ },
+ "P5/105": {
+  "status": "service",
+  "group": "sosyal",
+  "name": "Hollanda AOW ilk başvuru evrakının hazırlanması",
+  "parent": null,
+  "source": null
+ },
+ "P5/106": {
+  "status": "service",
+  "group": "sosyal",
+  "name": "Yurt dışında yaşayan AOW başvuranının yetkili merci tayini",
+  "parent": null,
+  "source": null
+ },
+ "P5/107": {
+  "status": "service",
+  "group": "sosyal",
+  "name": "Eksik AOW sigortalılık sürelerinin delille yeniden incelenmesi",
+  "parent": null,
+  "source": null
+ },
+ "P5/108": {
+  "status": "service",
+  "group": "sosyal",
+  "name": "AOW eksik aylık / kesinti hesabına itiraz",
+  "parent": null,
+  "source": null
+ },
+ "P5/109": {
+  "status": "service",
+  "group": "sosyal",
+  "name": "SVB kararına yazılı vekâletle bezwaar ve takip",
+  "parent": null,
+  "source": null
+ },
+ "P5/110": {
+  "status": "service",
+  "group": "sosyal",
+  "name": "Hollanda çalışma süresi karşılaştırma cetveli",
+  "parent": null,
+  "source": null
+ },
+ "P5/111": {
+  "status": "service",
+  "group": "sosyal",
+  "name": "SVB sosyal güvenlik sürelerinin karşılıklı teyidi ve hizmet birleştirme belge koordinasyonu",
+  "parent": null,
+  "source": null
+ },
+ "P5/112": {
+  "status": "service",
+  "group": "sosyal",
+  "name": "Türkiye ikametli eski Hollanda çalışanının AOW ilk başvuru dosyası",
+  "parent": null,
+  "source": null
+ },
+ "P5/113": {
+  "status": "service",
+  "group": "sosyal",
+  "name": "Hollanda ikametli Türk sigortalısının SGK yaşlılık tahsis belge koordinasyonu",
+  "parent": null,
+  "source": null
+ },
+ "P5/114": {
+  "status": "service",
+  "group": "sosyal",
+  "name": "Anw nabestaandenuitkering ve ayrı wezenuitkering delil dosyası",
+  "parent": null,
+  "source": null
+ },
+ "P5/115": {
+  "status": "service",
+  "group": "sosyal",
+  "name": "Anw ret, herziening ve geri ödeme kararlarının ayrı değerlendirilmesi",
+  "parent": null,
+  "source": null
+ },
+ "P5/116": {
+  "status": "service",
+  "group": "sosyal",
+  "name": "SVB kinderbijslag karar ve aile/çocuk yardımının belge denetimi",
+  "parent": null,
+  "source": null
+ },
+ "P5/117": {
+  "status": "service",
+  "group": "sosyal",
+  "name": "AOW/Anw yurt dışı ödemesi, yaşam belgesi ve banka değişikliği takibi",
+  "parent": null,
+  "source": null
+ },
+ "P5/118": {
+  "status": "service",
+  "group": "sosyal",
+  "name": "Levensbewijs yetkili makam, randevu ve teslim koordinasyonu",
+  "parent": null,
+  "source": null
+ },
+ "P5/119": {
+  "status": "service",
+  "group": "sosyal",
+  "name": "SVB posta ve dijital yazışma eksiklikleri",
+  "parent": null,
+  "source": null
+ },
+ "P5/120": {
+  "status": "service",
+  "group": "sosyal",
+  "name": "Emeklilik başlangıcının sağlık sigortası, CAK ve vergilendirme etkisinin ön incelemesi",
+  "parent": null,
+  "source": null
+ },
+ "P5/121": {
+  "status": "service",
+  "group": "sosyal",
+  "name": "AOW kararında ikamet, aile durumu ve gelir verisi düzeltme",
+  "parent": null,
+  "source": null
+ },
+ "P5/17": {
+  "status": "service",
+  "group": "uyusmazlik",
+  "name": "Karşı tarafa ilk gerekçe ve belirli belge istemi",
+  "parent": null,
+  "source": null
+ },
+ "P5/18": {
+  "status": "service",
+  "group": "uyusmazlik",
+  "name": "Hatalı fatura veya istenmeyen ücret için gerekçeli özel hukuk itirazı",
+  "parent": null,
+  "source": null
+ },
+ "P5/19": {
+  "status": "service",
+  "group": "uyusmazlik",
+  "name": "Sözleşmeye aykırılıkta ifa ve düzeltme ihtarı",
+  "parent": null,
+  "source": null
+ },
+ "P5/20": {
+  "status": "service",
+  "group": "uyusmazlik",
+  "name": "Ayıplı tüketici malı, dijital içerik veya hizmette uygun çözüm talebi",
+  "parent": null,
+  "source": null
+ },
+ "P5/21": {
+  "status": "service",
+  "group": "uyusmazlik",
+  "name": "Ödeme gecikmesinde hesap mutabakatı ve uygun ödeme hatırlatması",
+  "parent": null,
+  "source": null
+ },
+ "P5/213": {
+  "status": "service",
+  "group": "banka",
+  "name": "Konut sigortası hasar ret gerekçesi incelemesi",
+  "parent": null,
+  "source": null
+ },
+ "P5/214": {
+  "status": "service",
+  "group": "banka",
+  "name": "eksik hasar ödemesi / gerekçeli iç şikâyet",
+  "parent": null,
+  "source": null
+ },
+ "P5/215": {
+  "status": "service",
+  "group": "banka",
+  "name": "teminat ve tedavi faturası ret şikâyeti",
+  "parent": null,
+  "source": null
+ },
+ "P5/216": {
+  "status": "service",
+  "group": "banka",
+  "name": "Seyahat / annuleringsverzekering",
+  "parent": null,
+  "source": null
+ },
+ "P5/217": {
+  "status": "service",
+  "group": "banka",
+  "name": "İş kazası veya kaza tazminatı delillerinin güvenli toplanması",
+  "parent": null,
+  "source": null
+ },
+ "P5/218": {
+  "status": "service",
+  "group": "banka",
+  "name": "Mevcut poliçede teminat, istisna ve muafiyet hükümlerinin açıklanması",
+  "parent": null,
+  "source": null
+ },
+ "P5/219": {
+  "status": "service",
+  "group": "banka",
+  "name": "Sigortacının yanlış prim veya haksız iptal yazısına cevap hazırlamak",
+  "parent": null,
+  "source": null
+ },
+ "P5/22": {
+  "status": "service",
+  "group": "uyusmazlik",
+  "name": "Hizmet iptali, olağan fesih ve ihlale dayalı çözme",
+  "parent": null,
+  "source": null
+ },
+ "P5/220": {
+  "status": "service",
+  "group": "banka",
+  "name": "kanıtlı karşılaştırma ve zarar cetveli",
+  "parent": null,
+  "source": null
+ },
+ "P5/221": {
+  "status": "service",
+  "group": "banka",
+  "name": "Kusur dağılımı ve ekspertiz",
+  "parent": null,
+  "source": null
+ },
+ "P5/222": {
+  "status": "service",
+  "group": "banka",
+  "name": "Sigorta iç şikâyet prosedürü ve uygun Kifid başvurusu için dosya hazırlamak",
+  "parent": null,
+  "source": null
+ },
+ "P5/223": {
+  "status": "service",
+  "group": "banka",
+  "name": "teklif, ara ödeme ve nihai ibra denetimi",
+  "parent": null,
+  "source": null
+ },
+ "P5/224": {
+  "status": "service",
+  "group": "banka",
+  "name": "Prim iadesi, fesih ve poliçe yenileme uyuşmazlığını takip etmek",
+  "parent": null,
+  "source": null
+ },
+ "P5/225": {
+  "status": "service",
+  "group": "banka",
+  "name": "Yurt dışındaki sigortalının mevcut poliçe hakkı ve belge koordinasyonu",
+  "parent": null,
+  "source": null
+ },
+ "P5/226": {
+  "status": "service",
+  "group": "banka",
+  "name": "Sigorta aracılığı veya ürün tavsiyesi yapmadan mevcut sözleşmeden doğan hak taleplerini takip etmek",
+  "parent": null,
+  "source": null
+ },
+ "P5/227": {
+  "status": "service",
+  "group": "tuketici",
+  "name": "Telefon hattı sözleşmesi; erken fesih ve afkoopsom hesabı",
+  "parent": null,
+  "source": null
+ },
+ "P5/228": {
+  "status": "service",
+  "group": "tuketici",
+  "name": "Yavaş/kesintili internet; hizmetin giderilmesi ve ücret telafisi",
+  "parent": null,
+  "source": null
+ },
+ "P5/229": {
+  "status": "service",
+  "group": "tuketici",
+  "name": "Yanlış mobil hat faturası; kullanım/tarife ve cihaz bedeli ayrımı",
+  "parent": null,
+  "source": null
+ },
+ "P5/23": {
+  "status": "service",
+  "group": "uyusmazlik",
+  "name": "İhtirazî kayıt, açık hak saklama ve stuiting ayrımı",
+  "parent": null,
+  "source": null
+ },
+ "P5/230": {
+  "status": "service",
+  "group": "tuketici",
+  "name": "Yetkisiz telefon hattı veya abonelik; sözleşme kanıtı ve kimlik suistimali",
+  "parent": null,
+  "source": null
+ },
+ "P5/231": {
+  "status": "service",
+  "group": "tuketici",
+  "name": "Telekom operatörünün haksız borç takibi ve inkasso ihtilafı",
+  "parent": null,
+  "source": null
+ },
+ "P5/232": {
+  "status": "service",
+  "group": "tuketici",
+  "name": "Ayrıntılı fatura, numara taşıma ve iptal koordinasyonu",
+  "parent": null,
+  "source": null
+ },
+ "P5/233": {
+  "status": "service",
+  "group": "tuketici",
+  "name": "Telekom şirketinde iç şikâyet ve üst merciye hazırlık",
+  "parent": null,
+  "source": null
+ },
+ "P5/234": {
+  "status": "service",
+  "group": "tuketici",
+  "name": "Geschillencommissie Telecommunicatiediensten ve ACM ConsuWijzer koordinasyonu",
+  "parent": null,
+  "source": null
+ },
+ "P5/235": {
+  "status": "service",
+  "group": "tuketici",
+  "name": "TV/kablo/internet paketinde bağlantı, activatie ve gizli ücret itirazı",
+  "parent": null,
+  "source": null
+ },
+ "P5/236": {
+  "status": "service",
+  "group": "tuketici",
+  "name": "Dijital platform ve uygulama aboneliğinde fesih, cayma ve iade",
+  "parent": null,
+  "source": null
+ },
+ "P5/237": {
+  "status": "service",
+  "group": "tuketici",
+  "name": "İptal sonrası otomatik tahsilat ve SEPA iadesi",
+  "parent": null,
+  "source": null
+ },
+ "P5/238": {
+  "status": "service",
+  "group": "tuketici",
+  "name": "Cihaz taksit/kredi sözleşmesi ile telekom hizmet aboneliğinin ayrıştırılması",
+  "parent": null,
+  "source": null
+ },
+ "P5/239": {
+  "status": "service",
+  "group": "tuketici",
+  "name": "Telekom kişisel verilerine erişim ve koşullu silme talebi",
+  "parent": null,
+  "source": null
+ },
+ "P5/24": {
+  "status": "service",
+  "group": "uyusmazlik",
+  "name": "Sözleşme hükmü açıklaması ve hesap dökümü talebi",
+  "parent": null,
+  "source": null
+ },
+ "P5/240": {
+  "status": "service",
+  "group": "tuketici",
+  "name": "Telekom aboneliğini karşılıklı uzlaşmayla sona erdirme",
+  "parent": null,
+  "source": null
+ },
+ "P5/25": {
+  "status": "service",
+  "group": "uyusmazlik",
+  "name": "Cevapsız şikâyet için hatırlatma, gerekçeli sonuç ve usul ayrımı",
+  "parent": null,
+  "source": null
+ },
+ "P5/26": {
+  "status": "service",
+  "group": "uyusmazlik",
+  "name": "Kurum yazısına yanıt ve eksik belge tamamlama",
+  "parent": null,
+  "source": null
+ },
+ "P5/27": {
+  "status": "service",
+  "group": "uyusmazlik",
+  "name": "Çözüm görüşmesi daveti ve gündem",
+  "parent": null,
+  "source": null
+ },
+ "P5/28": {
+  "status": "service",
+  "group": "uyusmazlik",
+  "name": "Müzakere tutanağı ve sulh protokolü",
+  "parent": null,
+  "source": null
+ },
+ "P5/29": {
+  "status": "service",
+  "group": "uyusmazlik",
+  "name": "Müzakere başarısızsa seçenek ve risk raporu",
+  "parent": null,
+  "source": null
+ },
+ "P5/30": {
+  "status": "service",
+  "group": "uyusmazlik",
+  "name": "Yazılı ve sınırlı vekâletle izinli kurum",
+  "parent": null,
+  "source": null
+ },
+ "P5/334": {
+  "status": "service",
+  "group": "sozlesme",
+  "name": "Bireyler arasında para ödüncü sözleşmesi",
+  "parent": null,
+  "source": null
+ },
+ "P5/335": {
+  "status": "service",
+  "group": "sozlesme",
+  "name": "İş sözleşmesi veya ek protokol",
+  "parent": null,
+  "source": null
+ },
+ "P5/336": {
+  "status": "service",
+  "group": "sozlesme",
+  "name": "Konut kira sözleşmesi ve teslim tutanağı",
+  "parent": null,
+  "source": null
+ },
+ "P5/337": {
+  "status": "service",
+  "group": "sozlesme",
+  "name": "İşyeri kira sözleşmesi madde ve koruma denetimi",
+  "parent": null,
+  "source": null
+ },
+ "P5/338": {
+  "status": "service",
+  "group": "sozlesme",
+  "name": "İkinci el araç satış sözleşmesi ve fiilî teslim",
+  "parent": null,
+  "source": null
+ },
+ "P5/339": {
+  "status": "service",
+  "group": "sozlesme",
+  "name": "İki özel kişi arasında ikinci el eşya satış sözleşmesi",
+  "parent": null,
+  "source": null
+ },
+ "P5/340": {
+  "status": "service",
+  "group": "sozlesme",
+  "name": "Tamirat/tadilat ve maddi eser sözleşmesi",
+  "parent": null,
+  "source": null
+ },
+ "P5/341": {
+  "status": "service",
+  "group": "sozlesme",
+  "name": "Müşteri hizmet sözleşmesi",
+  "parent": null,
+  "source": null
+ },
+ "P5/342": {
+  "status": "service",
+  "group": "sozlesme",
+  "name": "Basit ticari tedarik ve alım-satım sözleşmesi",
+  "parent": null,
+  "source": null
+ },
+ "P5/343": {
+  "status": "service",
+  "group": "sozlesme",
+  "name": "Ödeme planı ve borç ikrarı",
+  "parent": null,
+  "source": null
+ },
+ "P5/344": {
+  "status": "service",
+  "group": "sozlesme",
+  "name": "Karşılıklı ibra ve sulh anlaşması",
+  "parent": null,
+  "source": null
+ },
+ "P5/345": {
+  "status": "service",
+  "group": "sozlesme",
+  "name": "İade, değişim ve teslim süresine ilişkin mutabakat",
+  "parent": null,
+  "source": null
+ },
+ "P5/346": {
+  "status": "service",
+  "group": "sozlesme",
+  "name": "Ortak gider ve ortak kullanım anlaşması",
+  "parent": null,
+  "source": null
+ },
+ "P5/347": {
+  "status": "service",
+  "group": "sozlesme",
+  "name": "Komisyon ve aracılık bedeli uyuşmazlığının çözüm protokolü",
+  "parent": null,
+  "source": null
+ },
+ "P5/348": {
+  "status": "service",
+  "group": "sozlesme",
+  "name": "Gizlilik ve kişisel veri işleme hükümleri",
+  "parent": null,
+  "source": null
+ },
+ "P5/349": {
+  "status": "service",
+  "group": "sozlesme",
+  "name": "herroeping ayrımı ve bildirim",
+  "parent": null,
+  "source": null
+ },
+ "P5/350": {
+  "status": "service",
+  "group": "sozlesme",
+  "name": "Satıcı garanti ve sorumluluk beyanı denetimi",
+  "parent": null,
+  "source": null
+ },
+ "P5/351": {
+  "status": "service",
+  "group": "sozlesme",
+  "name": "Zorunlu noterlik şeklinin tespiti ve notere sevk",
+  "parent": null,
+  "source": null
+ },
+ "P5/352": {
+  "status": "service",
+  "group": "sozlesme",
+  "name": "KVK şirket veya dernek tescili: yetkili kayıt dosyası",
+  "parent": null,
+  "source": null
+ },
+ "P5/353": {
+  "status": "service",
+  "group": "ticaret",
+  "name": "Belediye harcı ve idarî ceza kararlarında ayrı itiraz dosyası",
+  "parent": null,
+  "source": null
+ },
+ "P5/354": {
+  "status": "service",
+  "group": "ticaret",
+  "name": "müşteri iade, bedel ve ayıplı ifa uyuşmazlığı",
+  "parent": null,
+  "source": null
+ },
+ "P5/355": {
+  "status": "service",
+  "group": "ticaret",
+  "name": "Tedarikçiye karşı hizmet kalitesi ve teslim süresi ihtilafı",
+  "parent": null,
+  "source": null
+ },
+ "P5/356": {
+  "status": "service",
+  "group": "ticaret",
+  "name": "Ticari kiralamada işyeri kusurlarının giderilmesi",
+  "parent": null,
+  "source": "Gebrekenmelding_bedrijfsruimte_v43.md,Inspectie_en_demarcatielijst_v43.md"
+ },
+ "P5/357": {
+  "status": "service",
+  "group": "ticaret",
+  "name": "Ticari faturada ölçüm ve tarife itirazı",
+  "parent": null,
+  "source": "Betwisting_zakelijke_factuur_v43.md,Meet_en_tarief_verzoek_v43.md"
+ },
+ "P5/358": {
+  "status": "service",
+  "group": "ticaret",
+  "name": "İşveren bordro ve çalışma belgesi düzeltme/itiraz koordinasyonu",
+  "parent": null,
+  "source": null
+ },
+ "P5/359": {
+  "status": "service",
+  "group": "ticaret",
+  "name": "Dernek üyeliği, aidat ve ALV kararlarının geçerlilik kontrolü",
+  "parent": null,
+  "source": null
+ },
+ "P5/360": {
+  "status": "service",
+  "group": "ticaret",
+  "name": "Derneğin belediye subsidieverlening başvuru ve kesinleştirme dosyası",
+  "parent": null,
+  "source": null
+ },
+ "P5/361": {
+  "status": "service",
+  "group": "ticaret",
+  "name": "Kamu kurumlarıyla iletişim için sınırlı yetkilendirme",
+  "parent": null,
+  "source": "Begeleidende_brief_machtiging_v43.md,Beperkte_machtiging_overheidscommunicatie_v43.md"
+ },
+ "P5/362": {
+  "status": "service",
+  "group": "ticaret",
+  "name": "Şirket ticari borcunda hesap mutabakatı ve gönüllü ödeme protokolü",
+  "parent": null,
+  "source": null
+ },
+ "P5/363": {
+  "status": "service",
+  "group": "ticaret",
+  "name": "İşletmenin idarî ret kararında itiraz ve dava öncesi değerlendirme",
+  "parent": null,
+  "source": null
+ },
+ "P5/364": {
+  "status": "service",
+  "group": "uyusmazlik",
+  "name": "İdari karara itiraz yolu ve hakların korunması",
+  "parent": null,
+  "source": "Besluit_routecontrole_v43.md,Bezwaar_route_en_behoud_rechten_v43.md"
+ },
+ "P5/365": {
+  "status": "service",
+  "group": "ticaret",
+  "name": "Şirket şikâyetlerine yanıt ve kişisel verilerin korunması",
+  "parent": null,
+  "source": null
+ },
+ "P5/366": {
+  "status": "service",
+  "group": "uyusmazlik",
+  "name": "Yargılama yolu ve avukat gereksiniminin değerlendirilmesi",
+  "parent": null,
+  "source": "Procesroute_adviesbrief_v43.md,Intake_bevoegdheid_advocaat_v43.md"
+ },
+ "P5/496": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Alıcı kurumun belge türü ve güncellik şartlarını kesinleştirme",
+  "parent": null,
+  "source": null
+ },
+ "P5/497": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Çok dilli doğum, evlilik, boşanma ve ölüm kayıtlarının temini",
+  "parent": null,
+  "source": null
+ },
+ "P5/498": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Türkiye’den Hollanda’ya sunulacak belgelerde apostil gerekliliğini belirleme",
+  "parent": null,
+  "source": null
+ },
+ "P5/499": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Hollanda’dan Türkiye’ye resmî belge sunumu: aslın, apostilin ve tercümenin sırası",
+  "parent": null,
+  "source": null
+ },
+ "P5/500": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Yabancı belgelerde kimlik ve tarih farklılıklarının delilli eşleştirilmesi",
+  "parent": null,
+  "source": null
+ },
+ "P5/501": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Belge reddinin gerekçesi ve eksikliklerin yazılı tespiti",
+  "parent": null,
+  "source": null
+ },
+ "P5/502": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Yeminli tercüme gerektiğinde bağımsız yetkili tercüman koordinasyonu",
+  "parent": null,
+  "source": null
+ },
+ "P5/503": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Noter veya apostil makamı randevusu ve asıl belge teslimi koordinasyonu",
+  "parent": null,
+  "source": null
+ },
+ "P5/504": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Diploma, çalışma ve sosyal güvenlik kayıtlarını ülkeler arasında sunuma hazırlama",
+  "parent": null,
+  "source": null
+ },
+ "P5/505": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Yazılı kurum taleplerinin anlaşılır, sınırları belirtilmiş açıklaması",
+  "parent": null,
+  "source": null
+ },
+ "P5/506": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Belge paylaşımında hukukî dayanak ve müşteri yetki kapsamı",
+  "parent": null,
+  "source": null
+ },
+ "P5/507": {
+  "status": "service",
+  "group": "sinir",
+  "name": "Son evrak seti, tercüme gideri ve kurum yazışmalarının teslim kaydı",
+  "parent": null,
+  "source": null
+ },
+ "P5/508": {
+  "status": "service",
+  "group": "sinir",
+  "name": "İdarî belge koordinasyonunu yeminli/noter tasdikli tercüme gibi sunmama",
+  "parent": null,
+  "source": null
+ },
+ "P5/520": {
+  "status": "service",
+  "group": "sozlesme",
+  "name": "Küçük işletme genel işlem şartları (B2C/B2B)",
+  "parent": null,
+  "source": null
+ },
+ "P5/521": {
+  "status": "service",
+  "group": "sozlesme",
+  "name": "Ortak proje ve iş birliği sözleşmesi",
+  "parent": null,
+  "source": null
+ },
+ "P5/522": {
+  "status": "service",
+  "group": "sozlesme",
+  "name": "Kurs ve eğitim hizmeti sözleşmesi",
+  "parent": null,
+  "source": null
+ },
+ "P5/523": {
+  "status": "service",
+  "group": "sozlesme",
+  "name": "Eşya taşıma ve nakliye sözleşmesi",
+  "parent": null,
+  "source": null
+ },
+ "P5/539": {
+  "status": "service",
+  "group": "sosyal",
+  "name": "İşyeri emeklilik fonu kayıt dışı bırakılma ve eksik prim/üye kaydı",
+  "parent": null,
+  "source": null
+ },
+ "P5/544": {
+  "status": "service",
+  "group": "banka",
+  "name": "Hayat sigortası lehtar ve ölüm tazminatı itirazı",
+  "parent": null,
+  "source": null
+ }
+}

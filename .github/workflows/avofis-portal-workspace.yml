@@ -12,7 +12,7 @@ permissions:
 jobs:
   browser:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -25,20 +25,32 @@ jobs:
           cd "$RUNNER_TEMP/avofis-workspace"
           npm install --no-audit --no-fund --save-exact playwright@1.58.2
           npx playwright install --with-deps chromium
+          PORTAL_HOST=https://larenlex-is-platformu-kullanim-rehberi-aiyu9lbvr.vercel.app node portal-shell-browser.mjs
           node portal-shell-browser.mjs
           PORTAL_HOST=https://larenlex-is-platformu-kullanim-rehberi-360k16yct.vercel.app node portal-shell-browser.mjs
           node portal-offer-browser.mjs
-      - name: Staged admin routes require authenticated verified administrator
+      - name: Check anonymous admin boundaries on the checked-out application
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://avofis-test.invalid
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: synthetic-test-key
+          NEXT_TELEMETRY_DISABLED: '1'
         run: |
+          set -euo pipefail
+          cd admin
+          npm install --no-audit --no-fund --ignore-scripts
+          node node_modules/next/dist/bin/next dev -H 127.0.0.1 -p 3111 > "$RUNNER_TEMP/admin.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          curl --retry 15 --retry-delay 2 --retry-connrefused --fail -sS http://127.0.0.1:3111/auth/login >/dev/null || { tail -60 "$RUNNER_TEMP/admin.log"; exit 1; }
           cd "$RUNNER_TEMP/avofis-workspace"
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           import {chromium} from 'playwright';
-          const host='https://avofis-platform-admin-bztz8st7v-netadalet-oss-projects.vercel.app';
+          const host='http://127.0.0.1:3111';
           const browser=await chromium.launch();
           try{
             const ctx=await browser.newContext();
-            await ctx.route('https://*.supabase.co/**',route=>route.abort());
+            await ctx.route('**/*',route=>new URL(route.request().url()).origin===host?route.continue():route.abort());
             for(const path of ['/','/dashboard','/cases','/guest-intake','/notifications','/careers','/cms','/menus','/media','/forum','/statutes','/users','/roles','/audit','/analytics','/settings']){
               const page=await ctx.newPage();
               const r=await page.goto(host+path,{waitUntil:'domcontentloaded'});
@@ -48,7 +60,7 @@ jobs:
               await page.getByRole('heading',{name:'Admin Girişi'}).waitFor();
               await page.close();
             }
-            console.log('PASS 16 staged admin routes reject anonymous access, no private backend calls');
+            console.log('PASS 16 isolated admin routes reject anonymous access, no private backend calls');
             await ctx.close();
           }finally{await browser.close()}
           JS
