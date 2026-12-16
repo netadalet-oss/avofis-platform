@@ -55,7 +55,7 @@ const examples={'case-law':[2,1,2,0],legislation:[1,0,0,0],contract:[2,0,1,1],fi
 for(const card of jobs){
  const opts=examples[card.dataset.exampleTopic];const tags=el('div',null,'aw-tags');
  Object.keys(choices).forEach((key,i)=>{card.dataset[key]=choices[key][opts[i]];tags.append(el('span',card.dataset[key]))});
- const info=el('details');info.append(el('summary','Örnek işin kapsamı'),card.querySelector('.front-listing-description'),el('p','Bu örnek için teklif alınmıyor. İşverenler kendi taleplerini çalışma alanından oluşturabilir.'),a('İş talebi oluştur →','/isveren?view=request'));
+ const info=el('details');info.append(el('summary','Örnek işin kapsamı'),card.querySelector('.front-listing-description'),el('p','Bu örnek için teklif alınmıyor. İşverenler kendi taleplerini çalışma alanından oluşturabilir.'),a('Benzer bir iş talebi hazırla →','/basvuru?'+new URLSearchParams({module:'M04',service:'Profesyonel hizmet talebi',area:'avwork',topic:card.dataset.exampleTopic})));
  card.append(tags,info);
 }
 let topic='';

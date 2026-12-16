@@ -148,3 +148,10 @@ const main=read('index.html').replace(/<meta name="description" content="[^"]*">
  return '<script type="application/ld+json">'+JSON.stringify(obj)+'</script>';
 });
 assert(!main.includes('LarenLexnin'));write('index.html',main);
+const topics=Object.fromEntries([...read('index.html').matchAll(/data-example-topic="([a-z-]+)"[^>]*>.*?<h3>([^<]+)<\/h3>/g)].map(([,id,title])=>[id,title]));
+assert.equal(Object.keys(topics).length,12);
+write('brief.mjs',fs.readFileSync('brief.mjs','utf8').replace('__TOPICS__',()=>JSON.stringify(topics)));
+patch('customer.html','</body>','<script type="module" src="/brief.mjs"></script></body>');
+fs.appendFileSync('public/av-portal.css','\n#aw-brief{min-width:0;margin:16px 0;padding:16px;border:1px solid #b8d2c7;border-radius:12px;background:#f4faf7}#aw-brief legend{font-weight:700;color:#125340}#aw-brief label{display:block;margin:10px 0}#aw-brief select{width:100%;max-width:100%;padding:10px}#aw-brief button{white-space:normal;background:#12634b;color:white;padding:10px 16px;border-radius:8px}\n');
+patch('intake-window.html','</body>','<script type="module" src="/brief.mjs"></script></body>');
+patch('intake-dialog.mjs','["module","group","service"]','["module","group","service","area","topic"]');
