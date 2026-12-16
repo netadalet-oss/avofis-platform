@@ -33,7 +33,7 @@ try{
   if(dual){
    assert.equal(await page.locator('[data-home-panel]:visible h1').count(),1);
    assert.equal(await page.locator('.ll-area').count(),5);
-   assert.equal(await page.locator('.dual-nav a[href*="admin.avofis.com"]').count(),0);
+   assert.deepEqual(await page.locator('.dual-nav a[href*="admin.avofis.com"]').evaluateAll(links=>links.map(a=>[a.href,a.textContent.trim()])),[['https://admin.avofis.com/','Yetkili hukukçu / yönetici']]);
    await page.click('#tab-avwork');await visible('#home-avwork',true);await visible('#home-larenlex',false);
    assert.equal(await page.locator('[data-example-job]').count(),12);
    await page.click('#tab-larenlex');await visible('#home-larenlex',true);
