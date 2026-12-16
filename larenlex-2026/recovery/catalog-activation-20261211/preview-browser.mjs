@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {chromium} from 'playwright';
-const host=process.env.CATALOG_HOST||'https://larenlex-is-platformu-kullanim-rehberi-r0gsrz47v.vercel.app';
+const host=process.env.CATALOG_HOST||'https://larenlex-is-platformu-kullanim-rehberi-axdmkhkkk.vercel.app';
 assert(/^https:\/\/(?:larenlex-is-platformu-kullanim-rehberi-[a-z0-9]+\.vercel\.app|(?:www\.)?avofis\.com)$/.test(host));
 const rules=JSON.parse(fs.readFileSync('publication.json','utf8'));
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM});
@@ -53,6 +53,9 @@ try {
  assert(await p.locator('#service option').count()<=5);
  await p.goto(host+'/#larenlex');
  await p.locator('.ll-finder input').first().waitFor();
+ assert.equal(await p.title(),'AVOfis · LarenLex ve AvWork');
+ assert.equal(await p.locator('link[rel="canonical"]').getAttribute('href'),'https://avofis.com/');
+ assert.equal(await p.locator('meta[name=description]').getAttribute('content'),await p.locator('meta[property="og:description"]').getAttribute('content'));
  assert.equal(await p.locator('.ll-area').count(),5);assert.equal(await p.locator('a[href="mailto:netadalet@gmail.com"]').count(),2);
  await p.locator('.ll-finder input').first().fill('P4/254');await p.locator('.ll-finder button').first().click();
  await p.waitForURL(u=>u.pathname==='/hizmet-katalogu');

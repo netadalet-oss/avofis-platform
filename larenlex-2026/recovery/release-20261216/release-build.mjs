@@ -140,3 +140,11 @@ if(mode==='customer'&&location.pathname==='/basvuru'&&(new URLSearchParams(locat
  }
 }
 function viewFromUrl(){`);
+const description='LarenLex ile Türkiye ve Avrupa bağlantılı hukuki hizmetleri arayın, ön başvuru hazırlayın ve dosyanızı takip edin. AvWork ile örnek işleri inceleyin.';
+const title='AVOfis · LarenLex ve AvWork';
+const main=read('index.html').replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="'+description+'">').replace(/<meta property="og:description" content="[^"]*">/,'<meta property="og:description" content="'+description+'">').replace(/<meta property="og:title" content="[^"]*">/,'<meta property="og:title" content="'+title+'">').replace(/<title>[^<]+<\/title>/,'<title>'+title+'</title>').replace(/<script type="application\/ld\+json">([^<]+)<\/script>/,(_,source)=>{
+ const obj=JSON.parse(source);
+ if(obj['@type']==='WebPage'){obj.name=title;obj.description=description}
+ return '<script type="application/ld+json">'+JSON.stringify(obj)+'</script>';
+});
+assert(!main.includes('LarenLexnin'));write('index.html',main);
