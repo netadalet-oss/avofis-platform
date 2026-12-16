@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {chromium} from 'playwright';
-const host=process.env.CATALOG_HOST||'https://larenlex-is-platformu-kullanim-rehberi-aiyu9lbvr.vercel.app';
+const host=process.env.CATALOG_HOST||'https://larenlex-is-platformu-kullanim-rehberi-r0gsrz47v.vercel.app';
 assert(/^https:\/\/(?:larenlex-is-platformu-kullanim-rehberi-[a-z0-9]+\.vercel\.app|(?:www\.)?avofis\.com)$/.test(host));
 const rules=JSON.parse(fs.readFileSync('publication.json','utf8'));
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM});
@@ -46,12 +46,14 @@ try {
  assert.match(await cards.first().innerText(),/BKR/);
  await p.fill('#query','P4/294');assert.deepEqual(await ids(),['P4/292']);
  await p.fill('#query','P1/16');assert(!(await ids()).includes('P1/16'));
+ await p.fill('#query','AİHM');assert(await p.locator('#results a[href*="insanhaklari"]').count());
+ assert(await p.locator('.public-groups > *').count()<=5);
  await p.goto(host+'/formlar?service=P4%2F254');
  await p.waitForFunction(()=>document.querySelector('#service')?.value==='P4/254'&&document.querySelectorAll('#form option').length>1);
  assert(await p.locator('#service option').count()<=5);
  await p.goto(host+'/#larenlex');
  await p.locator('.ll-finder input').first().waitFor();
- assert.equal(await p.locator('.ll-area').count(),5);
+ assert.equal(await p.locator('.ll-area').count(),5);assert.equal(await p.locator('a[href="mailto:netadalet@gmail.com"]').count(),2);
  await p.locator('.ll-finder input').first().fill('P4/254');await p.locator('.ll-finder button').first().click();
  await p.waitForURL(u=>u.pathname==='/hizmet-katalogu');
  await cards.first().waitFor({state:'attached'});assert.deepEqual(await ids(),['P4/254']);

@@ -56,19 +56,19 @@ try{
   assert.equal(await page.locator('.av-nav a[href*="admin"]').count(),0);
   await go('/isveren');await nav('find');await visible('section[data-av-views=find]',true);await visible('section[data-av-views=request]',false);
   await nav('tracking');await visible('section[data-av-views=tracking]',true);
-  await go('/basvuru?module=M04');await visible('#auth-form',true);await visible('#submit-panel',false);await visible('#offer-panel',false);
+  await go('/basvuru?module=M04');if(dual){await visible('#intake-start',true);await visible('#auth-form',false);assert(await page.locator('#submit').isDisabled());}else await visible('#auth-form',true);await visible('#submit-panel',false);await visible('#offer-panel',false);
   await nav('offers');await visible('#auth-form',true);await visible('#offer-panel',false);
   await page.locator('#email').fill('fixture@example.invalid');await page.locator('#password').fill('Abc123');await page.locator('#login').click();
   await visible('#offer-panel',true);await visible('#submit-panel',false);await visible('#list-panel',false);
   assert(signed);assert.equal(await page.locator('#google-login').evaluate(x=>x.disabled),true);
   await page.evaluate(()=>window.__shellDoc='customer');
   await nav('applications');await visible('#list-panel',true);await visible('#offer-panel',false);
-  await nav('new');await visible('#submit-panel',true);await page.locator('#subject').fill('Synthetic unsent draft');
+  await nav('new');if(dual){await page.click('#intake-start');assert(await page.locator('#submit').isDisabled());}await visible('#submit-panel',true);await page.locator('#subject').fill('Synthetic unsent draft');
   await nav('account');await visible('#password-change',true);await visible('#case-form',false);
   await nav('files');await visible('#case-form',true);await visible('#password-change',false);
   await nav('new');assert.equal(await page.locator('#subject').inputValue(),'Synthetic unsent draft');
   assert.equal(await page.evaluate(()=>window.__shellDoc),'customer','customer navigation lost session');
-  await page.locator('#logout').click();await visible('#submit-panel',false);await visible('#auth-form',true);assert(!signed);assert.equal(writes,0);
+  if(dual)await nav('account');await page.locator('#logout').click();await visible('#submit-panel',false);await visible('#auth-form',true);assert(!signed);assert.equal(writes,0);
   // Separate document workbench; exercise navigation without any real personal database calls.
   await go('/formlar');await visible('[data-av-views=select]',true);await visible('[data-av-views=draft]',false);
   await page.evaluate(()=>window.__shellDoc='forms');await nav('draft');await visible('#preview',true);await visible('[data-av-views=select]',false);

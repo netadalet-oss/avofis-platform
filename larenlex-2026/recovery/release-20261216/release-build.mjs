@@ -100,3 +100,43 @@ patch('index.html','LarenLex hukuk ofisi','LarenLex');
 patch('index.html','Türkiye’de yaşayanların Avrupa’daki, Avrupa’da yaşayanların Türkiye’deki hukuki iş ve işlemleri için LarenLex; dava ve resmî işlem takibi, özel hukuk ilişkileri, sözleşmeler, ticari işler ve uyuşmazlık çözümü alanlarında hukuki değerlendirme ve danışmanlık sunmayı amaçlar.','Türkiye veya Avrupa ile bağlantılı bir hukuki konuda hizmet arayın, ilgili belgeleri inceleyin ve ön başvurunuzu hazırlayın.');
 patch('index.html','Avrupa İnsan Hakları Mahkemesi başvuruları, işçi ve işveren uyuşmazlıkları, gayrimenkul, eğitim, çalışma, turizm, göç ve vize konularında ihtiyaçlarınızı ilgili hizmet başlığından iletebilirsiniz.','Başvuru, resmî işlem başlatmaz ve süreleri durdurmaz. Temsil gerektiren işler için ülke ve meslek yetkisi ayrıca doğrulanmalıdır.');
 console.log('Public catalog',records.filter(r=>!r.parent).length,'services',records.filter(r=>r.parent).length,'components');
+// Keep the full set of public destinations in named groups.
+for(const f of fs.readdirSync('public').filter(x=>x.endsWith('.html'))){
+ const before=read(f);
+ const after=before.replace(/<nav class="av-tabs" aria-label="İşlem sekmeleri">([\s\S]*?)<\/nav>/g,(html,inside)=>{
+ const links=inside.match(/<a [^>]+>.*?<\/a>/g)||[];
+ if(links.length<=5)return html;
+ assert(links.length===10&&!inside.includes('data-av-view'),f);
+ return '<nav class="av-tabs public-groups" aria-label="İşlem sekmeleri">'+links.slice(0,2).join('')+
+ [['Hizmetler',2,4],['Başvuru ve belgeler',4,7],['AvWork',7,10]].map(([label,a,b])=>'<details><summary>'+label+'</summary><div>'+links.slice(a,b).join('')+'</div></details>').join('')+'</nav>';
+ });
+ if(before!==after)write(f,after);
+}
+fs.appendFileSync('public/av-portal.css','\n.public-groups{display:flex!important;gap:8px;flex-wrap:wrap;align-items:flex-start}.public-groups details{min-width:0;max-width:100%}.public-groups summary{padding:10px 12px;font-weight:600;background:#edf2f7;color:#153a55;cursor:pointer;border-radius:6px}.public-groups details div{display:grid;gap:4px;padding-block:6px}.public-groups a{white-space:normal!important}\n');
+patch('index.html','Ödeme ve dosya açılışı, ilgili işlemlerin koşullarına göre yürütülür; süreç bilgileri kişisel işlem alanında takip edilir.','Çevrimiçi ödeme ve ödemeye bağlı yeni dosya açılışı henüz etkin değildir. Mevcut işlemlerinizi kişisel alanınızdan takip edebilirsiniz.');
+patch('index.html','İş birliği nasıl yürütülür?','Planlanan iş birliği süreci');
+patch('index.html','AvWork, işverenler ile bağımsız hukuk profesyonelleri arasında hukuki araştırma, belge hazırlama ve uzmanlık odaklı iş birliği için tasarlanmıştır.','Araştırma, sözleşme incelemesi ve belge hazırlama alanlarında örnek işleri keşfedin. İşverenler kendi ihtiyaçları için ön talep iletebilir.');
+patch('index.html','İş kapsamı, ücret, süre ve teslim koşulları sözleşmeyle belirlenir; kişisel iletişim bilgileri ilanlarda yayımlanmaz.','İlanlar örnektir. Doğrudan eşleştirme, sözleşme ve ödeme henüz etkin değildir.');
+patch('catalog.mjs',".toLocaleLowerCase('tr-TR').trim()",".toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replaceAll('ı','i').trim()");
+patch('catalog.mjs',"if(!frag.childNodes.length)frag.append",`if(!g&&['aihm','avrupa insan haklari mahkemesi','insan haklari mahkemesi'].includes(q)){
+ const item=node('article');item.className='catalog-card';item.append(node('h3','Avrupa İnsan Hakları Mahkemesi'),node('p','Başvuru koşulları ve belgeler için ön değerlendirme isteyin.'),link('Ön değerlendirme iste','/basvuru?'+new URLSearchParams({module:'M04',service:'AİHM başvurusu — ön değerlendirme',group:'insanhaklari'})));frag.append(item);
+ if(!found.length)$('count').textContent='1 ön değerlendirme konusu bulundu';
+}
+if(!frag.childNodes.length)frag.append`);
+patch('catalog.mjs',"if(g||q||parent.value!=='')for(const e", "if(g||q||parent.value!=='')for(const e");
+const contact='<div class="front-imprint-links"><h3>Veri sorumlusu ve iletişim</h3><p>LarenLex</p><a href="mailto:netadalet@gmail.com">netadalet@gmail.com</a><p>E-posta ile kimlik belgesi, özel dosya veya parola göndermeyin.</p></div>';
+const home=read('index.html');assert.equal(home.split('<details class="front-disclosure front-imprint-details">').length,3);
+write('index.html',home.replaceAll('<details class="front-disclosure front-imprint-details">',contact+'<details class="front-disclosure front-imprint-details">'));
+const info='<details class="av-privacy-contact"><summary>Veri sorumlusu ve iletişim</summary><p>LarenLex · <a href="mailto:netadalet@gmail.com">netadalet@gmail.com</a></p><p>Hesap ve kişisel veri taleplerinizi bu adrese iletebilirsiniz. E-posta ile kimlik belgesi, özel dosya veya parola göndermeyin.</p></details>';
+for(const id of ['auth-form','intake-form'])patch('customer.html','<form id="'+id+'">',info+'<form id="'+id+'">');
+patch('workbench.html','<main id="av-content" tabindex="-1">','<main id="av-content" tabindex="-1">'+info);
+fs.appendFileSync('public/av-portal.css','\n.av-privacy-contact{margin:12px 0;padding:12px;border:1px solid #d5e0eb;border-radius:8px;overflow-wrap:anywhere}.av-privacy-contact summary{cursor:pointer;font-weight:600}.front-imprint-links a{overflow-wrap:anywhere}\n');
+// Preserve the original service route for the life of this document, without persisting form data.
+patch('av-portal.mjs',"function viewFromUrl(){",`
+if(mode==='customer'&&location.pathname==='/basvuru'&&(new URLSearchParams(location.search).has('module')||new URLSearchParams(location.search).has('service'))){
+ for(const a of document.querySelectorAll('.av-nav a[href="/hizmet-katalogu"],.av-tabs a[href="/hizmet-katalogu"]')){
+  if(a.closest('.av-nav')&&!a.querySelector('.av-nav-text')?.textContent.includes('Hizmet seçimi'))continue;
+  a.href=location.pathname+location.search;a.dataset.avView='new';(a.querySelector('.av-nav-text')||a).textContent='Başvuruya dön';
+ }
+}
+function viewFromUrl(){`);
