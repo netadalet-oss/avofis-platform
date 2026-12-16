@@ -25,11 +25,12 @@ jobs:
           cd "$RUNNER_TEMP/avofis-workspace"
           npm install --no-audit --no-fund --save-exact playwright@1.58.2
           npx playwright install --with-deps chromium
-          PORTAL_HOST=https://larenlex-is-platformu-kullanim-rehberi-aiyu9lbvr.vercel.app node portal-shell-browser.mjs
+          DUAL_HOME=yes PORTAL_HOST=https://larenlex-is-platformu-kullanim-rehberi-aiyu9lbvr.vercel.app node portal-shell-browser.mjs
           node portal-shell-browser.mjs
           PORTAL_HOST=https://larenlex-is-platformu-kullanim-rehberi-360k16yct.vercel.app node portal-shell-browser.mjs
           node portal-offer-browser.mjs
       - name: Check anonymous admin boundaries on the checked-out application
+        if: ${{ !cancelled() }}
         env:
           NEXT_PUBLIC_SUPABASE_URL: https://avofis-test.invalid
           NEXT_PUBLIC_SUPABASE_ANON_KEY: synthetic-test-key

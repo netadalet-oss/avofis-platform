@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 const host=process.env.PORTAL_HOST||'https://larenlex-is-platformu-kullanim-rehberi-ouo7u0huv.vercel.app';
 assert(/^https:\/\/larenlex-is-platformu-kullanim-rehberi-[a-z0-9]+\.vercel\.app$/.test(host)||['https://avofis.com','https://www.avofis.com'].includes(host));
+const dual=process.env.DUAL_HOME==='yes';
 const browser=await chromium.launch({headless:true});
 const uid='00000000-0000-4000-8000-000000000033';
 try{
@@ -26,11 +27,20 @@ try{
   const page=await ctx.newPage();page.setDefaultTimeout(15000);
   const errors=[];page.on('pageerror',e=>errors.push(String(e.message)));
   const visible=async(sel,want)=>{await page.locator(sel).waitFor({state:want?'visible':'hidden'});assert.equal(await page.locator(sel).isVisible(),want,sel);};
-  const go=async path=>{const r=await page.goto(host+path,{waitUntil:'domcontentloaded'});assert.equal(r.status(),200,path);await page.locator('#av-content').waitFor();await page.locator('.av-nav [aria-current=page]').waitFor({state:'attached'});};
+  const go=async path=>{const r=await page.goto(host+path,{waitUntil:'domcontentloaded'});assert.equal(r.status(),200,path);await page.locator('#av-content').waitFor();await page.locator(dual&&path==='/'?'#tab-larenlex[aria-current=page]':'.av-nav [aria-current=page]').waitFor({state:'attached'});};
   const nav=async view=>{if(name==='mobile')await page.locator('#av-menu-toggle').click();await page.locator('.av-nav [data-av-view="'+view+'"]').click();await page.locator('.av-nav [data-av-view="'+view+'"][aria-current=page]').waitFor({state:'attached'});if(name==='mobile')assert.equal(await page.locator('#av-menu-toggle').getAttribute('aria-expanded'),'false');};
   await go('/');
+  if(dual){
+   assert.equal(await page.locator('[data-home-panel]:visible h1').count(),1);
+   assert.equal(await page.locator('.ll-area').count(),5);
+   assert.equal(await page.locator('.dual-nav a[href*="admin.avofis.com"]').count(),0);
+   await page.click('#tab-avwork');await visible('#home-avwork',true);await visible('#home-larenlex',false);
+   assert.equal(await page.locator('[data-example-job]').count(),12);
+   await page.click('#tab-larenlex');await visible('#home-larenlex',true);
+  }else{
   assert.equal(await page.locator('main h1').count(),1);
   assert.equal(await page.locator('.av-card').count(),6);
+  }
   assert.equal(await page.locator('iframe').count(),0);
   assert.equal(await page.locator('.av-nav a[href*="admin.avofis.com"]').count(),0);
   assert.equal(await page.locator('a[href="https://admin.avofis.com/"]').count(),1);
