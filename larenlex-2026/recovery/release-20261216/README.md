@@ -1,6 +1,6 @@
 # AVOfis yayın adayı • 16 Aralık 2026
 
-[Önizleme](https://larenlex-is-platformu-kullanim-rehberi-ljas3n89j.vercel.app) · [Katalog](https://larenlex-is-platformu-kullanim-rehberi-ljas3n89j.vercel.app/hizmet-katalogu) · [AvWork](https://larenlex-is-platformu-kullanim-rehberi-ljas3n89j.vercel.app/#avwork)
+[Önizleme](https://larenlex-is-platformu-kullanim-rehberi-3e954ckn4.vercel.app) · [Katalog](https://larenlex-is-platformu-kullanim-rehberi-3e954ckn4.vercel.app/hizmet-katalogu) · [AvWork](https://larenlex-is-platformu-kullanim-rehberi-3e954ckn4.vercel.app/#avwork)
 
 ## Kaynaklar
 

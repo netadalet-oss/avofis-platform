@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {chromium} from 'playwright';
-const host=process.env.CATALOG_HOST||'https://larenlex-is-platformu-kullanim-rehberi-ljas3n89j.vercel.app';
+const host=process.env.CATALOG_HOST||'https://larenlex-is-platformu-kullanim-rehberi-3e954ckn4.vercel.app';
 assert(/^https:\/\/(?:larenlex-is-platformu-kullanim-rehberi-[a-z0-9]+\.vercel\.app|(?:www\.)?avofis\.com)$/.test(host));
 const rules=JSON.parse(fs.readFileSync('publication.json','utf8'));
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM});

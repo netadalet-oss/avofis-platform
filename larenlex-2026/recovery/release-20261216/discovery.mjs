@@ -170,7 +170,7 @@ const judgments=sourceBox('ll-courts','İçtihat',[['Anayasa Mahkemesi','https:/
 for(const [i,id] of ['ll-aym','','ll-echr','ll-nl'].entries())if(id)judgments.querySelectorAll('a')[i].id=id;
 news.append(sources);
 const footer=section('ll-imprint');
-footer.append(el('strong','AVOfis · LarenLex'),a('Bize ulaşın','mailto:netadalet@gmail.com'),a('Kullanım rehberi','/portal-rehberi.html'),el('small','Veri sorumlusu LarenLex’tir. Gizli belgelerinizi e-postayla paylaşmayın. AVOfis, UYAP’tan bağımsızdır.'));
+footer.append(el('strong','AVOfis · LarenLex'),a('Bize ulaşın','mailto:netadalet@gmail.com'),a('Kullanım rehberi','/portal-rehberi.html'),el('small','Veri sorumlusu LarenLex’tir. Gizli belgelerinizi e-postayla paylaşmayın.'));
 ll.replaceChildren(welcome,catalog,applyArea,news,footer);
 ll.classList.add('desk');
 function showAnchor(){
