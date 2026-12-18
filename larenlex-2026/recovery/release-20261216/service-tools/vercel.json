@@ -1,7 +1,11 @@
 {
-  "buildCommand": "node contact-pipeline.mjs && node portal-shell-build.mjs && node bank-build.mjs && node improve.mjs",
+  "buildCommand": "node contact-pipeline.mjs && node portal-shell-build.mjs && node bank-build.mjs && node improve.mjs && node desk-build.mjs",
   "outputDirectory": "public",
   "rewrites": [
+    {
+      "source": "/yonetim/dosyalar",
+      "destination": "/desk.html"
+    },
     {
       "source": "/formlar",
       "destination": "/workbench.html"
