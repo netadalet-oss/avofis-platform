@@ -1,0 +1,22 @@
+name: AVOfis service tools
+on:
+  push:
+    branches: [work/avofis-menu-activation-20261211]
+    paths: ['larenlex-2026/recovery/release-20261216/service-tools/**','.github/workflows/avofis-service-tools.yml']
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          set -eu
+          cp larenlex-2026/recovery/release-20261216/service-tools/smoke.cjs "$RUNNER_TEMP/"
+          cd "$RUNNER_TEMP"
+          npm install --no-audit --no-fund --save-exact playwright@1.58.2
+          npx playwright install --with-deps chromium
+          node smoke.cjs

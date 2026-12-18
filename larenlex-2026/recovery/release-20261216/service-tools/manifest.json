@@ -1,0 +1,169 @@
+{
+  "preview": "larenlex-is-platformu-kullanim-rehberi-a4esa0g00.vercel.app",
+  "files": [
+    {
+      "file": "api/collect.mjs",
+      "sha": "f99f4328052302b1689ae1f038e5699707f47c57"
+    },
+    {
+      "file": "api/v2/public/capabilities.js",
+      "sha": "d8dce17f2f3944a2dbd2202d2f63723bfaf87728"
+    },
+    {
+      "file": "api/v2/public/triage.js",
+      "sha": "55092ce7427a767e98939cab37d00a3cf09428db"
+    },
+    {
+      "file": "api/v3/public/preparation.js",
+      "sha": "9cb72b76eeffe5de190b1cba8587a81b897e7467"
+    },
+    {
+      "file": "bank-build.mjs",
+      "sha": "e0bdcbc5a0cc3d052295fcfd49c47b043e5db45b"
+    },
+    {
+      "file": "build.mjs",
+      "sha": "c4690b18d78313d4a5a39b08128f9820604860a9"
+    },
+    {
+      "file": "catalog-build.mjs",
+      "sha": "e65683238c61da94a89d68b39c4652977d49e5a2"
+    },
+    {
+      "file": "catalog.css",
+      "sha": "f59702b0c9fe1ec1ae4760d214b069d88ceadbe2"
+    },
+    {
+      "file": "catalog.html",
+      "sha": "fdd564df4a1c8c683b54ad5187ef7722be84661a"
+    },
+    {
+      "file": "catalog.mjs",
+      "sha": "c6cf531ced597801619c2ae75b09ec39551ea157"
+    },
+    {
+      "file": "contact-build.mjs",
+      "sha": "1bc79286bb41635f28f9715279648a5c5a5c4724"
+    },
+    {
+      "file": "contact-customer.html",
+      "sha": "43624028c0c8a85126eed8ded90f2e6f8e9f43f5"
+    },
+    {
+      "file": "contact-customer.mjs",
+      "sha": "099907bbff5d48585ab0f9b589962809c1cb5b52"
+    },
+    {
+      "file": "contact-pipeline.mjs",
+      "sha": "b1b8db11bd5589d7f2fd470d6627a314303fb6d3"
+    },
+    {
+      "file": "customer-config.mjs",
+      "sha": "4da065164623161877b8cde8f90bb19e8bfcf472"
+    },
+    {
+      "file": "customer.css",
+      "sha": "1135758b02904fdbe7b95a5e00c6403f3b53f85c"
+    },
+    {
+      "file": "customer.html",
+      "sha": "6dc5b23adee5aee5933d7fba697d63fadbb2de92"
+    },
+    {
+      "file": "customer.mjs",
+      "sha": "bcca1b43ebab7d2d809a2988d8a4d7010041163d"
+    },
+    {
+      "file": "improve.mjs",
+      "sha": "fa3a34d692fd0db6cc3d306cb7dda2c102409149"
+    },
+    {
+      "file": "index.html",
+      "sha": "28fb12a691b2ea364321970d90bcfb5f98828a6e"
+    },
+    {
+      "file": "lib/triage-policy.js",
+      "sha": "add4f51a1463b0fb912e45b222cac675013dbf08"
+    },
+    {
+      "file": "navigation-build.mjs",
+      "sha": "ebbed199822695535969296cde091d15b1989cfd"
+    },
+    {
+      "file": "p02-triage.css",
+      "sha": "ab7c7c2cb72f3c81a0389e99f841a1f2f29e6343"
+    },
+    {
+      "file": "p02-triage.mjs",
+      "sha": "075ffeaf56c04d1fa92c354d695e659621777e60"
+    },
+    {
+      "file": "p03-preparation.mjs",
+      "sha": "3925ea58ad00c3d100cc017db3af92daea9df697"
+    },
+    {
+      "file": "package.json",
+      "sha": "d18cdc34301a3541bbe38b763bc72f826aa50a37"
+    },
+    {
+      "file": "portal-shell-build.mjs",
+      "sha": "ca4e7f357b67424a141da8342f8dac32e1792bc6"
+    },
+    {
+      "file": "s10-scope.css",
+      "sha": "e8b533c310067dbdd5fe626315df0fef2bc0587e"
+    },
+    {
+      "file": "s11.css",
+      "sha": "b7ea1d5840090e97184c95ac7cd1823f48f377b9"
+    },
+    {
+      "file": "s11.js",
+      "sha": "0464e6ab718bbddb96985dce83cb725cc4f9b29e"
+    },
+    {
+      "file": "s11_2_editorial.css",
+      "sha": "7e977fa0760a9dea1278afd27628c9b031872968"
+    },
+    {
+      "file": "s11_2_editorial.js",
+      "sha": "f4794fd8ee362446c1d3b2e3223cf4acf78cc65c"
+    },
+    {
+      "file": "s13.css",
+      "sha": "9cdd8259d701343760ab6a993150e0c92fb1d905"
+    },
+    {
+      "file": "s14.css",
+      "sha": "a50cf85299c9e2270952e20c2543d95e58c15109"
+    },
+    {
+      "file": "service-search.mjs",
+      "sha": "da74616f69938bc30c24f360e8912f7f82cb6862"
+    },
+    {
+      "file": "vercel.json",
+      "sha": "6c5206747da11a6f23addf12b8c5c03710504acd"
+    },
+    {
+      "file": "workbench-config.mjs",
+      "sha": "600f05ef111edcd79060f128a0b078a4927592fa"
+    },
+    {
+      "file": "workbench-export.mjs",
+      "sha": "dfcf8d98cc26d331a43ed408bb2a4b1b298543e7"
+    },
+    {
+      "file": "workbench.css",
+      "sha": "5698a77bda6c5bfb9a9cd551d0f34b17f439f33a"
+    },
+    {
+      "file": "workbench.html",
+      "sha": "7b3be8b624f42864c542b24209a0027f600a7277"
+    },
+    {
+      "file": "workbench.mjs",
+      "sha": "9995b0d9da9ebf4cce7954cdf4ce88b11d7da7c7"
+    }
+  ]
+}
