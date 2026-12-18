@@ -78,15 +78,6 @@ for(const link of document.querySelectorAll('[data-example-filter]'))link.addEve
 run();
 
 // Quick access never stores a case reference or user-entered search.
-const quick=el('nav',null,'ll-quick');quick.setAttribute('aria-label','Sık kullanılan işlemler');
-for(const [title,href] of [['Dosyalarım','/dosyalarim?view=files'],['Başvurularım','/dosyalarim'],['Yeni başvuru','/hizmet-katalogu'],['Evrak hazırlama','/formlar'],['Tekliflerim','/dosyalarim?view=offers']])quick.append(a(title,href));
-$('#home-larenlex').prepend(quick);
-$('.ll-hero h1').textContent='Hukuki işlem merkezi';
-$('.ll-hero .front-kicker').textContent='LarenLex · Özel hizmet portalı';
-const lead=$('.ll-hero .front-intro > h1 + p');
-if(lead)lead.textContent='Konuyu veya hizmet kodunu girin. Arama yalnızca LarenLex kataloğunu kapsar.';
-const infoLine=el('p','Bu portal UYAP’a bağlı değildir. Resmî yargı dosyalarına erişmez.','ll-disclaimer');
-intro.append(infoLine);
 const list=$('#aw-listings');
 nav.after(list);
 $('.aw-hero h1').textContent='AvWork nasıl çalışır?';
@@ -129,3 +120,53 @@ more.append(el('summary','Tüm AvWork işlemleri'));
 const menu=$('[data-home-menu=avwork] .dual-nav').cloneNode(true);
 for(const node of menu.querySelectorAll('[id]'))node.removeAttribute('id');
 more.append(menu);nav.after(more);
+
+// A single, ordered overview for both widths.
+const ll=$('#home-larenlex');
+const section=(id,title)=>{
+ const block=el('section',null,'desk-section');block.id=id;
+ if(title)block.append(el('h2',title));
+ return block;
+};
+const welcome=section('ll-intro');
+welcome.append(el('h1','LarenLex'),el('p','Türkiye ve Avrupa ile ilgili hukuki işlemleriniz için hizmet bulun, ön başvurunuzu hazırlayın ve başvurularınızı hesabınızdan takip edin.'),search);
+const catalog=section('hukuk-konulari','Hizmetler');
+const legalGroups=el('div',null,'desk-categories');
+for(const [i,b] of blocks.entries()){
+ b.className="desk-item ll-area";b.name='legal-area';
+ b.querySelector('summary').replaceChildren(el('strong',areas[i][0]));
+ b.addEventListener('toggle',()=>{if(b.open)for(const peer of blocks)if(peer!==b)peer.open=false});
+ legalGroups.append(b);
+}
+catalog.append(legalGroups,a('Tüm hizmetleri incele →','/hizmet-katalogu'));
+const applyArea=section('ll-process','Başvuru ve takip');
+applyArea.append(el('p','Hizmeti seçin, talebinizi kısaca yazın ve hesabınızı doğrulayarak gönderin. Yanıtları Başvurularım bölümünden izleyebilirsiniz.'));
+const actions=el('div',null,'desk-actions');
+actions.append(a('Başvuru başlat','/hizmet-merkezi'),a('Başvurularım','/dosyalarim'),a('Form ve belgeler','/formlar'));
+applyArea.append(actions,el('small','Ön başvuru resmî işlem başlatmaz ve süreleri durdurmaz. Çevrimiçi ödeme henüz açık değildir.'));
+const news=section('ll-agenda','Hukuk gündemi, mevzuat ve içtihat');
+const sources=el('div',null,'desk-sources');
+function sourceBox(id,title,links){
+ const panel=el('details',null,'desk-item');panel.id=id;panel.name='desk-source';panel.append(el('summary',title));
+ for(const [text,href] of links)panel.append(a(text,href));
+ sources.append(panel);return panel;
+}
+const articles=[...document.querySelectorAll('#ll-news article')].map(e=>[e.querySelector('h3').textContent,e.querySelector('a').href]);
+sourceBox('ll-news','Hukuk gündemi',articles.slice(0,3).concat([['Tüm yayınlar ve makaleler','/hukuk-yayinlari']]));
+sourceBox('ll-sources','Mevzuat',[['Türkiye · Mevzuat Bilgi Sistemi','https://www.mevzuat.gov.tr/'],['Türkiye · Resmî Gazete','https://www.resmigazete.gov.tr/'],['Hollanda · Wettenbank','https://wetten.overheid.nl/'],['Avrupa Birliği · EUR-Lex','https://eur-lex.europa.eu/']]);
+const judgments=sourceBox('ll-courts','İçtihat',[['Anayasa Mahkemesi','https://kararlarbilgibankasi.anayasa.gov.tr/'],['Yargıtay','https://karararama.yargitay.gov.tr/'],['AİHM · HUDOC','https://hudoc.echr.coe.int/'],['Hollanda · Rechtspraak','https://uitspraken.rechtspraak.nl/'],['Avrupa Birliği Adalet Divanı','https://curia.europa.eu/']]);
+for(const [i,id] of ['ll-aym','','ll-echr','ll-nl'].entries())if(id)judgments.querySelectorAll('a')[i].id=id;
+news.append(sources);
+const footer=section('ll-imprint','Künye');
+footer.append(el('p','LarenLex · AVOfis özel hukuk hizmetleri portalı'),a('netadalet@gmail.com','mailto:netadalet@gmail.com'),el('small','Veri sorumlusu LarenLex’tir. E-postayla gizli belge göndermeyin. Bu portal UYAP’a bağlı değildir.'),a('Kullanım rehberi','/portal-rehberi.html'));
+ll.replaceChildren(welcome,catalog,applyArea,news,footer);
+ll.classList.add('desk');
+function showAnchor(){
+ const id=location.hash.slice(1);
+ if(!id.startsWith('ll-'))return;
+ const target=document.getElementById(id);
+ if(!target||!ll.contains(target))return;
+ const panel=target.closest('details');if(panel)panel.open=true;
+ requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+}
+window.addEventListener('hashchange',showAnchor);showAnchor();

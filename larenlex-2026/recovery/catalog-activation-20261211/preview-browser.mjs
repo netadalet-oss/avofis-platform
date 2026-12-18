@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {chromium} from 'playwright';
-const host=process.env.CATALOG_HOST||'https://larenlex-is-platformu-kullanim-rehberi-pvsubwlv4.vercel.app';
+const host=process.env.CATALOG_HOST||'https://larenlex-is-platformu-kullanim-rehberi-l8p37oatn.vercel.app';
 assert(/^https:\/\/(?:larenlex-is-platformu-kullanim-rehberi-[a-z0-9]+\.vercel\.app|(?:www\.)?avofis\.com)$/.test(host));
 const rules=JSON.parse(fs.readFileSync('publication.json','utf8'));
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM});
@@ -68,6 +68,17 @@ try {
  assert.equal(await p.locator('link[rel="canonical"]').getAttribute('href'),'https://avofis.com/');
  assert.equal(await p.locator('meta[name=description]').getAttribute('content'),await p.locator('meta[property="og:description"]').getAttribute('content'));
  assert.equal(await p.locator('.ll-area').count(),5);assert.equal(await p.locator('a[href="mailto:netadalet@gmail.com"]').count(),2);
+ const overview=p.locator('#home-larenlex > section');
+ assert.deepEqual(await overview.evaluateAll(ns=>ns.map(n=>n.id)),['ll-intro','hukuk-konulari','ll-process','ll-agenda','ll-imprint']);
+ const bounds=await overview.evaluateAll(ns=>ns.map(n=>n.getBoundingClientRect().toJSON()));
+ assert(bounds.every((b,i)=>b.height>0&&(!i||b.top>=bounds[i-1].bottom-1)));
+ assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+ for(const item of await p.locator('.desk-categories > details').all()){
+ await item.locator(':scope > summary').click();assert.equal(await p.locator('.desk-categories > details[open]').count(),1);
+ assert(await item.locator('a:visible').count()>0);await item.locator(':scope > summary').click();
+ }
+ await p.locator('#ll-sources summary').click();assert.equal(await p.locator('#ll-sources a:visible').count(),4);
+ console.log('overview',width,bounds.map(b=>Math.round(b.height)));
  await p.locator('.ll-finder input').first().fill('P4/254');await p.locator('.ll-finder button').first().click();
  await p.waitForURL(u=>u.pathname==='/hizmet-katalogu');
  await cards.first().waitFor({state:'attached'});assert.deepEqual(await ids(),['P4/254']);
