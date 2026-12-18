@@ -129,25 +129,34 @@ const section=(id,title)=>{
  return block;
 };
 const welcome=section('ll-intro');
-welcome.append(el('h1','LarenLex'),el('p','Türkiye ve Avrupa ile ilgili hukuki işlemleriniz için hizmet bulun, ön başvurunuzu hazırlayın ve başvurularınızı hesabınızdan takip edin.'),search);
+welcome.append(el('h1','LarenLex'),el('p','Türkiye ve Avrupa’daki hukuki işlemleriniz için hizmet arayın ve başvurunuzu takip edin.'),search);
 const catalog=section('hukuk-konulari','Hizmetler');
+const glyphs=[
+'M3 12h18M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M12 2c-6 6-6 14 0 20 6-6 6-14 0-20',
+'M12 3v17M6 21h12M3 7l9-2 9 2M5 7l-4 8h8L5 7m14 0-4 8h8l-4-8M1 15q4 5 8 0m6 0q4 5 8 0',
+'M5 2h10l4 4v16H5zM14 2v5h5M8 11h8m-8 4h6m-6 4h4',
+'M2 11l10-9 10 9M5 9v12h14V9M10 21v-7h4v7',
+'M3 6h18v15H3zM8 6V3h8v3M3 11q9 5 18 0M12 12v4'
+];
 const legalGroups=el('div',null,'desk-categories');
 for(const [i,b] of blocks.entries()){
  b.className="desk-item ll-area";b.name='legal-area';
- b.querySelector('summary').replaceChildren(el('strong',areas[i][0]));
+ const icon=el('span',null,'topic-icon');icon.setAttribute('aria-hidden','true');
+ icon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+glyphs[i]+'"/></svg>';
+ b.querySelector('summary').replaceChildren(icon,el('strong',areas[i][0]));
  b.addEventListener('toggle',()=>{if(b.open)for(const peer of blocks)if(peer!==b)peer.open=false});
  if(i===3)b.insertBefore(a('Aile ve miras işlemlerini incele','/hizmet-katalogu?group=aile'),b.lastElementChild);
  if(i===0)b.insertBefore(a('Gümrük vergisi ve ceza itirazlarını incele','/hizmet-katalogu?group=gumruk'),b.lastElementChild);
  if(i===4)b.insertBefore(a('Sosyal yardım ve emeklilik başvurularını incele','/hizmet-katalogu?group=sosyal'),b.lastElementChild);
  legalGroups.append(b);
 }
-catalog.append(legalGroups,a('Tüm hizmetleri incele →','/hizmet-katalogu'));
+catalog.append(legalGroups,a('Tüm hizmetler →','/hizmet-katalogu'));
 const applyArea=section('ll-process','Başvuru ve takip');
-applyArea.append(el('p','Hizmeti seçin, talebinizi kısaca yazın ve hesabınızı doğrulayarak gönderin. Yanıtları Başvurularım bölümünden izleyebilirsiniz.'));
+applyArea.append(el('p','Talebinizi yazın, hesabınızı doğrulayın ve gönderin.'));
 const actions=el('div',null,'desk-actions');
-actions.append(a('Başvuru başlat','/hizmet-merkezi'),a('Başvurularım','/dosyalarim'),a('Form ve belgeler','/formlar'));
+actions.append(a('Başvuru başlat','/hizmet-merkezi'),a('Başvurularım','/dosyalarim'),a('Belgeler','/formlar'));
 applyArea.append(actions,el('small','Ön başvuru resmî işlem başlatmaz ve süreleri durdurmaz. Çevrimiçi ödeme henüz açık değildir.'));
-const news=section('ll-agenda','Hukuk gündemi, mevzuat ve içtihat');
+const news=section('ll-agenda','Hukuk kaynakları');
 const sources=el('div',null,'desk-sources');
 function sourceBox(id,title,links){
  const panel=el('details',null,'desk-item');panel.id=id;panel.name='desk-source';panel.append(el('summary',title));
@@ -161,7 +170,7 @@ const judgments=sourceBox('ll-courts','İçtihat',[['Anayasa Mahkemesi','https:/
 for(const [i,id] of ['ll-aym','','ll-echr','ll-nl'].entries())if(id)judgments.querySelectorAll('a')[i].id=id;
 news.append(sources);
 const footer=section('ll-imprint','Künye');
-footer.append(el('p','LarenLex · AVOfis özel hukuk hizmetleri portalı'),a('netadalet@gmail.com','mailto:netadalet@gmail.com'),el('small','Veri sorumlusu LarenLex’tir. E-postayla gizli belge göndermeyin. Bu portal UYAP’a bağlı değildir.'),a('Kullanım rehberi','/portal-rehberi.html'));
+footer.append(el('p','LarenLex · AVOfis'),a('netadalet@gmail.com','mailto:netadalet@gmail.com'),el('small','Veri sorumlusu LarenLex’tir. E-postayla gizli belge göndermeyin. Bu portal UYAP’a bağlı değildir.'),a('Kullanım rehberi','/portal-rehberi.html'));
 ll.replaceChildren(welcome,catalog,applyArea,news,footer);
 ll.classList.add('desk');
 function showAnchor(){
