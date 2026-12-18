@@ -1,0 +1,9 @@
+# AVOfis tahsilat önizlemesi
+
+https://larenlex-is-platformu-kullanim-rehberi-48jm7lre9.vercel.app/collection-admin.html
+
+Önizlemede gerçek kimlik bilgileri kullanmayın. İlk kurulumda ayrı bir test Supabase projesinde mevcut teklif şemasının üzerine collections.sql dosyasını tek işlemde uygulayın. Müşteri yapılandırması ve sunucu aynı projeyi kullanmalı. tests/collections.sql yalnız boş tahsilat şemasıyla mevcut teklif tabloları üzerinde çalışır ve geri alınır. node tests/collect.test.mjs dış bağlantısız servis testidir.
+
+Sunucuda AV_MODE=test (üretimde live), AV_SUPABASE_URL ve AV_ANON_KEY tanımlayın. Havale için AV_IBAN (NL) ve AV_BENEFICIARY gerekir. iDEAL için AV_STRIPE_KEY, AV_WEBHOOK_SECRET ve AV_SERVICE_KEY yalnız sunucu gizli değişkenleridir. Stripe Checkout API sürümü allowed_payment_method_types desteklemeli. Stripe webhook adresi /api/collect, olaylar checkout.session.completed ve checkout.session.async_payment_succeeded. Test ve canlı sırları ayırın. Tutar EUR ve nihai teklif bedelidir. Vergi ve fatura işlemlerini ayrıca doğrulayın.
+
+Yönetici TOTP ile giriş yaparak FORM_READY aşamasında başvuru UUID'sini ve sürümü kontrol eder. Müşteri parola ile giriş yapıp teklifte yöntem seçer. Havale onayı için banka ekstresinde aynı referans, EUR tutarı ve benzersiz işlem numarası aranır. Dekont tek başına yeterli değildir. Ödenmiş iDEAL bildirimi veya yönetici onayı dosyayı açar. Süresi geçmiş oturumlar, teklif değişiklikleri, iadeler ve mükerrer para girişleri manuel inceleme gerektirir. Yöntem kilidini banka ve Stripe kontrolü olmadan değiştirmeyin. Gerçek bankaya bağlantı, canlı webhook ve bildirim teslimatı doğrulanmadan üretime almayın.
