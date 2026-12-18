@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {chromium} from 'playwright';
-const host=process.env.CATALOG_HOST||'https://larenlex-is-platformu-kullanim-rehberi-3e954ckn4.vercel.app';
+const host=process.env.CATALOG_HOST||'https://larenlex-is-platformu-kullanim-rehberi-1kr2tz8ko.vercel.app';
 assert(/^https:\/\/(?:larenlex-is-platformu-kullanim-rehberi-[a-z0-9]+\.vercel\.app|(?:www\.)?avofis\.com)$/.test(host));
 const rules=JSON.parse(fs.readFileSync('publication.json','utf8'));
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM});
@@ -65,50 +65,22 @@ try {
  await p.waitForFunction(()=>document.querySelector('#service')?.value==='P4/254'&&document.querySelectorAll('#form option').length>1);
  assert(await p.locator('#service option').count()<=5);
  await p.goto(host+'/#larenlex');
- await p.locator('.ll-finder input').first().waitFor();
+ await p.locator('#home-larenlex').waitFor();
+ assert.equal(await p.locator('#home-larenlex .front-category-card').count()>0,true);
+ assert.equal(await p.locator('script[src*="discovery."],link[href*="discovery."]').count(),0);
+ assert.equal(await p.locator('a[href^="mailto:"]').count(),2);
  assert.equal(await p.title(),'AVOfis · LarenLex ve AvWork');
  assert.equal(await p.locator('link[rel="canonical"]').getAttribute('href'),'https://avofis.com/');
  assert.equal(await p.locator('meta[name=description]').getAttribute('content'),await p.locator('meta[property="og:description"]').getAttribute('content'));
- assert.equal(await p.locator('.ll-area').count(),5);assert.equal(await p.locator('a[href="mailto:netadalet@gmail.com"]').count(),2);
- assert.deepEqual(await p.locator('.desk-categories > details > summary strong').allTextContents(),mainTitles);
  for(const id of ['#home-larenlex','#home-avwork']) assert.doesNotMatch(await p.locator(id).textContent(),/netadalet@gmail|künye/i);
- assert.match(await p.locator('#ll-intro').innerText(),/AvWork/);
- assert.match(await p.locator('#ll-process').innerText(),/ön başvurunuzu gönderin/);
- assert.doesNotMatch(await p.locator('#ll-process').innerText(),/ödeme|ücret/i);
- const overview=p.locator('#home-larenlex > section');
- assert.deepEqual(await overview.evaluateAll(ns=>ns.map(n=>n.id)),['ll-intro','hukuk-konulari','ll-process','ll-agenda','ll-imprint']);
- const bounds=await overview.evaluateAll(ns=>ns.map(n=>n.getBoundingClientRect().toJSON()));
- assert(bounds.every((b,i)=>b.height>0&&(!i||b.top>=bounds[i-1].bottom-1)));
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
- for(const item of await p.locator('.desk-categories > details').all()){
- await item.locator(':scope > summary').click();assert.equal(await p.locator('.desk-categories > details[open]').count(),1);
- assert(await item.locator('a:visible').count()>0);await item.locator(':scope > summary').click();
- }
- await p.locator('#ll-sources summary').click();assert.equal(await p.locator('#ll-sources a:visible').count(),4);
- console.log('overview',width,bounds.map(b=>Math.round(b.height)));
- await p.locator('.ll-finder input').first().fill('P4/254');await p.locator('.ll-finder button').first().click();
- await p.waitForURL(u=>u.pathname==='/hizmet-katalogu');
- await cards.first().waitFor({state:'attached'});assert.deepEqual(await ids(),['P4/254']);
  await p.goto(host+'/#avwork');
  await p.locator('#aw-market-query').waitFor();
  const count=()=>p.locator('[data-example-job]:visible').count();
- assert.equal(await count(),12);
- const save=p.locator('.aw-save').first();await save.click();
- await p.reload();await p.locator('.aw-tools button').last().click();
+ assert.equal(await count(),6);
+ await p.fill('#aw-market-query','Ticari sözleşmenin hukuki');
  assert.equal(await count(),1);
- await p.locator('[data-example-job]:visible .aw-save').click();assert.equal(await count(),0);
- await p.locator('.aw-tools button').first().click();
- await p.selectOption('.aw-tools select','az');
- const titles=await p.locator('[data-example-job] h3').allTextContents();
- assert.deepEqual(titles,[...titles].sort((a,b)=>a.localeCompare(b,'tr')));
- if(width<721)await p.click('.aw-filter-toggle');
-
- for(const key of ['family','level','place','mode','duration']){
- const field=p.locator('#aw-'+key);assert(await field.locator('option').count()<=5);
- await field.selectOption({index:1});const n=await count();assert(n>0&&n<12,key);await field.selectOption('');
- }
- await p.fill('#aw-market-query','kronolojisi');assert.equal(await count(),1);
- await p.click('#aw-listing-reset');assert.equal(await count(),12);
+ await p.click('#aw-listing-reset');assert.equal(await count(),6);
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'AvWork overflow');
   const links=p.locator('[data-example-job] a[href*="topic="]');
  assert.equal(await links.count(),12);

@@ -1,13 +1,13 @@
 # AVOfis yayın adayı • 16 Aralık 2026
 
-[Önizleme](https://larenlex-is-platformu-kullanim-rehberi-3e954ckn4.vercel.app) · [Katalog](https://larenlex-is-platformu-kullanim-rehberi-3e954ckn4.vercel.app/hizmet-katalogu) · [AvWork](https://larenlex-is-platformu-kullanim-rehberi-3e954ckn4.vercel.app/#avwork)
+[Önizleme](https://larenlex-is-platformu-kullanim-rehberi-1kr2tz8ko.vercel.app) · [Katalog](https://larenlex-is-platformu-kullanim-rehberi-1kr2tz8ko.vercel.app/hizmet-katalogu) · [AvWork](https://larenlex-is-platformu-kullanim-rehberi-1kr2tz8ko.vercel.app/#avwork)
 
 ## Kaynaklar
 
-Dağıtım manifesti 42 kaynak dosyanın Vercel içerik özetlerini içerir. Temel dağıtım `dpl_2o7Yu8AgnqMp6o3LcD5hEEwRQsam`. Aynı Vercel projesinde üretim alan adlarından bağımsız önizleme oluşturuldu. GitHub Next.js portalı bu dağıtımın derleme kökü değildir.
+Dağıtım manifesti 40 kaynak dosyanın Vercel içerik özetlerini içerir. Temel dağıtım `dpl_2o7Yu8AgnqMp6o3LcD5hEEwRQsam`. Aynı Vercel projesinde üretim alan adlarından bağımsız önizleme oluşturuldu. GitHub Next.js portalı bu dağıtımın derleme kökü değildir.
 
 - `catalog-activation-20261211/catalog.mjs` ve `portal-workspace-20261212/portal-shell-build.mjs` üst dizindeki ilgili klasörlerden alınır.
-- Bu dizindeki vercel.json, release-build.mjs, discovery.mjs, discovery.css, brief.mjs ve publication.json ile birlikte dağıtım köküne konur. Kalan kaynaklar manifestteki temel dağıtımdan alınır.
+- Bu dizindeki vercel.json, release-build.mjs, brief.mjs ve publication.json ile birlikte dağıtım köküne konur. Kalan kaynaklar manifestteki temel dağıtımdan alınır.
 - Derleme sırası contact-pipeline.mjs, portal-shell-build.mjs ve release-build.mjs. Son aşama public/services.json yayın listesini üretir. Veri tabanı şeması ve üretim kayıtları değişmez.
 
 ## Katalog
