@@ -129,7 +129,7 @@ const section=(id,title)=>{
  return block;
 };
 const welcome=section('ll-intro');
-welcome.append(el('h1','LarenLex'),el('p','LarenLex’te Türkiye ve Avrupa’daki hukuki işlemleriniz için hizmet bulun, başvurularınızı takip edin. AvWork’te uzmanlık alanlarını keşfedin ve iş talebinizi hazırlayın.'),search);
+welcome.append(el('h1','LarenLex'),el('p','AVOfis’te hukuki ihtiyaçlarınız için iki hizmet alanı bulunur. LarenLex ile Türkiye ve Avrupa’daki işlemleriniz için ön başvuru yapabilir, AvWork ile uzman desteği almak istediğiniz işi tarif edebilirsiniz.'),search);
 const catalog=section('hukuk-konulari','Hizmetler');
 const glyphs=[
 'M3 12h18M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M12 2c-6 6-6 14 0 20 6-6 6-14 0-20',
@@ -152,7 +152,7 @@ for(const [i,b] of blocks.entries()){
 }
 catalog.append(legalGroups,a('Tüm hizmetler →','/hizmet-katalogu'));
 const applyArea=section('ll-process','Başvuru ve takip');
-applyArea.append(el('p','İhtiyacınıza uygun hizmeti seçin, ön başvurunuzu kolayca oluşturun ve talebinizi bize iletin.'));
+applyArea.append(el('p','Hizmeti seçin, talebinizi kısaca açıklayın ve ön başvurunuzu gönderin. Başvurunuzun durumunu ve size iletilen yanıtları Başvurularım bölümünden takip edin.'));
 const actions=el('div',null,'desk-actions');
 actions.append(a('Başvuru başlat','/hizmet-merkezi'),a('Başvurularım','/dosyalarim'),a('Belgeler','/formlar'));
 applyArea.append(actions);
@@ -169,8 +169,8 @@ sourceBox('ll-sources','Mevzuat',[['Türkiye · Mevzuat Bilgi Sistemi','https://
 const judgments=sourceBox('ll-courts','İçtihat',[['Anayasa Mahkemesi','https://kararlarbilgibankasi.anayasa.gov.tr/'],['Yargıtay','https://karararama.yargitay.gov.tr/'],['AİHM · HUDOC','https://hudoc.echr.coe.int/'],['Hollanda · Rechtspraak','https://uitspraken.rechtspraak.nl/'],['Avrupa Birliği Adalet Divanı','https://curia.europa.eu/']]);
 for(const [i,id] of ['ll-aym','','ll-echr','ll-nl'].entries())if(id)judgments.querySelectorAll('a')[i].id=id;
 news.append(sources);
-const footer=section('ll-imprint','Künye');
-footer.append(el('p','LarenLex · AVOfis'),a('netadalet@gmail.com','mailto:netadalet@gmail.com'),el('small','Veri sorumlusu LarenLex’tir. E-postayla gizli belge göndermeyin. Bu portal UYAP’a bağlı değildir.'),a('Kullanım rehberi','/portal-rehberi.html'));
+const footer=section('ll-imprint');
+footer.append(el('strong','AVOfis · LarenLex'),a('Bize ulaşın','mailto:netadalet@gmail.com'),a('Kullanım rehberi','/portal-rehberi.html'),el('small','Veri sorumlusu LarenLex’tir. Gizli belgelerinizi e-postayla paylaşmayın. AVOfis, UYAP’tan bağımsızdır.'));
 ll.replaceChildren(welcome,catalog,applyArea,news,footer);
 ll.classList.add('desk');
 function showAnchor(){

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {chromium} from 'playwright';
-const host=process.env.CATALOG_HOST||'https://larenlex-is-platformu-kullanim-rehberi-bjbujppeu.vercel.app';
+const host=process.env.CATALOG_HOST||'https://larenlex-is-platformu-kullanim-rehberi-74idbtb2q.vercel.app';
 assert(/^https:\/\/(?:larenlex-is-platformu-kullanim-rehberi-[a-z0-9]+\.vercel\.app|(?:www\.)?avofis\.com)$/.test(host));
 const rules=JSON.parse(fs.readFileSync('publication.json','utf8'));
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM});
@@ -71,8 +71,9 @@ try {
  assert.equal(await p.locator('meta[name=description]').getAttribute('content'),await p.locator('meta[property="og:description"]').getAttribute('content'));
  assert.equal(await p.locator('.ll-area').count(),5);assert.equal(await p.locator('a[href="mailto:netadalet@gmail.com"]').count(),2);
  assert.deepEqual(await p.locator('.desk-categories > details > summary strong').allTextContents(),mainTitles);
+ for(const id of ['#home-larenlex','#home-avwork']) assert.doesNotMatch(await p.locator(id).textContent(),/netadalet@gmail|künye/i);
  assert.match(await p.locator('#ll-intro').innerText(),/AvWork/);
- assert.match(await p.locator('#ll-process').innerText(),/ön başvurunuzu kolayca oluşturun/);
+ assert.match(await p.locator('#ll-process').innerText(),/ön başvurunuzu gönderin/);
  assert.doesNotMatch(await p.locator('#ll-process').innerText(),/ödeme|ücret/i);
  const overview=p.locator('#home-larenlex > section');
  assert.deepEqual(await overview.evaluateAll(ns=>ns.map(n=>n.id)),['ll-intro','hukuk-konulari','ll-process','ll-agenda','ll-imprint']);

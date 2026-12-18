@@ -171,3 +171,6 @@ body.av-portal[data-home-mode=larenlex] .av-work{padding:10px!important}
 #home-larenlex.desk .desk-sources details[open]{grid-column:1/-1}
 #home-larenlex.desk #ll-imprint{gap:6px 12px}
 }
+#home-larenlex.desk #ll-imprint a{color:#075e61;font-weight:600;text-underline-offset:3px}
+#home-larenlex.desk #ll-imprint small{color:#485e69;font-size:12px;line-height:1.45}
+#home-larenlex.desk #ll-imprint strong{margin-right:auto}

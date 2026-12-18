@@ -257,3 +257,32 @@ for(const file of [...fs.readdirSync('public').filter(n=>n.endsWith('.html')&&n!
  let s=read(file);for(const [from,to] of copy)s=s.replaceAll(from,to);write(file,s);
 }
 write('portal-rehberi.html',read('portal-rehberi.html').replaceAll('kurum başvurusu ve çevrimiçi ödeme yapılmaz','kurumlara otomatik gönderim yapılmaz').replaceAll('çevrimiçi ödeme yapılmaz','taslaklar otomatik gönderilmez'));
+
+const visitorCopy=[
+ ['>netadalet@gmail.com<','>Bize ulaşın<'],
+ ['<p class="front-kicker">AVOfis</p><h2 id="aw-imprint-title">Portal künyesi','<h2 id="aw-imprint-title">AVOfis'],
+ ['<p class="front-kicker">AVOfis</p><h2 id="ll-imprint-title">Portal künyesi','<h2 id="ll-imprint-title">AVOfis'],
+ ['Özel kayıtlar yalnız doğrulanmış hesap ve sunucu yetkisiyle açılır.','Kayıtlarınızı görmek için hesabınıza giriş yapın.'],
+ ['Profesyonellere atanmış bağımsız iş dosyaları ve görev listesi henüz sağlayıcı / rol kabulünden geçmedi.','İş atamaları ve görev takibi henüz kullanıma açık değil.'],
+ ['İlan ve teklif modülü henüz etkinleştirilmedi. Bu alanda doğrulanmış, yayımlanmasına izin verilmiş hukuk işleri listelenecektir.','Şu anda başvuruya açık iş ilanı bulunmuyor. AvWork’te örnek işleri inceleyebilirsiniz.'],
+ ['Genel form şablonları, kontrol ekleri ve kaynak ilişkileri.','Dilekçe ve başvuru örneklerini ilgili belgelerle birlikte inceleyin.'],
+ ['Sağlayıcı yapılandırması kontrol ediliyor…','Giriş seçenekleri yükleniyor…'],
+ ['SMS ve WhatsApp tercihi kaydedilebilir; otomatik teslim sağlayıcının doğrulanmış bağlantısına ve maliyet kurallarına bağlıdır.','SMS ve WhatsApp tercihlerinizi kaydedebilirsiniz. Güncel bilgiler için hesabınızı takip edin.'],
+ ["Talebimin inceleme amacıyla AVOfis'in yetkili yönetim hesabına iletileceğini anladım.","Talebimin incelenmek üzere AVOfis ekibine iletileceğini anladım."],
+ ['Etkin doğrulama yöntemlerinden birini seçerek hesabınıza erişin.','Hesabınıza nasıl giriş yapmak istersiniz?'],
+ ['E-posta veya etkin diğer doğrulama yöntemiyle hesabınıza giriş yapın ve başvuruyu gönderin.','Başvurunuzu göndermek için giriş yapın.'],
+ ['Bildirim teslimi sağlayıcı bağlantısına bağlıdır.','Güncel bilgileri hesabınızdan takip edebilirsiniz.'],
+ [' Bildirim gönderimi sağlayıcı bağlantısına bağlıdır.',''],
+ ['Bu doğrulama sağlayıcısı henüz güvenli biçimde etkin değil.','Lütfen başka bir giriş yöntemi seçin.'],
+ ['Google giriş sağlayıcısı henüz etkin değil.','Şu anda Google ile giriş yapılamıyor.'],
+ ['Sağlayıcı yapılandırması: ','Giriş seçenekleri: '],
+ [' E-posta doğrulaması sunucu tarafından kontrol edilir; doğrulama ayarı ayrıca yönetimden teyit edilmelidir.',''],
+ ['Giriş sağlayıcıları doğrulanamadı.','Giriş seçenekleri yüklenemedi.'],
+ ['Planlanan iş birliği süreci','İş talebi hazırlama'],
+ ['Teklif ve müzakere yalnız yetkili üyeler için öngörülür.','Teklif görüşmeleri henüz açık değil.']
+];
+for(const file of fs.readdirSync('public').filter(n=>/\.(html|mjs)$/.test(n))){
+ let s=read(file);
+ for(const [from,to] of visitorCopy)s=s.replaceAll(from,to);
+ write(file,s);
+}
