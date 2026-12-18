@@ -33,11 +33,11 @@ function loadInventory(){
 span('catalog.mjs','// Internal','let services=', '');
 span('catalog.mjs','const hierarchy=',"const category=",`
 const hierarchy=[
- ['Türkiye – Avrupa Hukuku',['sinir','gumruk']],
- ['Yargı ve İnsan Hakları',['vergi','veri']],
- ['Özel Hukuk ve Ticaret',['borc','sozlesme','ticaret','banka','tuketici']],
- ['Danışmanlık ve Uyuşmazlık Çözümü',['uyusmazlik','aile','konut']],
- ['Yaşam ve Uluslararası Hareketlilik',['oturum','egitim','ulasim','calisma','sosyal']]
+ ['Türkiye–Avrupa belge ve gümrük işlemleri',['sinir','gumruk']],
+ ['Dava takibi, itiraz ve AİHM başvuruları',['vergi','veri','uyusmazlik']],
+ ['Sözleşme hazırlama ve alacak takibi',['borc','sozlesme','ticaret','banka','tuketici']],
+ ['Aile, miras ve konut danışmanlığı',['aile','konut']],
+ ['Oturum, çalışma ve sosyal yardım başvuruları',['oturum','egitim','ulasim','calisma','sosyal']]
 ];
 `);
 patch('catalog.mjs',"parent.add(new Option('Tüm hizmet grupları',''));",'');
@@ -118,7 +118,7 @@ patch('index.html','İş birliği nasıl yürütülür?','Planlanan iş birliği
 patch('index.html','AvWork, işverenler ile bağımsız hukuk profesyonelleri arasında hukuki araştırma, belge hazırlama ve uzmanlık odaklı iş birliği için tasarlanmıştır.','Araştırma, sözleşme incelemesi ve belge hazırlama alanlarında örnek işleri keşfedin. İşverenler kendi ihtiyaçları için ön talep iletebilir.');
 patch('index.html','İş kapsamı, ücret, süre ve teslim koşulları sözleşmeyle belirlenir; kişisel iletişim bilgileri ilanlarda yayımlanmaz.','İlanlar örnektir. Doğrudan eşleştirme, sözleşme ve ödeme henüz etkin değildir.');
 patch('catalog.mjs',".toLocaleLowerCase('tr-TR').trim()",".toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replaceAll('ı','i').trim()");
-patch('catalog.mjs',"if(!frag.childNodes.length)frag.append",`if(!g&&['aihm','avrupa insan haklari mahkemesi','insan haklari mahkemesi'].includes(q)){
+patch('catalog.mjs',"if(!frag.childNodes.length)frag.append",`if(!g&&((parent.value==='1'&&!q)||['aihm','avrupa insan haklari mahkemesi','insan haklari mahkemesi'].includes(q))){
  const item=node('article');item.className='catalog-card';item.append(node('h3','Avrupa İnsan Hakları Mahkemesi'),node('p','Başvuru koşulları ve belgeler için ön değerlendirme isteyin.'),link('Ön değerlendirme iste','/basvuru?'+new URLSearchParams({module:'M04',service:'AİHM başvurusu — ön değerlendirme',group:'insanhaklari'})));frag.append(item);
  if(!found.length)$('count').textContent='1 ön değerlendirme konusu bulundu';
 }
@@ -178,6 +178,7 @@ if(!g&&!q&&parent.value===''){
   const area=node('details');area.className='ll-topic';
   area.append(node('summary',name));
   for(const id of ids){const n=nodes.find(x=>x.dataset.group===id);if(n)area.append(n)}
+  if(ids.includes('uyusmazlik'))area.append(link('AİHM başvurusu için ön değerlendirme iste','/basvuru?'+new URLSearchParams({module:'M04',service:'AİHM başvurusu — ön değerlendirme',group:'insanhaklari'})));
   if(area.children.length>1)root.append(area);
  }
 }`);

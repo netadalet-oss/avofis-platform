@@ -10,11 +10,11 @@ const find=()=>location.assign('/hizmet-katalogu?'+new URLSearchParams({q:input.
 go.onclick=find;input.onkeydown=e=>{if(e.key==='Enter')find()};
 search.append(input,go);intro.append(search);
 const areas=[
- ['Türkiye – Avrupa Hukuku',['tr-eu','eu-tr']],
- ['Yargı ve İnsan Hakları',['echr','disputes']],
- ['Özel Hukuk ve Ticaret',['private','business','employment','property']],
- ['Danışmanlık ve Uyuşmazlık Çözümü',['advice']],
- ['Yaşam ve Uluslararası Hareketlilik',['mobility']]
+ ['Türkiye–Avrupa belge ve gümrük işlemleri',['tr-eu','eu-tr']],
+ ['Dava takibi, itiraz ve AİHM başvuruları',['echr','disputes']],
+ ['Sözleşme hazırlama ve alacak takibi',['private','business']],
+ ['Aile, miras ve konut danışmanlığı',['property','advice']],
+ ['Oturum, çalışma ve sosyal yardım başvuruları',['mobility','employment']]
 ];
 const priority=$('.front-priority-grid'),cards=new Map([...priority.querySelectorAll('[data-priority]')].map(e=>[e.dataset.priority,e]));
 const blocks=areas.map(([name,ids],i)=>{
@@ -136,6 +136,9 @@ for(const [i,b] of blocks.entries()){
  b.className="desk-item ll-area";b.name='legal-area';
  b.querySelector('summary').replaceChildren(el('strong',areas[i][0]));
  b.addEventListener('toggle',()=>{if(b.open)for(const peer of blocks)if(peer!==b)peer.open=false});
+ if(i===3)b.insertBefore(a('Aile ve miras işlemlerini incele','/hizmet-katalogu?group=aile'),b.lastElementChild);
+ if(i===0)b.insertBefore(a('Gümrük vergisi ve ceza itirazlarını incele','/hizmet-katalogu?group=gumruk'),b.lastElementChild);
+ if(i===4)b.insertBefore(a('Sosyal yardım ve emeklilik başvurularını incele','/hizmet-katalogu?group=sosyal'),b.lastElementChild);
  legalGroups.append(b);
 }
 catalog.append(legalGroups,a('Tüm hizmetleri incele →','/hizmet-katalogu'));

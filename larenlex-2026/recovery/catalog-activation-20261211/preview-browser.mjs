@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {chromium} from 'playwright';
-const host=process.env.CATALOG_HOST||'https://larenlex-is-platformu-kullanim-rehberi-l8p37oatn.vercel.app';
+const host=process.env.CATALOG_HOST||'https://larenlex-is-platformu-kullanim-rehberi-ecblfjd4k.vercel.app';
 assert(/^https:\/\/(?:larenlex-is-platformu-kullanim-rehberi-[a-z0-9]+\.vercel\.app|(?:www\.)?avofis\.com)$/.test(host));
 const rules=JSON.parse(fs.readFileSync('publication.json','utf8'));
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM});
@@ -37,6 +37,8 @@ try {
  assert.deepEqual(await ids(),['P5/221']);
  assert.match(await p.locator('[data-service] h3').first().innerText(),/Kaza sonrası/);
  await p.click('#reset');
+ const mainTitles=await p.locator('#results > .ll-topic > summary').allTextContents();
+ assert.deepEqual(mainTitles,await p.locator('#category-parent option').allTextContents());
  const parents=p.locator('#category-parent option');
  assert.equal(await parents.count(),5);
  const seen=[];
@@ -68,6 +70,7 @@ try {
  assert.equal(await p.locator('link[rel="canonical"]').getAttribute('href'),'https://avofis.com/');
  assert.equal(await p.locator('meta[name=description]').getAttribute('content'),await p.locator('meta[property="og:description"]').getAttribute('content'));
  assert.equal(await p.locator('.ll-area').count(),5);assert.equal(await p.locator('a[href="mailto:netadalet@gmail.com"]').count(),2);
+ assert.deepEqual(await p.locator('.desk-categories > details > summary strong').allTextContents(),mainTitles);
  const overview=p.locator('#home-larenlex > section');
  assert.deepEqual(await overview.evaluateAll(ns=>ns.map(n=>n.id)),['ll-intro','hukuk-konulari','ll-process','ll-agenda','ll-imprint']);
  const bounds=await overview.evaluateAll(ns=>ns.map(n=>n.getBoundingClientRect().toJSON()));

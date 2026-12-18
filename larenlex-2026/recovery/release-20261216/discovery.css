@@ -121,3 +121,6 @@ body.av-portal #home-larenlex.desk:not([hidden]){display:grid!important;grid-tem
 .desk-sources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 #home-larenlex.desk #ll-imprint{background:#f5f8fb!important}
 @media(max-width:720px){body.av-portal #home-larenlex.desk .desk-section{padding:16px!important}body.av-portal #home-larenlex.desk .desk-sources{grid-template-columns:1fr;gap:0}.desk-actions a:first-child{width:100%;text-align:center}.desk-actions a{flex:auto;text-align:center;font-size:14px}body.av-portal #home-larenlex.desk .ll-finder input{font-size:16px;padding:8px}body.av-portal #home-larenlex.desk .ll-finder button{padding:11px 10px;font-size:14px}body[data-home-mode=larenlex] .dual-tabs small{display:none!important}}
+body.av-portal #results .ll-topic>a.catalog-action{display:block;margin:12px 14px;padding:12px 14px;background:#edf5fa;color:#174768;font-weight:600;white-space:normal}
+body.av-portal #category-parent{min-height:12rem}
+@media(max-width:600px){body.av-portal #category-parent{min-height:17rem;font-size:14px}}
