@@ -24,7 +24,7 @@ const blocks=areas.map(([name,ids],i)=>{
 });
 priority.replaceChildren(...blocks);priority.classList.add('ll-areas');
 const nav=el('nav',null,'aw-links');nav.setAttribute('aria-label','AvWork hızlı erişim');
-for(const [title,href] of [['İş bul','#aw-listings'],['Profesyonel bul','/isveren?view=find'],['İşlerim','/profesyonel?view=work'],['Mesajlar','/dosyalarim?view=offers&area=avwork'],['Finans ve sözleşmeler','#aw-payment']])nav.append(a(title,href));
+for(const [title,href] of [['İş bul','#aw-listings'],['Profesyonel bul','/isveren?view=find'],['İşlerim','/profesyonel?view=work'],['Mesajlar','/dosyalarim?view=offers&area=avwork'],['Teslim ve takip','#aw-payment']])nav.append(a(title,href));
 $('#home-avwork').prepend(nav);
 const grid=$('#aw-listings .front-listing-grid'),jobs=[...grid.querySelectorAll('[data-example-job]')];
 const box=el('div',null,'aw-market-layout'),filters=el('aside',null,'aw-market-filters'),results=el('div',null,'aw-market-results');
@@ -49,8 +49,8 @@ function update(){
  category.hidden=category.labels[0].hidden=!family.value;
 }
 update();
-const choices={level:['Başlangıç','Orta','Uzman'],fee:['Sabit ücret','Saatlik'],place:['Türkiye','Hollanda','Uluslararası'],mode:['Uzaktan','Hibrit','Yerinde']};
-for(const [id,title] of [['level','Deneyim'],['fee','Ücret türü'],['place','Konum'],['mode','Çalışma biçimi']])field(id,title,choices[id].map(x=>[x,x]));
+const choices={level:['Başlangıç','Orta','Uzman'],duration:['Tek seferlik','Düzenli'],place:['Türkiye','Hollanda','Uluslararası'],mode:['Uzaktan','Hibrit','Yerinde']};
+for(const [id,title] of [['level','Deneyim'],['duration','İşin süresi'],['place','Konum'],['mode','Çalışma biçimi']])field(id,title,choices[id].map(x=>[x,x]));
 const examples={'case-law':[2,1,2,0],legislation:[1,0,0,0],contract:[2,0,1,1],file:[0,1,0,2],agreement:[2,0,2,0],report:[1,1,1,0],'nl-tr':[2,1,1,0],'tr-en':[1,0,2,0],privacy:[2,1,1,1],business:[1,0,0,1],chronology:[0,1,0,0],summary:[0,0,2,0]};
 for(const card of jobs){
  const opts=examples[card.dataset.exampleTopic];const tags=el('div',null,'aw-tags');
@@ -129,7 +129,7 @@ const section=(id,title)=>{
  return block;
 };
 const welcome=section('ll-intro');
-welcome.append(el('h1','LarenLex'),el('p','Türkiye ve Avrupa’daki hukuki işlemleriniz için hizmet arayın ve başvurunuzu takip edin.'),search);
+welcome.append(el('h1','LarenLex'),el('p','LarenLex’te Türkiye ve Avrupa’daki hukuki işlemleriniz için hizmet bulun, başvurularınızı takip edin. AvWork’te uzmanlık alanlarını keşfedin ve iş talebinizi hazırlayın.'),search);
 const catalog=section('hukuk-konulari','Hizmetler');
 const glyphs=[
 'M3 12h18M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M12 2c-6 6-6 14 0 20 6-6 6-14 0-20',
@@ -152,10 +152,10 @@ for(const [i,b] of blocks.entries()){
 }
 catalog.append(legalGroups,a('Tüm hizmetler →','/hizmet-katalogu'));
 const applyArea=section('ll-process','Başvuru ve takip');
-applyArea.append(el('p','Talebinizi yazın, hesabınızı doğrulayın ve gönderin.'));
+applyArea.append(el('p','İhtiyacınıza uygun hizmeti seçin, ön başvurunuzu kolayca oluşturun ve talebinizi bize iletin.'));
 const actions=el('div',null,'desk-actions');
 actions.append(a('Başvuru başlat','/hizmet-merkezi'),a('Başvurularım','/dosyalarim'),a('Belgeler','/formlar'));
-applyArea.append(actions,el('small','Ön başvuru resmî işlem başlatmaz ve süreleri durdurmaz. Çevrimiçi ödeme henüz açık değildir.'));
+applyArea.append(actions);
 const news=section('ll-agenda','Hukuk kaynakları');
 const sources=el('div',null,'desk-sources');
 function sourceBox(id,title,links){

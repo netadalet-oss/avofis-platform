@@ -210,3 +210,50 @@ export function boundChoices(parent,limit){
 `);
 patch('bounded-nav.mjs','"Hizmetler "+first+"–"+last','"İlgili işlemler"');
 patch('professional-front.mjs','boundChoices(items,3,','boundChoices(items,5,');
+const copy=[
+ ['Teklif ve fiyat bilgisi talebi','Hizmet kapsamı hakkında bilgi alma'],
+ ['Fatura ve ödeme hakkında soru','İşlem belgeleri hakkında bilgi alma'],
+ ['Talep kaydı, bağlayıcı sözleşme veya ödeme değildir. Başvuru gönderimi doğrulanmış hesap gerektirir.','Talebinizi göndermek için hesabınızı doğrulayın.'],
+ ['Bağımsız iş sözleşmesi, profesyonel ödeme ve teslimat yönetimi henüz etkin değildir.','Yanıtlarınızı hesabınızdan takip edebilirsiniz.'],
+ [/Yıllık üyelik: 50 EUR[^<]+/g,'İşverenler ve profesyoneller için çalışma alanlarını keşfedin.'],
+ ['Üyelik modelini incele','Çalışma alanlarını incele'],
+ ['Resmî başvuru, ödeme ve kurum gönderimi yapılmaz.','Hazırladığınız taslaklar kurumlara otomatik olarak gönderilmez.'],
+ ['Teslim ve ödeme','Teslim ve takip'],
+ ['İş tanımı, belge sınırları, teslim, revizyon ve ücret üzerinde açık anlaşma.','İşin kapsamını, belgeleri ve teslim tarihini netleştirin.'],
+ [/Teklifin kapsamı ve ücreti[^<]+/g,'Başvurunuzun durumunu hesabınızdan takip edin.'],
+ ['İlanlar örnektir. Doğrudan eşleştirme, sözleşme ve ödeme henüz etkin değildir.','Örnek ilanları inceleyin ve kendi iş talebinizi hazırlayın.'],
+ ['İş birliği, üyelik ve ödeme koşulları','AvWork nasıl çalışır?'],
+ [/İşveren, hukuki ihtiyacını[^<]+/g,'İhtiyacınızı, beklediğiniz sonucu ve teslim süresini belirterek iş talebinizi hazırlayın.'],
+ ['Ücret, kapsam ve teslim koşulları yazılı olarak belirlenir.',''],
+ [/Yıllık 50 EUR[^<]+/g,'İşlemlerinizi ortak AVOfis hesabınızdan takip edebilirsiniz.'],
+ ['Ödeme ve platform payı','Teslim ve takip'],
+ [/Mesleki ve hukuki uygunluğu doğrulanmış işlemler için hizmet bedelini[^<]+/g,'Teslim beklentilerinizi iş talebinize ekleyin. Gönderdiğiniz talepleri Başvurularım bölümünden izleyin.'],
+ ['LarenLex talebinizi inceler; değerlendirme sonucu, gerekiyorsa kişiye özel form ve ücret teklifi hesabınıza iletilir.','LarenLex talebinizi inceler ve değerlendirme sonucunu hesabınıza iletir.'],
+ ['Güncel teklif üzerinden doğrudan ilerleyebilir veya açıklama ve ücret hakkında müzakere edebilirsiniz.','Ek bilgi için hesabınızdan mesaj gönderebilirsiniz.'],
+ [/Ödeme teyidinden sonra kesin dosya numarası[^<]+/g,'Dosyanız açıldığında gelişmeleri Dosyalarım bölümünden takip edin.'],
+ ['Bu kayıt ön değerlendirme talebidir; resmî başvuru, ücretli sözleşme veya ödeme değildir.','Ön başvuru resmî işlem başlatmaz ve süreleri durdurmaz.'],
+ ['Bu bölüm yalnız önceki işleyişte açılmış dosyalar içindir. Yeni başvuruların dosya numarası ödeme doğrulamasından sonra oluşturulur.','Mevcut dosyanıza erişmek için dosya numaranızı ve güvenlik kodunuzu girin.'],
+ ['İş kapsamı, profesyonel teklifler, yazılı sözleşme, teslim ve ödeme esasına dayanan bağımsız hukuk hizmetleri platformu.','Uzmanlık alanlarını inceleyin ve ihtiyacınıza uygun bir iş talebi hazırlayın.'],
+ [/<section class="av-section av-membership-info">[\s\S]*?<\/section>/g,'<section class="av-section"><h2>AvWork</h2><a href="/#aw-listings">Örnek işleri keşfet</a> · <a href="/dosyalarim?view=account&amp;area=avwork">Hesabıma git</a></section>'],
+ ['İş tanımı, bütçe, süre, teklif değerlendirme ve sözleşme.','İş talebinizi hazırlayın ve başvurularınızı izleyin.'],
+ ['Kapsam, bütçe ve süre','Kapsam ve teslim süresi'],
+ ['Ücret ve koşul müzakeresi','Çalışma koşullarını görüşme'],
+ ['Teslim incelemesi ve doğrulanmış ödeme','Teslim edilen çalışmayı inceleme'],
+ [/Bağımsız iş sözleşmeleri ve üçüncü taraf ödemeleri[^<]+/g,'Örnek ilanlar üzerinden sözleşme oluşturulmaz.'],
+ ['AvWork ücretli üyelik ve işlem yetkisi ayrıca doğrulanır; gerçek tahsilat henüz etkin değildir.','AvWork alanınıza hesabınızdan erişin.'],
+ ['Ödeme bekleniyor','Form tamamlandı'],
+ ['Gerçek dosya veya ödeme oluşmadı.','Bu bir test kaydıdır.'],
+ ['Ödeme bilgileri','Başvuru durumu'],
+ ['Kişiye özel form tamamlandı. Dilerseniz müzakere etmeden güncel teklif üzerinden ödeme aşamasına geçebilirsiniz. Çevrimiçi ödeme şu anda kullanılamıyor.','Formunuz tamamlandı. Güncellemeleri hesabınızdan takip edin.'],
+ ['Ödeme aşamasından önce kişiye özel formunuzu doldurup kaydedin.','Size özel formu doldurup kaydedin.'],
+ ['Ödeme teyidi alınmadan kesin dosya numarası oluşturulmaz.','Sorularınızı mesajlar bölümünden iletebilirsiniz.'],
+ ['Kapsamı, açıklamaları ve ücret teklifini müzakere edebilirsiniz. Bu adım isteğe bağlıdır; mesaj veya yanıt ödeme ön koşulu değildir.','Çalışmanın kapsamına ilişkin sorularınızı buradan iletebilirsiniz.'],
+ ['Ödeme adımına geç','Durumu incele'],
+ ['Bu işlem ödeme veya hizmet sözleşmesi başlatmaz.','Bu işlem yalnızca hesabınızı oluşturur.'],
+ ['Hizmet kapsamı ve ücret teklifi değerlendirme sonrasında hesabınıza iletilir. Dosya numarası ödeme doğrulandıktan sonra oluşturulur.','Ayrıntıları hesabınızdan takip edebilirsiniz.'],
+ ['SMS ve WhatsApp yalnız güvenli sağlayıcı ve ücretlendirme koşulları doğrulandığında etkinleşir. Ücret doğuran işlem kendiliğinden başlatılmaz.','Kullanılabilir iletişim seçenekleri burada gösterilir.']
+];
+for(const file of [...fs.readdirSync('public').filter(n=>n.endsWith('.html')&&n!=='portal-rehberi.html'),'customer.mjs']){
+ let s=read(file);for(const [from,to] of copy)s=s.replaceAll(from,to);write(file,s);
+}
+write('portal-rehberi.html',read('portal-rehberi.html').replaceAll('kurum başvurusu ve çevrimiçi ödeme yapılmaz','kurumlara otomatik gönderim yapılmaz').replaceAll('çevrimiçi ödeme yapılmaz','taslaklar otomatik gönderilmez'));
