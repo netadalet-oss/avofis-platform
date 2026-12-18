@@ -27,3 +27,52 @@ body.av-portal .filters select[size]{height:auto;min-height:9em;padding:4px}
 #service-pages{display:flex;gap:8px;margin:8px 0}
 #service-pages[hidden]{display:none}
 @media(max-width:720px){body.av-portal .aw-market-layout{display:grid;grid-template-columns:minmax(0,1fr)}body.av-portal .ll-finder{flex-wrap:wrap}body.av-portal .ll-finder input{flex-basis:160px;font-size:16px}.ll-area>summary{min-height:66px}.aw-links{font-size:14px}.filters select{max-width:100%}}
+body.av-portal[data-home-mode=larenlex]{background:#e7ebf1!important;font:14px/1.45 Arial,sans-serif}
+body.av-portal[data-home-mode=larenlex] .av-top{background:#263e63!important;color:white!important;border-bottom:3px solid #ba303e!important}
+body.av-portal[data-home-mode=larenlex] .av-top :is(a,small,strong,span,button){color:white!important}
+body.av-portal[data-home-mode=larenlex] .av-top button{background:#294975!important}
+body.av-portal[data-home-mode=larenlex] .av-sidebar{background:#f7f9fc!important;color:#16385f!important;border-right:1px solid #bbc6d5}
+body.av-portal[data-home-mode=larenlex] .av-sidebar :is(summary,.dual-leaf,.av-side-title,.dual-branch-label){color:#203956!important;background:#f7f9fc!important;font-size:13px!important;border-radius:0!important}
+body.av-portal[data-home-mode=larenlex] .av-sidebar summary{border-bottom:1px solid #d5deeb;padding:10px!important}
+body.av-portal[data-home-mode=larenlex] .av-sidebar :is(summary,.dual-leaf):hover{background:#dae6f5!important}
+.ll-quick{display:flex;flex-wrap:wrap;gap:2px;margin:0 0 12px}
+.ll-quick a{flex:1 1 125px;color:white!important;text-align:center;padding:11px 6px;background:#32567f;font-weight:bold;text-decoration:none}
+.ll-quick a:hover{background:#19416b}
+body.av-portal #home-larenlex .ll-hero{display:block!important;background:white!important;border:1px solid #c0cbda!important;border-top:4px solid #335983!important;border-radius:3px!important;padding:16px!important;min-height:0!important}
+body.av-portal #home-larenlex .ll-hero :is(h1,p){color:#1e3c61!important;margin:6px 0!important;max-width:none!important}
+body.av-portal #home-larenlex .ll-hero h1{font-size:23px!important}
+body.av-portal .front-hero .front-emblem{display:none!important}
+body.av-portal #home-larenlex .ll-hero .front-intro{max-width:none!important}
+body.av-portal #home-larenlex .ll-finder{border-radius:3px;margin:12px 0}
+.ll-disclaimer{font-size:12px!important}
+body.av-portal #home-larenlex .ll-areas{display:block!important}
+.ll-areas .ll-area{border-radius:2px;margin-top:3px;border-color:#cdd7e3}
+.ll-areas .ll-area>summary{min-height:42px;font-size:14px}
+.ll-areas .ll-area>summary span{color:#34567d}
+body.av-portal[data-home-mode=avwork]{background:white!important;color:#181818!important;font-family:Arial,sans-serif}
+body.av-portal[data-home-mode=avwork] .av-top{background:#fff!important;border-bottom:1px solid #ddd!important;box-shadow:none!important}
+body.av-portal[data-home-mode=avwork] .av-top :is(a,strong,span,small,button){color:#155b21!important}
+body.av-portal[data-home-mode=avwork] .av-top button{background:#fff!important}
+body.av-portal[data-home-mode=avwork] .av-work{background:white!important;width:100%;max-width:1250px;margin:auto;min-width:0}
+body.av-portal #home-avwork .aw-links{border-bottom:1px solid #ddd;gap:14px 28px}
+body.av-portal #home-avwork .aw-links a{font-size:15px;color:#191919}
+body.av-portal #home-avwork .aw-links a:hover{color:#108a00}
+body.av-portal #aw-listings{background:white!important;border:0!important;padding:16px 0!important}
+body.av-portal #aw-listings .aw-market-filters{background:white!important;border:0!important;padding:10px 12px!important}
+body.av-portal #aw-listings .front-listing-grid{display:block!important}
+body.av-portal #aw-listings .front-listing-card{padding:22px 14px!important;border:0!important;border-top:1px solid #ddd!important;border-radius:0!important;box-shadow:none!important;background:white!important}
+body.av-portal #aw-listings .front-listing-card:hover{background:#f7faf6!important}
+body.av-portal #aw-listings .front-listing-card h3{font-size:19px!important;color:#181818!important;line-height:1.35!important}
+.aw-tools,.front-listing-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.aw-tools button,.aw-save,.aw-filter-toggle{cursor:pointer;background:white!important;border:1px solid #108a00!important;padding:9px 13px!important;color:#126a09!important;border-radius:25px!important;font-weight:600;max-width:100%}
+.aw-tools button[aria-pressed=true],body.av-portal .aw-market-results .ll-finder button{background:#108a00!important;color:white!important}
+.aw-save,.aw-tools select{margin-left:auto}
+.aw-tools select{max-width:100%;padding:8px;background:white;border:1px solid #bbb;border-radius:8px}
+.aw-memory{font-size:12px;color:#526250}
+.aw-filter-toggle{display:none}
+@media(min-width:851px){body.av-portal[data-home-mode=avwork] .av-layout{display:block!important}body.av-portal[data-home-mode=avwork] :is(.av-sidebar,.av-menu-toggle){display:none!important}body.av-portal #aw-listings .aw-market-layout{display:grid!important;grid-template-columns:235px minmax(0,1fr)!important;gap:28px}}
+@media(max-width:720px){.aw-filter-toggle{display:block;margin-bottom:12px}body.av-portal #aw-listings .aw-fold{display:none!important}.aw-tools select{margin:0}.aw-tools button{font-size:13px}.ll-quick a{font-size:13px}}
+.aw-more>summary{cursor:pointer;color:#166311;padding:10px 0;font-weight:bold}
+.aw-more .dual-nav{padding:10px;background:#f1f7f0}
+.aw-more .dual-nav :is(summary,a,span){color:#173b1b!important;background:transparent!important}
+@media(max-width:850px){.aw-more{display:none}}

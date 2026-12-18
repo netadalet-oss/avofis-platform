@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {chromium} from 'playwright';
-const host=process.env.CATALOG_HOST||'https://larenlex-is-platformu-kullanim-rehberi-n34y7n5ab.vercel.app';
+const host=process.env.CATALOG_HOST||'https://larenlex-is-platformu-kullanim-rehberi-ieiyqdopx.vercel.app';
 assert(/^https:\/\/(?:larenlex-is-platformu-kullanim-rehberi-[a-z0-9]+\.vercel\.app|(?:www\.)?avofis\.com)$/.test(host));
 const rules=JSON.parse(fs.readFileSync('publication.json','utf8'));
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM});
@@ -64,6 +64,16 @@ try {
  await p.locator('#aw-market-query').waitFor();
  const count=()=>p.locator('[data-example-job]:visible').count();
  assert.equal(await count(),12);
+ const save=p.locator('.aw-save').first();await save.click();
+ await p.reload();await p.locator('.aw-tools button').last().click();
+ assert.equal(await count(),1);
+ await p.locator('[data-example-job]:visible .aw-save').click();assert.equal(await count(),0);
+ await p.locator('.aw-tools button').first().click();
+ await p.selectOption('.aw-tools select','az');
+ const titles=await p.locator('[data-example-job] h3').allTextContents();
+ assert.deepEqual(titles,[...titles].sort((a,b)=>a.localeCompare(b,'tr')));
+ if(width<721)await p.click('.aw-filter-toggle');
+
  for(const key of ['family','level','place','mode','fee']){
  const field=p.locator('#aw-'+key);assert(await field.locator('option').count()<=5);
  await field.selectOption({index:1});const n=await count();assert(n>0&&n<12,key);await field.selectOption('');

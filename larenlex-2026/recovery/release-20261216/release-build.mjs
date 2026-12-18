@@ -155,3 +155,17 @@ patch('customer.html','</body>','<script type="module" src="/brief.mjs"></script
 fs.appendFileSync('public/av-portal.css','\n#aw-brief{min-width:0;margin:16px 0;padding:16px;border:1px solid #b8d2c7;border-radius:12px;background:#f4faf7}#aw-brief legend{font-weight:700;color:#125340}#aw-brief label{display:block;margin:10px 0}#aw-brief select{width:100%;max-width:100%;padding:10px}#aw-brief button{white-space:normal;background:#12634b;color:white;padding:10px 16px;border-radius:8px}\n');
 patch('intake-window.html','</body>','<script type="module" src="/brief.mjs"></script></body>');
 patch('intake-dialog.mjs','["module","group","service"]','["module","group","service","area","topic"]');
+for(const file of ['customer.html','catalog.html','workbench.html','hizmet-merkezi.html','isveren.html','profesyonel.html','hukuk-isleri.html']){
+ const market=['isveren.html','profesyonel.html','hukuk-isleri.html'].includes(file);
+ const html=read(file).replace('<body ', '<body data-design="'+(market?'market':'legal')+'" ');
+ write(file,html);
+}
+fs.appendFileSync('public/av-portal.css',`
+body.av-portal[data-design=legal]{background:#e7ebf1!important;font-family:Arial,sans-serif}
+body.av-portal[data-design=legal] .av-top{background:#263e63!important;border-bottom:3px solid #ba303e!important}
+body.av-portal[data-design=legal] .av-top :is(span,strong,small,a){color:#fff!important}
+body.av-portal[data-design=legal] :is(.panel,.catalog-card,.filters){border-radius:3px!important;box-shadow:none!important;border-color:#c3cfda!important}
+body.av-portal:is([data-design=market],[data-palette=avwork]){background:white!important;font-family:Arial,sans-serif}
+body.av-portal:is([data-design=market],[data-palette=avwork]) .av-top{background:#115727!important;border-bottom:2px solid #108a00!important}
+body.av-portal:is([data-design=market],[data-palette=avwork]) .av-tabs a[aria-current=page]{background:#108a00!important;color:white!important}
+`);

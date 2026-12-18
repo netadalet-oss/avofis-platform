@@ -76,3 +76,56 @@ for(const link of document.querySelectorAll('[data-example-filter]'))link.addEve
  reset();const [group,sub]=link.dataset.exampleFilter.split(':');family.value=String(families.findIndex(ids=>ids.includes(group)));update();category.value=group;topic=sub==='other'?'':sub||'';run();
 });
 run();
+
+// Quick access never stores a case reference or user-entered search.
+const quick=el('nav',null,'ll-quick');quick.setAttribute('aria-label','Sık kullanılan işlemler');
+for(const [title,href] of [['Dosyalarım','/dosyalarim?view=files'],['Başvurularım','/dosyalarim'],['Yeni başvuru','/hizmet-katalogu'],['Evrak hazırlama','/formlar'],['Tekliflerim','/dosyalarim?view=offers']])quick.append(a(title,href));
+$('#home-larenlex').prepend(quick);
+$('.ll-hero h1').textContent='Hukuki işlem merkezi';
+$('.ll-hero .front-kicker').textContent='LarenLex · Özel hizmet portalı';
+const lead=$('.ll-hero .front-intro > h1 + p');
+if(lead)lead.textContent='Konuyu veya hizmet kodunu girin. Arama yalnızca LarenLex kataloğunu kapsar.';
+const infoLine=el('p','Bu portal UYAP’a bağlı değildir. Resmî yargı dosyalarına erişmez.','ll-disclaimer');
+intro.append(infoLine);
+const list=$('#aw-listings');
+nav.after(list);
+$('.aw-hero h1').textContent='AvWork nasıl çalışır?';
+const filterToggle=el('button','Filtreleri göster','aw-filter-toggle');
+filterToggle.type='button';filters.id='aw-filters';filterToggle.setAttribute('aria-controls',filters.id);
+box.before(filterToggle);
+const small=matchMedia('(max-width: 720px)');
+function displayFilters(open){filters.classList.toggle('aw-fold',!open);filterToggle.setAttribute('aria-expanded',String(open));filterToggle.textContent=open?'Filtreleri gizle':'Filtreleri göster'}
+filterToggle.onclick=()=>displayFilters(filterToggle.getAttribute('aria-expanded')!=='true');
+small.addEventListener('change',()=>displayFilters(!small.matches));displayFilters(!small.matches);
+const tools=el('div',null,'aw-tools'),all=el('button','Tüm işler'),favs=el('button'),sort=el('select');
+sort.setAttribute('aria-label','İlan sırası');sort.add(new Option('Önerilen sıra','default'));sort.add(new Option('Başlığa göre A–Z','az'));sort.add(new Option('Başlığa göre Z–A','za'));
+tools.append(all,favs,sort);status.before(tools);
+const key='avwork.local.jobs.v1',saved=new Set();
+try{const ids=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(ids))for(const id of ids)if(jobs.some(j=>j.dataset.exampleTopic===id))saved.add(id)}catch{}
+let onlySaved=false;
+const memory=el('p','Kaydedilen örnek işler yalnızca bu tarayıcıda tutulur.','aw-memory');tools.after(memory);
+function refresh(){
+ all.setAttribute('aria-pressed',String(!onlySaved));favs.setAttribute('aria-pressed',String(onlySaved));favs.textContent='Kaydedilenler ('+saved.size+')';
+ run();
+ if(onlySaved){
+ let total=0;for(const j of jobs){j.hidden=j.hidden||!saved.has(j.dataset.exampleTopic);if(!j.hidden)total++}
+ status.textContent=total?total+' kayıtlı örnek ilan':saved.size?'Bu filtrelere uyan kayıtlı ilan yok.':'Henüz iş kaydetmediniz.';
+ }
+}
+for(const j of jobs){
+ const id=j.dataset.exampleTopic,b=el('button',null,'aw-save');b.type='button';
+ const paint=()=>{const on=saved.has(id);b.textContent=on?'♥ Kaydedildi':'♡ Kaydet';b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',b.textContent+' · '+j.querySelector('h3').textContent)};
+ paint();j.querySelector('.front-listing-meta').append(b);
+ b.onclick=()=>{if(saved.has(id))saved.delete(id);else saved.add(id);try{localStorage.setItem(key,JSON.stringify([...saved]))}catch{memory.textContent='Depolama kapalı. Seçim yalnızca bu sayfada geçerli.'}paint();refresh()};
+}
+all.onclick=()=>{onlySaved=false;refresh()};favs.onclick=()=>{onlySaved=true;refresh()};
+sort.onchange=()=>{const ordered=[...jobs];if(sort.value!=='default')ordered.sort((x,y)=>(sort.value==='az'?1:-1)*x.querySelector('h3').textContent.localeCompare(y.querySelector('h3').textContent,'tr'));grid.append(...ordered)};
+for(const s of Object.values(fields))s.addEventListener('change',refresh);
+query.addEventListener('input',refresh);submit.addEventListener('click',refresh);
+for(const l of document.querySelectorAll('[data-example-filter],#aw-listing-reset'))l.addEventListener('click',()=>{onlySaved=false;refresh()});
+refresh();
+const more=el('details',null,'aw-more');
+more.append(el('summary','Tüm AvWork işlemleri'));
+const menu=$('[data-home-menu=avwork] .dual-nav').cloneNode(true);
+for(const node of menu.querySelectorAll('[id]'))node.removeAttribute('id');
+more.append(menu);nav.after(more);
