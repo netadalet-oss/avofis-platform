@@ -25,7 +25,7 @@ jobs:
           cd "$RUNNER_TEMP/avofis-workspace"
           npm install --no-audit --no-fund --save-exact playwright@1.58.2
           npx playwright install --with-deps chromium
-          DUAL_HOME=yes PORTAL_HOST=https://larenlex-is-platformu-kullanim-rehberi-74idbtb2q.vercel.app node portal-shell-browser.mjs
+          DUAL_HOME=yes PORTAL_HOST=https://larenlex-is-platformu-kullanim-rehberi-ljas3n89j.vercel.app node portal-shell-browser.mjs
           node portal-shell-browser.mjs
           PORTAL_HOST=https://larenlex-is-platformu-kullanim-rehberi-360k16yct.vercel.app node portal-shell-browser.mjs
           node portal-offer-browser.mjs

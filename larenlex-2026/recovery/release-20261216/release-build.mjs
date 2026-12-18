@@ -259,6 +259,13 @@ for(const file of [...fs.readdirSync('public').filter(n=>n.endsWith('.html')&&n!
 write('portal-rehberi.html',read('portal-rehberi.html').replaceAll('kurum başvurusu ve çevrimiçi ödeme yapılmaz','kurumlara otomatik gönderim yapılmaz').replaceAll('çevrimiçi ödeme yapılmaz','taslaklar otomatik gönderilmez'));
 
 const visitorCopy=[
+ [' Bu, resmî başvuru veya ödeme değildir.',' Ön başvurunuz resmî kurumlara iletilmez.'],
+ [' Bu ekranda ödeme yapılmaz.',''],
+ ['Güvenli ve yetkiye dayalı işlem alanı.','Başvurularınız ve dosyalarınız'],
+ ['Başvurunuz AVOfis inceleme masasına ulaşır. Kendi kayıtlarınızı ve size verilen yanıtları hesabınızdan görebilirsiniz.','AVOfis ekibi talebinizi inceler. Yanıtınızı Başvurularım bölümünde görebilirsiniz.'],
+ ['(bağlantı bekleniyor)','(şu anda kullanılamıyor)'],
+ ['AVOfis WhatsApp Business hesabının resmi sohbet bağlantısı henüz tanımlanmadı.','Şu anda WhatsApp üzerinden iletişim kurulamıyor.'],
+ ['Hesap ve kişisel veri taleplerinizi bu adrese iletebilirsiniz.','Hesabınız veya kişisel verilerinizle ilgili talepleriniz için bize yazabilirsiniz.'],
  ['>netadalet@gmail.com<','>Bize ulaşın<'],
  ['<p class="front-kicker">AVOfis</p><h2 id="aw-imprint-title">Portal künyesi','<h2 id="aw-imprint-title">AVOfis'],
  ['<p class="front-kicker">AVOfis</p><h2 id="ll-imprint-title">Portal künyesi','<h2 id="ll-imprint-title">AVOfis'],

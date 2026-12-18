@@ -1,7 +1,7 @@
 {
   "base": "dpl_2o7Yu8AgnqMp6o3LcD5hEEwRQsam",
-  "preview": "dpl_E2YHbJmWbh53HJU2CZbs245CkaKk",
-  "url": "https://larenlex-is-platformu-kullanim-rehberi-74idbtb2q.vercel.app",
+  "preview": "dpl_FcT5T3GDLbkd6dpQcGgHvjweaWve",
+  "url": "https://larenlex-is-platformu-kullanim-rehberi-ljas3n89j.vercel.app",
   "files": [
     {
       "path": "api/v2/public/capabilities.js",
@@ -117,7 +117,7 @@
     },
     {
       "path": "release-build.mjs",
-      "sha1": "c9c1b190fb460e0284076499430e305c5a733ad3"
+      "sha1": "4fa6231f586256148b3da1af4b12b330657ae84a"
     },
     {
       "path": "s10-scope.css",
