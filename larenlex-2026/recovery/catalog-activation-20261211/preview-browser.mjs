@@ -66,7 +66,7 @@ try {
  assert(await p.locator('#service option').count()<=5);
  await p.goto(host+'/#larenlex');
  await p.locator('#home-larenlex').waitFor();
- assert.equal(await p.locator('#home-larenlex .front-category-card').count()>0,true);
+ assert.equal(await p.locator('#hukuk-konulari .front-priority-grid details').count()>0,true);
  assert.equal(await p.locator('script[src*="discovery."],link[href*="discovery."]').count(),0);
  assert.equal(await p.locator('a[href^="mailto:"]').count(),2);
  assert.equal(await p.title(),'AVOfis · LarenLex ve AvWork');
