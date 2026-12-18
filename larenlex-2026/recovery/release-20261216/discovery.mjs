@@ -19,7 +19,7 @@ const areas=[
 const priority=$('.front-priority-grid'),cards=new Map([...priority.querySelectorAll('[data-priority]')].map(e=>[e.dataset.priority,e]));
 const blocks=areas.map(([name,ids],i)=>{
  const detail=el('details',null,'ll-area'),summary=el('summary');
- summary.append(el('span',String(i+1).padStart(2,'0')),el('strong',name));
+ summary.append(el('span','', 'll-marker'),el('strong',name));
  detail.append(summary,...ids.map(id=>cards.get(id)),a('İlgili hizmetleri incele →','/hizmet-katalogu?parent='+i));return detail;
 });
 priority.replaceChildren(...blocks);priority.classList.add('ll-areas');

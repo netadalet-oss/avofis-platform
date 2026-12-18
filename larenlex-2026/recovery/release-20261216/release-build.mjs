@@ -9,7 +9,7 @@ for(const [id,r] of Object.entries(rules)){
  if(r.status==='internal')continue;
  assert(r.name.trim()&&!/<!--|KAYIP KART|revizyon kartı|AVOfis konumu|v\d{2}\)/i.test(r.name),id);
  if(r.status==='component')assert.equal(rules[r.parent]?.status,'service');
- records.push({service_id:id,service_name:r.name,group_id:r.group,parent:r.parent});
+ records.push({service_id:id,service_name:r.name,alias:r.alias,group_id:r.group,parent:r.parent});
 }
 assert.equal(new Set(records.map(x=>x.service_id)).size,records.length);
 write('services.json',JSON.stringify(records));
@@ -55,7 +55,7 @@ if(s.parts.length){
 }
 content.append(item);
 `);
-patch('catalog.mjs',"normalize(s.service_id+' '+s.service_name+' '+names.get(s.group_id))","normalize([s.service_id,s.service_name,names.get(s.group_id),...s.parts.flatMap(p=>[p.service_id,p.service_name])].join(' '))");
+patch('catalog.mjs',"normalize(s.service_id+' '+s.service_name+' '+names.get(s.group_id))","normalize([s.service_id,s.service_name,s.alias,names.get(s.group_id),...s.parts.flatMap(p=>[p.service_id,p.service_name])].join(' '))");
 patch('catalog.mjs',"if(!items.length)continue;", "if(!items.length)continue;");
 patch('catalog.mjs',"if(g||q)for(const e", "if(g||q||parent.value!=='')for(const e");
 span('workbench.mjs','if(services.length!==554)', 'refreshSearch();msg(',`
@@ -169,3 +169,43 @@ body.av-portal:is([data-design=market],[data-palette=avwork]){background:white!i
 body.av-portal:is([data-design=market],[data-palette=avwork]) .av-top{background:#115727!important;border-bottom:2px solid #108a00!important}
 body.av-portal:is([data-design=market],[data-palette=avwork]) .av-tabs a[aria-current=page]{background:#108a00!important;color:white!important}
 `);
+// Display plain service names. Keep the stable reference in links and search.
+patch('catalog.mjs',"item.append(heading,node('p',s.service_id));","item.append(heading);");
+patch('catalog.mjs',"boundChoices($('results'),5,(a,b)=>rangeGroup(a,b));",`
+if(!g&&!q&&parent.value===''){
+ const root=$('results'),nodes=[...root.querySelectorAll('details.catalog-category')];
+ for(const [name,ids] of hierarchy){
+  const area=node('details');area.className='ll-topic';
+  area.append(node('summary',name));
+  for(const id of ids){const n=nodes.find(x=>x.dataset.group===id);if(n)area.append(n)}
+  if(area.children.length>1)root.append(area);
+ }
+}`);
+patch('workbench.mjs',"s.service_id+' — '+s.service_name","s.service_name");
+patch('workbench.mjs',"new Option(s.service_name,id)","new Option(s.service_name,id)");
+patch('workbench.mjs',"s.service_name+' '+s.group_id","s.service_name+' '+(s.alias||'')+' '+s.group_id");
+span('bounded-nav.mjs','export function boundChoices','export function groupNode',`
+export function boundChoices(parent,limit){
+ const rows=[...parent.children].filter(e=>!e.matches('[data-nav-status],.ll-pager'));
+ if(rows.length<=limit)return;
+ const bar=document.createElement('div');bar.className='ll-pager';
+ const prev=document.createElement('button'),next=document.createElement('button');
+ prev.type=next.type='button';prev.textContent='Önceki';next.textContent='Sonraki';
+ bar.append(prev,next);parent.append(bar);
+ let start=0;
+ function render(){
+  rows.forEach((row,i)=>row.classList.toggle('ll-offpage',i<start||i>=start+limit));
+  prev.disabled=start===0;next.disabled=start+limit>=rows.length;
+ }
+ prev.onclick=()=>{start=Math.max(0,start-limit);render();if(prev.disabled)next.focus()};
+ next.onclick=()=>{if(start+limit<rows.length)start+=limit;render();if(next.disabled)prev.focus()};
+ render();
+ const input=document.getElementById('av-sidebar-search');
+ if(parent.closest('.av-sidebar')&&input)input.addEventListener('input',()=>{
+  if(input.value.trim()){rows.forEach(x=>x.classList.remove('ll-offpage'));bar.hidden=true}
+  else{bar.hidden=false;render()}
+ });
+}
+`);
+patch('bounded-nav.mjs','"Hizmetler "+first+"–"+last','"İlgili işlemler"');
+patch('professional-front.mjs','boundChoices(items,3,','boundChoices(items,5,');

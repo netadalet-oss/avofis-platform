@@ -2,9 +2,10 @@
  "P1/1": {
   "status": "service",
   "group": "uyusmazlik",
-  "name": "İlk hukukî görüşme, olay takvimi ve talep formülasyonu",
+  "name": "İlk görüşmede hukuki sorunu ve talebi belirleme",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "İlk hukukî görüşme, olay takvimi ve talep formülasyonu"
  },
  "P1/10": {
   "status": "component",
@@ -16,23 +17,26 @@
  "P1/100": {
   "status": "service",
   "group": "sosyal",
-  "name": "UWV dosya incelemesi ve karar süresi",
+  "name": "UWV dosyasını inceleme ve karar süresini kontrol etme",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "UWV dosya incelemesi ve karar süresi"
  },
  "P1/101": {
   "status": "service",
   "group": "sosyal",
-  "name": "UWV bezwaar hoorzitting: dinlenilme, belge sunumu ve tutanak kontrolü",
+  "name": "UWV itiraz görüşmesi için belge hazırlama ve tutanağı inceleme",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "UWV bezwaar hoorzitting: dinlenilme, belge sunumu ve tutanak kontrolü"
  },
  "P1/102": {
   "status": "service",
   "group": "sosyal",
-  "name": "UWV uyuşmazlığında üst yargı/uzman sevki ve süre koruma dosyası",
+  "name": "UWV uyuşmazlığında üst mahkemeye başvuru süresini değerlendirme",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "UWV uyuşmazlığında üst yargı/uzman sevki ve süre koruma dosyası"
  },
  "P1/103": {
   "status": "service",
@@ -352,9 +356,10 @@
  "P1/384": {
   "status": "service",
   "group": "aile",
-  "name": "SVB Anw dul ve hak sahibi ödeneği için başvuru-belge hazırlığı",
+  "name": "Hollanda’da eş kaybı sonrası Anw ödeneği için başvuru hazırlama",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "SVB Anw dul ve hak sahibi ödeneği için başvuru-belge hazırlığı"
  },
  "P1/385": {
   "status": "service",
@@ -415,9 +420,10 @@
  "P1/393": {
   "status": "service",
   "group": "egitim",
-  "name": "Zorgverzekering poliçe ve prim uyuşmazlığını incelemek",
+  "name": "Sağlık sigortası poliçesini ve prim uyuşmazlığını inceleme",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "Zorgverzekering poliçe ve prim uyuşmazlığını incelemek"
  },
  "P1/394": {
   "status": "service",
@@ -443,9 +449,10 @@
  "P1/397": {
   "status": "service",
   "group": "egitim",
-  "name": "Zorgtoeslag gelirine ilişkin eksik belgeyi tamamlama",
+  "name": "Hollanda sağlık yardımı için eksik gelir belgelerini tamamlama",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "Zorgtoeslag gelirine ilişkin eksik belgeyi tamamlama"
  },
  "P1/398": {
   "status": "service",
@@ -513,9 +520,10 @@
  "P1/406": {
   "status": "service",
   "group": "egitim",
-  "name": "kurum fatura ve idarî iletişim uyuşmazlığında görüşme",
+  "name": "Kurum faturası ve idari yazışma uyuşmazlığı için görüşme hazırlığı",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "kurum fatura ve idarî iletişim uyuşmazlığında görüşme"
  },
  "P1/407": {
   "status": "service",
@@ -576,9 +584,10 @@
  "P1/415": {
   "status": "service",
   "group": "egitim",
-  "name": "DUO-besluit: gerekend vanaf bekendmaking bezwaartermijn en gemotiveerd bezwaarschrift",
+  "name": "DUO eğitim kararına itiraz süresini hesaplama ve dilekçe hazırlama",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "DUO-besluit: gerekend vanaf bekendmaking bezwaartermijn en gemotiveerd bezwaarschrift"
  },
  "P1/416": {
   "status": "service",
@@ -695,9 +704,10 @@
  "P1/537": {
   "status": "service",
   "group": "calisma",
-  "name": "Hastalık sonrası işe dönüşte re-integratie / Plan van Aanpak belgelerinin işveren–çalışan yazışma ve usul yönünü incelemek; tıbbî değerlendirme yapmamak",
+  "name": "Hastalık sonrası işe dönüş planını ve tarafların yükümlülüklerini inceleme",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "Hastalık sonrası işe dönüşte re-integratie / Plan van Aanpak belgelerinin işveren–çalışan yazışma ve usul yönünü incelemek; tıbbî değerlendirme yapmamak"
  },
  "P1/538": {
   "status": "service",
@@ -744,9 +754,10 @@
  "P1/91": {
   "status": "service",
   "group": "sosyal",
-  "name": "UWV WW başvurusu için çalışma ve işten ayrılış kayıtlarını düzenlemek",
+  "name": "Hollanda işsizlik ödeneği için çalışma ve işten ayrılış belgelerini hazırlama",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "UWV WW başvurusu için çalışma ve işten ayrılış kayıtlarını düzenlemek"
  },
  "P1/92": {
   "status": "service",
@@ -786,16 +797,18 @@
  "P1/97": {
   "status": "service",
   "group": "sosyal",
-  "name": "UWV eksik belge isteminin usulî takibi ve tıbbî verinin ayrılması",
+  "name": "UWV’nin eksik belge talebini inceleme ve sağlık verilerini ayırma",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "UWV eksik belge isteminin usulî takibi ve tıbbî verinin ayrılması"
  },
  "P1/98": {
   "status": "service",
   "group": "sosyal",
-  "name": "UWV polisadministratie: işverenin çalışma ve ücret kayıtlarını karşılaştırma",
+  "name": "UWV kayıtlarıyla işverenin ücret ve çalışma kayıtlarını karşılaştırma",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "UWV polisadministratie: işverenin çalışma ve ücret kayıtlarını karşılaştırma"
  },
  "P1/99": {
   "status": "service",
@@ -912,9 +925,10 @@
  "P2/170": {
   "status": "service",
   "group": "konut",
-  "name": "Kira davasında kanton sınırı",
+  "name": "Kira davasında kanton mahkemesinin görevli olup olmadığını değerlendirme",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "Kira davasında kanton sınırı"
  },
  "P2/171": {
   "status": "service",
@@ -1038,9 +1052,10 @@
  "P2/188": {
   "status": "service",
   "group": "ulasim",
-  "name": "tüketici satımında kanunî uygunluk, ek garanti ve ispat yükü",
+  "name": "Satın alınan üründe yasal hakları ve ek garanti koşullarını inceleme",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "tüketici satımında kanunî uygunluk, ek garanti ve ispat yükü"
  },
  "P2/189": {
   "status": "service",
@@ -1066,9 +1081,10 @@
  "P2/192": {
   "status": "service",
   "group": "ulasim",
-  "name": "onarım servisi hasar ve tazminat ihtilafı",
+  "name": "Onarım sırasında oluşan hasar için tazminat talebini değerlendirme",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "onarım servisi hasar ve tazminat ihtilafı"
  },
  "P2/193": {
   "status": "service",
@@ -1185,9 +1201,10 @@
  "P2/252": {
   "status": "service",
   "group": "ulasim",
-  "name": "taşıyıcı yazılı uzlaşma ve iade protokolü",
+  "name": "Taşıyıcı ile uzlaşma ve ücret iadesi protokolü hazırlama",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "taşıyıcı yazılı uzlaşma ve iade protokolü"
  },
  "P2/265": {
   "status": "service",
@@ -1276,9 +1293,10 @@
  "P2/31": {
   "status": "service",
   "group": "vergi",
-  "name": "Gemeente kararının gerekçe ve başvuru yolu denetimi",
+  "name": "Belediye kararının gerekçesini ve itiraz yollarını inceleme",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "Gemeente kararının gerekçe ve başvuru yolu denetimi"
  },
  "P2/32": {
   "status": "service",
@@ -1297,30 +1315,34 @@
  "P2/34": {
   "status": "service",
   "group": "vergi",
-  "name": "BRP kişisel veri ve tarihsel adres kaydı için rectificatieverzoek",
+  "name": "Hollanda nüfus kaydındaki kişisel bilgileri ve eski adresleri düzeltme talebi",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "BRP kişisel veri ve tarihsel adres kaydı için rectificatieverzoek"
  },
  "P2/35": {
   "status": "service",
   "group": "vergi",
-  "name": "BRP uittreksel, burgerlijke stand afschrift ve uluslararası kullanılacak belge seçimi",
+  "name": "Yurt dışında kullanılacak nüfus ve medeni hâl belgesini belirleme",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "BRP uittreksel, burgerlijke stand afschrift ve uluslararası kullanılacak belge seçimi"
  },
  "P2/36": {
   "status": "service",
   "group": "vergi",
-  "name": "BRP adresonderzoek: adresin fiilen kullanımı, zienswijze ve re’sen silme tehdidi",
+  "name": "Hollanda’da adres kaydının silinmesine karşı görüş hazırlama",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "BRP adresonderzoek: adresin fiilen kullanımı, zienswijze ve re’sen silme tehdidi"
  },
  "P2/37": {
   "status": "service",
   "group": "vergi",
-  "name": "BRP ikamet/yerleşim kaydı ret veya gecikmesi",
+  "name": "Hollanda’da ikamet kaydı reddi veya gecikmesi için başvuru hazırlama",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "BRP ikamet/yerleşim kaydı ret veya gecikmesi"
  },
  "P2/38": {
   "status": "service",
@@ -1339,9 +1361,10 @@
  "P2/40": {
   "status": "service",
   "group": "vergi",
-  "name": "Gemeente/Waa­ter­schap karma tahakkuk: afvalstoffenheffing, WOZ/OZB ve su idaresi ayrıştırması",
+  "name": "Belediye ve su idaresi vergilerini ayırma ve tahakkukları kontrol etme",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "Gemeente/Waa­ter­schap karma tahakkuk: afvalstoffenheffing, WOZ/OZB ve su idaresi ayrıştırması"
  },
  "P2/41": {
   "status": "service",
@@ -1360,9 +1383,10 @@
  "P2/43": {
   "status": "service",
   "group": "vergi",
-  "name": "Gemeente sosyal destek, Wmo, bijstand ve hizmet kararlarına bezwaar",
+  "name": "Belediye sosyal yardım ve bakım desteği kararlarına itiraz hazırlama",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "Gemeente sosyal destek, Wmo, bijstand ve hizmet kararlarına bezwaar"
  },
  "P2/44": {
   "status": "service",
@@ -1395,9 +1419,10 @@
  "P2/525": {
   "status": "service",
   "group": "sozlesme",
-  "name": "Niet tijdig beslissen: ingebrekestelling ve usulî takip",
+  "name": "Süresinde karar vermeyen idareye ihtar hazırlama ve süreci takip etme",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "Niet tijdig beslissen: ingebrekestelling ve usulî takip"
  },
  "P2/526": {
   "status": "service",
@@ -1423,9 +1448,10 @@
  "P2/529": {
   "status": "service",
   "group": "sozlesme",
-  "name": "Hollanda–Türkiye veya diğer ülke bağlantılı aynı gelir üzerindeki çifte vergilendirme sorununu ilk düzeyde vergi türü, ikamet ve belge yönünden karşılaştırmak; karmaşık anlaşma yorumunu uzman incelemesine ayırmak",
+  "name": "Aynı gelirin iki ülkede vergilendirilmesini inceleme",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "Hollanda–Türkiye veya diğer ülke bağlantılı aynı gelir üzerindeki çifte vergilendirme sorununu ilk düzeyde vergi türü, ikamet ve belge yönünden karşılaştırmak; karmaşık anlaşma yorumunu uzman incelemesine ayırmak"
  },
  "P2/530": {
   "status": "service",
@@ -1829,9 +1855,10 @@
  "P3/456": {
   "status": "service",
   "group": "sinir",
-  "name": "Türkiye’de ikamet eden alıcının Hollanda’dan aldığı ayıplı mal veya araç için satıcıya ihtar ve uzlaşma yazışması",
+  "name": "Hollanda’dan alınan ayıplı ürün veya araç için satıcıya ihtar hazırlama",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "Türkiye’de ikamet eden alıcının Hollanda’dan aldığı ayıplı mal veya araç için satıcıya ihtar ve uzlaşma yazışması"
  },
  "P3/457": {
   "status": "service",
@@ -1899,9 +1926,10 @@
  "P3/466": {
   "status": "service",
   "group": "sinir",
-  "name": "Türkiye'de yaşayan kişinin Hollanda'da kayıp, geçersiz veya fazla ödenen abonelik bedelinin iadesini talep eden yazıyı hazırlamak",
+  "name": "Hollanda aboneliğinde hatalı veya fazla ödenen bedeli geri isteme",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "Türkiye'de yaşayan kişinin Hollanda'da kayıp, geçersiz veya fazla ödenen abonelik bedelinin iadesini talep eden yazıyı hazırlamak"
  },
  "P3/467": {
   "status": "service",
@@ -2200,9 +2228,10 @@
  "P3/549": {
   "status": "service",
   "group": "sinir",
-  "name": "Avrupa’da yaşayan kişinin Türkiye’deki eski işvereninden doğan ücret, izin ve çalışma belgesi ihtilafında evrakları derlemek; Türkiye hukukuna göre talep ve dava aşamasını yerel yetkili avukatla yürütmek",
+  "name": "Türkiye’deki eski işverenden ücret, izin ve çalışma belgelerini talep etme",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "Avrupa’da yaşayan kişinin Türkiye’deki eski işvereninden doğan ücret, izin ve çalışma belgesi ihtilafında evrakları derlemek; Türkiye hukukuna göre talep ve dava aşamasını yerel yetkili avukatla yürütmek"
  },
  "P3/55": {
   "status": "service",
@@ -2228,16 +2257,18 @@
  "P3/552": {
   "status": "service",
   "group": "sinir",
-  "name": "Türkiye’de yaşayan müşterinin Almanya veya Belçika vergi makamıyla belge, vergi kararı ve başvuru yazışmalarını lojistik/idarî yönden koordine etmek; ülke hukukuna özgü vergi mütalaasını yetkili uzmana bırakmak",
+  "name": "Almanya veya Belçika vergi kararları için yazışma ve belge hazırlama",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "Türkiye’de yaşayan müşterinin Almanya veya Belçika vergi makamıyla belge, vergi kararı ve başvuru yazışmalarını lojistik/idarî yönden koordine etmek; ülke hukukuna özgü vergi mütalaasını yetkili uzmana bırakmak"
  },
  "P3/553": {
   "status": "service",
   "group": "sinir",
-  "name": "Türkiye’de yaşayan kişinin Almanya veya Belçika’daki eski ikamet, nüfus, adres ve medeni hâl kayıtlarına ilişkin belge temini ve idarî düzeltme iletişimini koordine etmek",
+  "name": "Almanya veya Belçika’dan geçmiş ikamet ve medeni hâl kayıtlarını isteme",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "Türkiye’de yaşayan kişinin Almanya veya Belçika’daki eski ikamet, nüfus, adres ve medeni hâl kayıtlarına ilişkin belge temini ve idarî düzeltme iletişimini koordine etmek"
  },
  "P3/554": {
   "status": "service",
@@ -2270,9 +2301,10 @@
  "P3/59": {
   "status": "service",
   "group": "oturum",
-  "name": "IND karar süreleri, ingebrekestelling ve niet-tijdig-beslissen takibi",
+  "name": "IND karar süresini kontrol etme ve gecikme ihtarı hazırlama",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "IND karar süreleri, ingebrekestelling ve niet-tijdig-beslissen takibi"
  },
  "P3/60": {
   "status": "service",
@@ -2872,9 +2904,10 @@
  "P4/315": {
   "status": "service",
   "group": "uyusmazlik",
-  "name": "satıcı bedel indirimi, iade ve tüketici hakkı ayrımı",
+  "name": "Ayıplı üründe indirim ve iade seçeneklerini değerlendirme",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "satıcı bedel indirimi, iade ve tüketici hakkı ayrımı"
  },
  "P4/316": {
   "status": "service",
@@ -3012,9 +3045,10 @@
  "P4/547": {
   "status": "service",
   "group": "ticaret",
-  "name": "Hollanda–Türkiye bağlantılı basit mal/hizmet tedarik sözleşmesinin ödeme, teslim, garanti ve uyuşmazlık hükümlerini Hollanda hukukunun izin verdiği kapsamda düzenlemek; Türk hukukuna özgü mütalaayı yerel avukata ayırmak",
+  "name": "Türkiye–Hollanda tedarik sözleşmesinde ödeme, teslim ve garanti şartlarını inceleme",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "Hollanda–Türkiye bağlantılı basit mal/hizmet tedarik sözleşmesinin ödeme, teslim, garanti ve uyuşmazlık hükümlerini Hollanda hukukunun izin verdiği kapsamda düzenlemek; Türk hukukuna özgü mütalaayı yerel avukata ayırmak"
  },
  "P4/548": {
   "status": "service",
@@ -3026,9 +3060,10 @@
  "P4/80": {
   "status": "service",
   "group": "gumruk",
-  "name": "Douane ek tahakkuk/ceza kararı: gümrük incelemesi ve bezwaar",
+  "name": "Hollanda gümrük ek vergisine veya cezasına itiraz hazırlama",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "Douane ek tahakkuk/ceza kararı: gümrük incelemesi ve bezwaar"
  },
  "P4/81": {
   "status": "service",
@@ -3082,9 +3117,10 @@
  "P4/88": {
   "status": "service",
   "group": "gumruk",
-  "name": "Douane kararının yeniden incelenmesi: eksik bilgi ve belge tamamlama",
+  "name": "Gümrük kararının yeniden incelenmesi için eksik belgeleri tamamlama",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "Douane kararının yeniden incelenmesi: eksik bilgi ve belge tamamlama"
  },
  "P4/89": {
   "status": "service",
@@ -3131,9 +3167,10 @@
  "P5/109": {
   "status": "service",
   "group": "sosyal",
-  "name": "SVB kararına yazılı vekâletle bezwaar ve takip",
+  "name": "Hollanda Sosyal Sigortalar Bankası kararına yazılı vekâletle itiraz ve takip",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "SVB kararına yazılı vekâletle bezwaar ve takip"
  },
  "P5/110": {
   "status": "service",
@@ -3145,9 +3182,10 @@
  "P5/111": {
   "status": "service",
   "group": "sosyal",
-  "name": "SVB sosyal güvenlik sürelerinin karşılıklı teyidi ve hizmet birleştirme belge koordinasyonu",
+  "name": "İki ülkedeki sigorta sürelerini doğrulama ve birleştirme belgelerini hazırlama",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "SVB sosyal güvenlik sürelerinin karşılıklı teyidi ve hizmet birleştirme belge koordinasyonu"
  },
  "P5/112": {
   "status": "service",
@@ -3180,9 +3218,10 @@
  "P5/116": {
   "status": "service",
   "group": "sosyal",
-  "name": "SVB kinderbijslag karar ve aile/çocuk yardımının belge denetimi",
+  "name": "SVB çocuk yardımı kararını ve destekleyici belgeleri inceleme",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "SVB kinderbijslag karar ve aile/çocuk yardımının belge denetimi"
  },
  "P5/117": {
   "status": "service",
@@ -3201,9 +3240,10 @@
  "P5/119": {
   "status": "service",
   "group": "sosyal",
-  "name": "SVB posta ve dijital yazışma eksiklikleri",
+  "name": "SVB yazışmalarında eksik bildirimleri belirleme ve tamamlama",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "SVB posta ve dijital yazışma eksiklikleri"
  },
  "P5/120": {
   "status": "service",
@@ -3257,30 +3297,34 @@
  "P5/213": {
   "status": "service",
   "group": "banka",
-  "name": "Konut sigortası hasar ret gerekçesi incelemesi",
+  "name": "Konut sigortasında hasar talebinin ret gerekçesini inceleme",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "Konut sigortası hasar ret gerekçesi incelemesi"
  },
  "P5/214": {
   "status": "service",
   "group": "banka",
-  "name": "eksik hasar ödemesi / gerekçeli iç şikâyet",
+  "name": "Eksik hasar ödemesi için sigorta şirketine şikâyet hazırlama",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "eksik hasar ödemesi / gerekçeli iç şikâyet"
  },
  "P5/215": {
   "status": "service",
   "group": "banka",
-  "name": "teminat ve tedavi faturası ret şikâyeti",
+  "name": "Sigortanın karşılamadığı tedavi faturası için itiraz hazırlama",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "teminat ve tedavi faturası ret şikâyeti"
  },
  "P5/216": {
   "status": "service",
   "group": "banka",
-  "name": "Seyahat / annuleringsverzekering",
+  "name": "Seyahat ve iptal sigortasında teminat kapsamını inceleme",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "Seyahat / annuleringsverzekering"
  },
  "P5/217": {
   "status": "service",
@@ -3313,16 +3357,18 @@
  "P5/220": {
   "status": "service",
   "group": "banka",
-  "name": "kanıtlı karşılaştırma ve zarar cetveli",
+  "name": "Sigorta zararını belgelerle karşılaştırma ve zarar cetveli hazırlama",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "kanıtlı karşılaştırma ve zarar cetveli"
  },
  "P5/221": {
   "status": "service",
   "group": "banka",
-  "name": "Kusur dağılımı ve ekspertiz",
+  "name": "Kaza sonrası kusur oranını ve ekspertiz raporunu inceleme",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "Kusur dağılımı ve ekspertiz"
  },
  "P5/222": {
   "status": "service",
@@ -3334,9 +3380,10 @@
  "P5/223": {
   "status": "service",
   "group": "banka",
-  "name": "teklif, ara ödeme ve nihai ibra denetimi",
+  "name": "Sigorta ödeme teklifini, ara ödemeyi ve ibranameyi inceleme",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "teklif, ara ödeme ve nihai ibra denetimi"
  },
  "P5/224": {
   "status": "service",
@@ -3488,163 +3535,186 @@
  "P5/27": {
   "status": "service",
   "group": "uyusmazlik",
-  "name": "Çözüm görüşmesi daveti ve gündem",
+  "name": "Uzlaşma görüşmesi için davet yazısı ve gündem hazırlama",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "Çözüm görüşmesi daveti ve gündem"
  },
  "P5/28": {
   "status": "service",
   "group": "uyusmazlik",
-  "name": "Müzakere tutanağı ve sulh protokolü",
+  "name": "Müzakere tutanağı ve sulh protokolü hazırlama",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "Müzakere tutanağı ve sulh protokolü"
  },
  "P5/29": {
   "status": "service",
   "group": "uyusmazlik",
-  "name": "Müzakere başarısızsa seçenek ve risk raporu",
+  "name": "Uzlaşma sağlanamadığında başvuru yollarını ve riskleri değerlendirme",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "Müzakere başarısızsa seçenek ve risk raporu"
  },
  "P5/30": {
   "status": "service",
   "group": "uyusmazlik",
-  "name": "Yazılı ve sınırlı vekâletle izinli kurum",
+  "name": "Kurumla yazışma için sınırlı vekâlet kapsamını değerlendirme",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "Yazılı ve sınırlı vekâletle izinli kurum"
  },
  "P5/334": {
   "status": "service",
   "group": "sozlesme",
-  "name": "Bireyler arasında para ödüncü sözleşmesi",
+  "name": "Kişiler arasında borç verme sözleşmesi hazırlama",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "Bireyler arasında para ödüncü sözleşmesi"
  },
  "P5/335": {
   "status": "service",
   "group": "sozlesme",
-  "name": "İş sözleşmesi veya ek protokol",
+  "name": "İş sözleşmesi veya ek protokol hazırlama",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "İş sözleşmesi veya ek protokol"
  },
  "P5/336": {
   "status": "service",
   "group": "sozlesme",
-  "name": "Konut kira sözleşmesi ve teslim tutanağı",
+  "name": "Konut kira sözleşmesi ve teslim tutanağı hazırlama",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "Konut kira sözleşmesi ve teslim tutanağı"
  },
  "P5/337": {
   "status": "service",
   "group": "sozlesme",
-  "name": "İşyeri kira sözleşmesi madde ve koruma denetimi",
+  "name": "İşyeri kirasında kiracıyı koruyan sözleşme maddelerini inceleme",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "İşyeri kira sözleşmesi madde ve koruma denetimi"
  },
  "P5/338": {
   "status": "service",
   "group": "sozlesme",
-  "name": "İkinci el araç satış sözleşmesi ve fiilî teslim",
+  "name": "İkinci el araç satış sözleşmesi ve teslim belgesi hazırlama",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "İkinci el araç satış sözleşmesi ve fiilî teslim"
  },
  "P5/339": {
   "status": "service",
   "group": "sozlesme",
-  "name": "İki özel kişi arasında ikinci el eşya satış sözleşmesi",
+  "name": "Kişiler arasında ikinci el eşya satış sözleşmesi hazırlama",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "İki özel kişi arasında ikinci el eşya satış sözleşmesi"
  },
  "P5/340": {
   "status": "service",
   "group": "sozlesme",
-  "name": "Tamirat/tadilat ve maddi eser sözleşmesi",
+  "name": "Tamir ve tadilat işleri için eser sözleşmesi hazırlama",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "Tamirat/tadilat ve maddi eser sözleşmesi"
  },
  "P5/341": {
   "status": "service",
   "group": "sozlesme",
-  "name": "Müşteri hizmet sözleşmesi",
+  "name": "Müşteriyle yapılacak hizmet sözleşmesini hazırlama",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "Müşteri hizmet sözleşmesi"
  },
  "P5/342": {
   "status": "service",
   "group": "sozlesme",
-  "name": "Basit ticari tedarik ve alım-satım sözleşmesi",
+  "name": "Ticari tedarik ve satış sözleşmesi hazırlama",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "Basit ticari tedarik ve alım-satım sözleşmesi"
  },
  "P5/343": {
   "status": "service",
   "group": "sozlesme",
-  "name": "Ödeme planı ve borç ikrarı",
+  "name": "Borç ikrarı ve taksitli ödeme planı hazırlama",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "Ödeme planı ve borç ikrarı"
  },
  "P5/344": {
   "status": "service",
   "group": "sozlesme",
-  "name": "Karşılıklı ibra ve sulh anlaşması",
+  "name": "Karşılıklı ibra ve sulh anlaşması hazırlama",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "Karşılıklı ibra ve sulh anlaşması"
  },
  "P5/345": {
   "status": "service",
   "group": "sozlesme",
-  "name": "İade, değişim ve teslim süresine ilişkin mutabakat",
+  "name": "İade, değişim ve teslim tarihleri için mutabakat hazırlama",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "İade, değişim ve teslim süresine ilişkin mutabakat"
  },
  "P5/346": {
   "status": "service",
   "group": "sozlesme",
-  "name": "Ortak gider ve ortak kullanım anlaşması",
+  "name": "Ortak kullanım ve gider paylaşımı anlaşması hazırlama",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "Ortak gider ve ortak kullanım anlaşması"
  },
  "P5/347": {
   "status": "service",
   "group": "sozlesme",
-  "name": "Komisyon ve aracılık bedeli uyuşmazlığının çözüm protokolü",
+  "name": "Komisyon ve aracılık bedeli uyuşmazlığı için çözüm protokolü hazırlama",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "Komisyon ve aracılık bedeli uyuşmazlığının çözüm protokolü"
  },
  "P5/348": {
   "status": "service",
   "group": "sozlesme",
-  "name": "Gizlilik ve kişisel veri işleme hükümleri",
+  "name": "Sözleşmedeki gizlilik ve kişisel veri işleme hükümlerini inceleme",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "Gizlilik ve kişisel veri işleme hükümleri"
  },
  "P5/349": {
   "status": "service",
   "group": "sozlesme",
-  "name": "herroeping ayrımı ve bildirim",
+  "name": "Sözleşmeden cayma hakkını değerlendirme ve bildirim hazırlama",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "herroeping ayrımı ve bildirim"
  },
  "P5/350": {
   "status": "service",
   "group": "sozlesme",
-  "name": "Satıcı garanti ve sorumluluk beyanı denetimi",
+  "name": "Satıcının garanti ve sorumluluk beyanını inceleme",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "Satıcı garanti ve sorumluluk beyanı denetimi"
  },
  "P5/351": {
   "status": "service",
   "group": "sozlesme",
-  "name": "Zorunlu noterlik şeklinin tespiti ve notere sevk",
+  "name": "Noter işlemi gerekip gerekmediğini belirleme ve notere yönlendirme",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "Zorunlu noterlik şeklinin tespiti ve notere sevk"
  },
  "P5/352": {
   "status": "service",
   "group": "sozlesme",
-  "name": "KVK şirket veya dernek tescili: yetkili kayıt dosyası",
+  "name": "Hollanda’da şirket veya dernek tescili için KVK dosyası hazırlama",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "KVK şirket veya dernek tescili: yetkili kayıt dosyası"
  },
  "P5/353": {
   "status": "service",
@@ -3656,9 +3726,10 @@
  "P5/354": {
   "status": "service",
   "group": "ticaret",
-  "name": "müşteri iade, bedel ve ayıplı ifa uyuşmazlığı",
+  "name": "Müşterinin iade, ücret ve ayıplı hizmet taleplerini değerlendirme",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "müşteri iade, bedel ve ayıplı ifa uyuşmazlığı"
  },
  "P5/355": {
   "status": "service",
@@ -3852,16 +3923,18 @@
  "P5/522": {
   "status": "service",
   "group": "sozlesme",
-  "name": "Kurs ve eğitim hizmeti sözleşmesi",
+  "name": "Kurs ve eğitim hizmeti sözleşmesi hazırlama",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "Kurs ve eğitim hizmeti sözleşmesi"
  },
  "P5/523": {
   "status": "service",
   "group": "sozlesme",
-  "name": "Eşya taşıma ve nakliye sözleşmesi",
+  "name": "Eşya taşıma ve nakliye sözleşmesi hazırlama",
   "parent": null,
-  "source": null
+  "source": null,
+  "alias": "Eşya taşıma ve nakliye sözleşmesi"
  },
  "P5/539": {
   "status": "service",

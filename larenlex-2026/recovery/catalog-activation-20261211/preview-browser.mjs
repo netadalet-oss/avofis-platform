@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {chromium} from 'playwright';
-const host=process.env.CATALOG_HOST||'https://larenlex-is-platformu-kullanim-rehberi-ieiyqdopx.vercel.app';
+const host=process.env.CATALOG_HOST||'https://larenlex-is-platformu-kullanim-rehberi-pvsubwlv4.vercel.app';
 assert(/^https:\/\/(?:larenlex-is-platformu-kullanim-rehberi-[a-z0-9]+\.vercel\.app|(?:www\.)?avofis\.com)$/.test(host));
 const rules=JSON.parse(fs.readFileSync('publication.json','utf8'));
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM});
@@ -26,6 +26,17 @@ try {
  const links=[...n.querySelectorAll('a')].map(a=>new URL(a.href));
  return links.some(u=>u.pathname==='/basvuru'&&u.searchParams.get('service')?.startsWith(n.dataset.service+' — '))&&links.some(u=>u.pathname==='/formlar'&&u.searchParams.get('service')===n.dataset.service);
  })));
+ assert.equal(await p.locator('#results > .ll-topic').count(),5);
+ assert.equal(await p.locator('#results .nav-bounded-group').count(),0);
+ await p.locator('.ll-topic > summary').first().click();
+ await p.locator('.ll-topic[open] .catalog-category > summary').first().click();
+ const firstPage=await p.locator('[data-service]:visible').first().getAttribute('data-service');
+ await p.locator('.catalog-category[open] > .catalog-category-items > .ll-pager button').last().click();
+ assert.notEqual(await p.locator('[data-service]:visible').first().getAttribute('data-service'),firstPage);
+ await p.fill('#query','Kusur dağılımı ve ekspertiz');
+ assert.deepEqual(await ids(),['P5/221']);
+ assert.match(await p.locator('[data-service] h3').first().innerText(),/Kaza sonrası/);
+ await p.click('#reset');
  const parents=p.locator('#category-parent option');
  assert.equal(await parents.count(),5);
  const seen=[];
