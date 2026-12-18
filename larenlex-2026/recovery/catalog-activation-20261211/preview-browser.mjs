@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {chromium} from 'playwright';
-const host=process.env.CATALOG_HOST||'https://larenlex-is-platformu-kullanim-rehberi-1kr2tz8ko.vercel.app';
+const host=process.env.CATALOG_HOST||'https://larenlex-is-platformu-kullanim-rehberi-pfujv9uc1.vercel.app';
 assert(/^https:\/\/(?:larenlex-is-platformu-kullanim-rehberi-[a-z0-9]+\.vercel\.app|(?:www\.)?avofis\.com)$/.test(host));
 const rules=JSON.parse(fs.readFileSync('publication.json','utf8'));
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM});
@@ -85,7 +85,6 @@ try {
   const links=p.locator('[data-example-job] a[href*="topic="]');
  assert.equal(await links.count(),12);
  const href=await p.locator('[data-example-topic="contract"] a[href*="topic="]').getAttribute('href');
- await p.locator('[data-example-topic="contract"] details summary').click();
  await p.locator('[data-example-topic="contract"] a[href*="topic="]').click();
  const frame=p.frameLocator('#intake-frame');
  await frame.locator('#aw-brief').waitFor();
