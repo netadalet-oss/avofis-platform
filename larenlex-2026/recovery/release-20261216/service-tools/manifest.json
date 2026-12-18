@@ -1,5 +1,6 @@
 {
-  "preview": "larenlex-is-platformu-kullanim-rehberi-a4esa0g00.vercel.app",
+  "production": "https://avofis.com",
+  "deployment": "dpl_CFJZ1djFogp2qHntret6ArRjiukw",
   "files": [
     {
       "file": "api/collect.mjs",

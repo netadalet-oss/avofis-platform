@@ -5,7 +5,7 @@ const page=await browser.newPage({viewport:{width,height:900}}),errors=[];
 page.setDefaultTimeout(15000);
 page.on('pageerror',e=>errors.push(e.message));
 await page.route('**/*',r=>['GET','OPTIONS','HEAD'].includes(r.request().method())?r.continue():r.abort());
-async function open(path){await page.goto('https://larenlex-is-platformu-kullanim-rehberi-a4esa0g00.vercel.app/'+path);assert.deepEqual(errors,[])}
+async function open(path){await page.goto('https://avofis.com/'+path);assert.deepEqual(errors,[])}
 async function fits(){assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),page.url());}
 await open('hizmet-katalogu');await page.waitForSelector('[data-service]',{state:'attached'});
 await page.fill('#query','takvimi ilk hukuki');assert(await page.locator('[data-service="P1/1"]').count());await fits();
