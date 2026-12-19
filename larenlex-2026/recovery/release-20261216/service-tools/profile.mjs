@@ -6,7 +6,7 @@ const changes=[
   ],
   [
     "<h1>Hukuk alanında profesyonel iş birliği</h1><p>AvWork, işverenler ile bağımsız hukuk profesyonelleri arasında hukuki araştırma, belge hazırlama ve uzmanlık odaklı iş birliği için tasarlanmıştır.</p><p>İş kapsamı, ücret, süre ve teslim koşulları sözleşmeyle belirlenir; kişisel iletişim bilgileri ilanlarda yayımlanmaz.</p>",
-    "<h1>Bağımsız hukuk profesyonelleriyle çalışın</h1><p>AvWork, LarenLex ile aynı hukuk alanlarını kapsar. Oturum izninden mirasa, taşınmaz işlemlerinden iş uyuşmazlıklarına ve ticari sözleşmelere kadar tüm hizmet konularında bağımsız hukuk profesyonelleriyle çalışabilirsiniz.</p><p>İşverenler ihtiyaçlarını ve bütçelerini ilanlarında belirtir. Hukuk profesyonelleri uzmanlık alanlarına uygun ilanlara teklif verir. Taraflar işin kapsamını, ücreti ve teslim koşullarını yazılı sözleşmeyle belirler.</p>"
+    "<h1>Hukuki ihtiyaçlarınız için teklif alın</h1><p>AvWork’te ihtiyaç duyduğunuz hukuki hizmeti bir ilanla duyurabilirsiniz. İlanınızda konuyu, bütçenizi ve işin ne zaman tamamlanmasını istediğinizi belirtin.</p><p>Hukukçulardan gelen teklifleri hizmet kapsamı, ücret ve süre açısından karşılaştırın. Bir teklifi uygun bulduğunuzda, çalışmaya başlamadan önce işin koşullarını karşılıklı olarak belirleyip yazılı sözleşmeye bağlayabilirsiniz.</p>"
   ],
   [
     "İlgili hukuk alanını açarak alt hizmetleri inceleyin.",
@@ -16,16 +16,18 @@ const changes=[
 for(const name of fs.readdirSync('public').filter(n=>/\.(html|mjs)$/.test(n))){
  const file='public/'+name
  const src=fs.readFileSync(file,'utf8')
- let out=src.replaceAll('aw-five.mjs?v=brief2','aw-five.mjs?v=profile3').replaceAll('aw-intro.mjs?v=brief2','aw-intro.mjs?v=profile3')
+ let out=src.replaceAll('aw-five.mjs?v=brief2','aw-five.mjs?v=profile4').replaceAll('aw-intro.mjs?v=brief2','aw-intro.mjs?v=profile4')
  if(name.endsWith('.html'))for(const [before,after] of changes){
   if(name==='index.html'&&!src.includes(before))throw Error('Missing introduction')
   out=out.replaceAll(before,after)
  }
  if(name==='aw-intro.mjs')out=out.replace(/p\.textContent=\[[\s\S]*?\]\[l\]/,`p.textContent=[
- 'İlan vermek veya teklif sunmak için AvWork üyeliği gerekir. İlanların yayımlanması ve tekliflerin kabulü yönetim onayına tabidir. İşin üstlenilmesinde ve sözleşme sürecinde AvWork kuralları geçerlidir.',
+ 'Hizmet arıyorsanız ilan vermek, hukukçuysanız uzmanlık alanınıza uygun ilanlara teklif sunmak için üye olabilirsiniz. İlanların yayımlanması ve tekliflerin kabulü AvWork yönetiminin onayına tabidir.',
  'AvWork membership is required to post a job or submit a proposal. Publication and acceptance of proposals are subject to approval by the AvWork team. AvWork rules apply to taking on assignments and entering into contracts.',
  'Om een opdracht te plaatsen of een voorstel in te dienen, is een AvWork-lidmaatschap vereist. Het publiceren van opdrachten en het accepteren van voorstellen vereisen goedkeuring van het AvWork-team. De regels van AvWork gelden voor het aannemen van opdrachten en het sluiten van overeenkomsten.'
  ][l]`)
+ if(name==='aw-intro.mjs')out=out.replace('Profesyonel olarak başvur','Hukukçu olarak başvur').replace('İşveren olarak başvur','İlan vermek için başvur')
+ if(name==='index.html')out=out.replaceAll('Bağımsız hukuk işleri','Hukuki hizmet ilanları').replaceAll('AVOfis bağımsız hukuk hizmetleri alanı','AvWork hukuki hizmet ilanları').replace('Profesyonel bulma','Hukukçu bul').replace('>Profesyonel</span>','>Hukukçu</span>').replace('Profesyonel çalışma alanı','Hukukçu paneli').replace('hizmet bedelini alan profesyonelden','hizmet bedelini alan hukukçudan').replace(/<h2>İş birliği nasıl yürütülür\?<\/h2><p>.*?<\/p>/,'<h2>İlan ve teklif süreci nasıl işler?</h2><p>Üye hukukçular, yayımlanan ilanları inceleyerek uzmanlık alanlarına uygun işler için teklif sunabilir. Taraflar, sözleşmede hangi hizmetlerin sunulacağını, teslim tarihini, ücreti ve ödeme koşullarını belirler. İşin üstlenilmesi ve sözleşme sürecinde AvWork kuralları geçerlidir.</p>')
  if(src!==out)fs.writeFileSync(file,out)
 }
 const index='public/index.html'
