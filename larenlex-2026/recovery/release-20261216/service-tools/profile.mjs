@@ -6,7 +6,7 @@ const changes=[
   ],
   [
     "<h1>Hukuk alanında profesyonel iş birliği</h1><p>AvWork, işverenler ile bağımsız hukuk profesyonelleri arasında hukuki araştırma, belge hazırlama ve uzmanlık odaklı iş birliği için tasarlanmıştır.</p><p>İş kapsamı, ücret, süre ve teslim koşulları sözleşmeyle belirlenir; kişisel iletişim bilgileri ilanlarda yayımlanmaz.</p>",
-    "<h1>Bağımsız hukuk profesyonelleriyle çalışın</h1><p>AvWork, hukuki araştırma, sözleşme incelemesi ve belge hazırlama gibi işler için uzman desteği arayan kişi ve kuruluşları bağımsız hukuk profesyonelleriyle buluşturur.</p><p>İşverenler ihtiyaçlarını ve bütçelerini belirtir. Hukuk profesyonelleri uzmanlık alanlarına uygun ilanlara teklif verir. Taraflar işin kapsamını, ücreti ve teslim koşullarını yazılı sözleşmeyle belirler.</p>"
+    "<h1>Bağımsız hukuk profesyonelleriyle çalışın</h1><p>AvWork, LarenLex ile aynı hukuk alanlarını kapsar. Oturum izninden mirasa, taşınmaz işlemlerinden iş uyuşmazlıklarına ve ticari sözleşmelere kadar tüm hizmet konularında bağımsız hukuk profesyonelleriyle çalışabilirsiniz.</p><p>İşverenler ihtiyaçlarını ve bütçelerini ilanlarında belirtir. Hukuk profesyonelleri uzmanlık alanlarına uygun ilanlara teklif verir. Taraflar işin kapsamını, ücreti ve teslim koşullarını yazılı sözleşmeyle belirler.</p>"
   ],
   [
     "İlgili hukuk alanını açarak alt hizmetleri inceleyin.",
@@ -28,3 +28,17 @@ for(const name of fs.readdirSync('public').filter(n=>/\.(html|mjs)$/.test(n))){
  ][l]`)
  if(src!==out)fs.writeFileSync(file,out)
 }
+const index='public/index.html'
+const html=fs.readFileSync(index,'utf8')
+const pos=html.indexOf('<section id="home-avwork"')
+if(pos<0)throw Error('Missing AvWork')
+const ll=html.slice(html.indexOf('<h1>'),pos)
+const aw=html.slice(pos)
+const groups=s=>s.match(/data-card-group="[^"]+"/g)
+if(groups(ll).length!==17||JSON.stringify(groups(ll))!==JSON.stringify(groups(aw)))throw Error('Topic groups differ')
+fs.writeFileSync(index,(html.slice(0,pos)+aw.replace(/href="\/(basvuru|hizmet-katalogu)([?"])/g,(_,route,end)=>'href="/'+route+'?area=avwork'+(end==='?'?'&amp;':'"'))).replace('/professional-front.mjs"','/professional-front.mjs?v=shared1"'))
+const pf='public/professional-front.mjs'
+const source=fs.readFileSync(pf,'utf8')
+const next=source.replace('new URLSearchParams({module,group:id,service:',"new URLSearchParams({...(branch.closest('#home-avwork')?{area:'avwork'}:{}),module,group:id,service:")
+if(next===source)throw Error('Missing topic links')
+fs.writeFileSync(pf,next)
