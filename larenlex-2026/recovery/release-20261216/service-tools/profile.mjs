@@ -6,7 +6,7 @@ const changes=[
   ],
   [
     "<h1>Hukuk alanında profesyonel iş birliği</h1><p>AvWork, işverenler ile bağımsız hukuk profesyonelleri arasında hukuki araştırma, belge hazırlama ve uzmanlık odaklı iş birliği için tasarlanmıştır.</p><p>İş kapsamı, ücret, süre ve teslim koşulları sözleşmeyle belirlenir; kişisel iletişim bilgileri ilanlarda yayımlanmaz.</p>",
-    "<h1>Hukuki ihtiyaçlarınız için teklif alın</h1><p>AvWork’te ihtiyaç duyduğunuz hukuki hizmeti bir ilanla duyurabilirsiniz. İlanınızda konuyu, bütçenizi ve işin ne zaman tamamlanmasını istediğinizi belirtin.</p><p>Hukukçulardan gelen teklifleri hizmet kapsamı, ücret ve süre açısından karşılaştırın. Bir teklifi uygun bulduğunuzda, çalışmaya başlamadan önce işin koşullarını karşılıklı olarak belirleyip yazılı sözleşmeye bağlayabilirsiniz.</p>"
+    "<h1>Resmî işlemler, itirazlar ve sözleşmeler için teklif alın</h1><p>AvWork’te kamu kurumları ve özel kuruluşlara yapacağınız başvurular, resmî işlemlerinizin takibi ve kararlara itiraz için ilan verebilirsiniz. Sözleşme hazırlama ve inceleme dâhil diğer hukuki hizmetler için de teklif alabilirsiniz.</p><p>İlanınızda talebinizi, bütçenizi ve varsa son başvuru veya itiraz tarihini belirtin. Gelen teklifleri işin kapsamı, ücret ve süre açısından karşılaştırarak çalışacağınız hukukçuyu seçebilirsiniz.</p>"
   ],
   [
     "İlgili hukuk alanını açarak alt hizmetleri inceleyin.",
@@ -16,7 +16,7 @@ const changes=[
 for(const name of fs.readdirSync('public').filter(n=>/\.(html|mjs)$/.test(n))){
  const file='public/'+name
  const src=fs.readFileSync(file,'utf8')
- let out=src.replaceAll('aw-five.mjs?v=brief2','aw-five.mjs?v=profile4').replaceAll('aw-intro.mjs?v=brief2','aw-intro.mjs?v=profile4')
+ let out=src.replaceAll('aw-five.mjs?v=brief2','aw-five.mjs?v=profile5').replaceAll('aw-intro.mjs?v=brief2','aw-intro.mjs?v=profile5')
  if(name.endsWith('.html'))for(const [before,after] of changes){
   if(name==='index.html'&&!src.includes(before))throw Error('Missing introduction')
   out=out.replaceAll(before,after)
@@ -27,7 +27,8 @@ for(const name of fs.readdirSync('public').filter(n=>/\.(html|mjs)$/.test(n))){
  'Om een opdracht te plaatsen of een voorstel in te dienen, is een AvWork-lidmaatschap vereist. Het publiceren van opdrachten en het accepteren van voorstellen vereisen goedkeuring van het AvWork-team. De regels van AvWork gelden voor het aannemen van opdrachten en het sluiten van overeenkomsten.'
  ][l]`)
  if(name==='aw-intro.mjs')out=out.replace('Profesyonel olarak başvur','Hukukçu olarak başvur').replace('İşveren olarak başvur','İlan vermek için başvur')
- if(name==='index.html')out=out.replaceAll('Bağımsız hukuk işleri','Hukuki hizmet ilanları').replaceAll('AVOfis bağımsız hukuk hizmetleri alanı','AvWork hukuki hizmet ilanları').replace('Profesyonel bulma','Hukukçu bul').replace('>Profesyonel</span>','>Hukukçu</span>').replace('Profesyonel çalışma alanı','Hukukçu paneli').replace('hizmet bedelini alan profesyonelden','hizmet bedelini alan hukukçudan').replace(/<h2>İş birliği nasıl yürütülür\?<\/h2><p>.*?<\/p>/,'<h2>İlan ve teklif süreci nasıl işler?</h2><p>Üye hukukçular, yayımlanan ilanları inceleyerek uzmanlık alanlarına uygun işler için teklif sunabilir. Taraflar, sözleşmede hangi hizmetlerin sunulacağını, teslim tarihini, ücreti ve ödeme koşullarını belirler. İşin üstlenilmesi ve sözleşme sürecinde AvWork kuralları geçerlidir.</p>')
+ if(name==='index.html')out=out.replaceAll('Bağımsız hukuk işleri','Hizmet ilanları').replaceAll('AVOfis bağımsız hukuk hizmetleri alanı','AvWork hizmet ilanları').replace('Profesyonel bulma','Hukukçu bul').replace('>Profesyonel</span>','>Hukukçu</span>').replace('Profesyonel çalışma alanı','Hukukçu paneli').replace('hizmet bedelini alan profesyonelden','hizmet bedelini alan hukukçudan').replace(/<h2>İş birliği nasıl yürütülür\?<\/h2><p>.*?<\/p>/,'<h2>İlan ve teklif süreci nasıl işler?</h2><p>Üye hukukçular, yayımlanan ilanları inceleyerek uzmanlık alanlarına uygun işler için teklif sunabilir. Taraflar, sözleşmede hangi hizmetlerin sunulacağını, teslim tarihini, ücreti ve ödeme koşullarını belirler. İşin üstlenilmesi ve sözleşme sürecinde AvWork kuralları geçerlidir.</p>')
+ if(name==='index.html'||name==='hukuk-isleri.html'||name==='aw-five.mjs')out=out.replaceAll('AvWork · Hukuk ilanları','AvWork · Hizmet ilanları').replaceAll('AvWork · Hukuk konuları','AvWork · Hizmet alanları')
  if(src!==out)fs.writeFileSync(file,out)
 }
 const index='public/index.html'
