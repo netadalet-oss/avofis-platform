@@ -1,6 +1,6 @@
 {
   "production": "https://avofis.com",
-  "deployment": "dpl_ACmCFa3gBQZ2pZ81orqpetGoWRMQ",
+  "deployment": "dpl_GYABt4RJXqDZfFPdfPCRFJHEym5A",
   "files": [
     {
       "file": "agency-build.mjs",
@@ -111,6 +111,10 @@
       "sha": "687d0792093c3ca9af93e2ce2278b5c191033523"
     },
     {
+      "file": "intro.mjs",
+      "sha": "3c3ae20bf30f20dccdf78f3073fb7267b9f88f25"
+    },
+    {
       "file": "legal-topics.json",
       "sha": "04e986d5816a23c3e3eb94fae9c353328c688da3"
     },
@@ -216,7 +220,7 @@
     },
     {
       "file": "vercel.json",
-      "sha": "31d8c96dc73fb3c3b51e8baffaa556d758b427e9"
+      "sha": "79707060d89482449f7168936a48320ac4c03c2e"
     },
     {
       "file": "workbench-config.mjs",
