@@ -1,5 +1,5 @@
 {
-  "buildCommand": "node contact-pipeline.mjs && node portal-shell-build.mjs && node bank-build.mjs && node improve.mjs && node desk-build.mjs && node agency-build.mjs && node aw-build.mjs && node topics.mjs && node cards.mjs && node interface-build.mjs && node numbers.mjs && node login-fix.mjs",
+  "buildCommand": "node contact-pipeline.mjs && node portal-shell-build.mjs && node bank-build.mjs && node improve.mjs && node desk-build.mjs && node agency-build.mjs && node aw-build.mjs && node topics.mjs && node cards.mjs && node interface-build.mjs && node numbers.mjs && node login-fix.mjs && node inline.mjs",
   "outputDirectory": "public",
   "rewrites": [
     {
