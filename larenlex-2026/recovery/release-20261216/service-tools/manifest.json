@@ -1,6 +1,6 @@
 {
   "production": "https://avofis.com",
-  "deployment": "dpl_3efELgNZjDbWdG35Crqvm4VZj8eY",
+  "deployment": "dpl_ACmCFa3gBQZ2pZ81orqpetGoWRMQ",
   "files": [
     {
       "file": "agency-build.mjs",
@@ -211,8 +211,12 @@
       "sha": "43da56037d722b0167084ebc954ee58f096b7021"
     },
     {
+      "file": "tree.mjs",
+      "sha": "c920eb120b7e0957b735ce1be2f904bf5633a016"
+    },
+    {
       "file": "vercel.json",
-      "sha": "116f3b96a7239a8454071548f7307646881eeca9"
+      "sha": "31d8c96dc73fb3c3b51e8baffaa556d758b427e9"
     },
     {
       "file": "workbench-config.mjs",
