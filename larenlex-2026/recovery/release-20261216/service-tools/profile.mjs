@@ -45,3 +45,19 @@ const source=fs.readFileSync(pf,'utf8')
 const next=source.replace('new URLSearchParams({module,group:id,service:',"new URLSearchParams({...(branch.closest('#home-avwork')?{area:'avwork'}:{}),module,group:id,service:")
 if(next===source)throw Error('Missing topic links')
 fs.writeFileSync(pf,next)
+
+const german={"nl":"de","Nederlands":"Deutsch","Nederland":"Niederlande","België":"Belgien","Duitsland":"Deutschland","Vast budget":"Festbudget","Levertijd":"Lieferzeit"," dagen":" Tage","Land opdrachtgever":"Land des Auftraggebers","Voorvertoning":"Vorschau","Op afstand":"Ortsunabhängig","AvWork · Juridische opdrachten":"AvWork · Aufträge","Uitgelichte juridische opdrachten":"Ausgewählte Aufträge","Demonstratie · Reageren niet mogelijk":"Vorschau · Bewerbungen derzeit nicht möglich","Bekijk opdracht →":"Auftrag ansehen →","Lidmaatschap vereist":"Mitgliedschaft erforderlich","Sluiten":"Schließen","Inloggen":"Anmelden","Aanmelden als professional":"Als Jurist/in bewerben","Opdracht indienen":"Auftrag ausschreiben","Alle opdrachten":"Alle Aufträge","Log opnieuw in.":"Bitte melden Sie sich erneut an.","Voorvertoning · Log in of registreer voor details.":"Vorschau · Für Details bitte anmelden oder registrieren."}
+const pairs=[["Verlängerung der Aufenthaltserlaubnis","Vor dem Antrag auf Verlängerung meiner niederländischen Aufenthaltserlaubnis möchte ich meine Unterlagen prüfen lassen."],["Ausstehender Lohn und Überstunden","Auf meinen letzten drei Lohnabrechnungen fehlen einige Schichten. Ich möchte den ausstehenden Lohn berechnen lassen."],["Rückzahlung der Mietkaution","Nach der Wohnungsübergabe hat mein Vermieter die Kaution wegen angeblicher Kosten für Malerarbeiten und Reinigung einbehalten."],["Widerspruch gegen die Ablehnung oder Einstellung von Arbeitslosengeld","Das UWV hat meinen Antrag auf Arbeitslosengeld abgelehnt. Vermutlich wurden nicht alle Beschäftigungszeiten berücksichtigt."],["Einwand gegen eine fehlerhafte Telefonrechnung","Nach einem Tarifwechsel hat mein Anbieter für denselben Monat zweimal die Grundgebühr berechnet."]]
+for(const name of fs.readdirSync('public').filter(n=>n.endsWith('.html')||['customer.mjs','aw-five.mjs','aw-intro.mjs'].includes(n))){
+ const file='public/'+name
+ let src=fs.readFileSync(file,'utf8')
+ let out=src.replaceAll('profile7','profile8').replaceAll('customer.mjs?v=topic6','customer.mjs?v=de1')
+ if(name.endsWith('.mjs')){
+  for(const [nl,de] of Object.entries(german))out=out.replaceAll("'"+nl+"']","'"+nl+"',"+JSON.stringify(de)+"]")
+  out=out.replace('[0,1,2].includes(awLang)','[0,1,2,3].includes(awLang)').replace(/const awJobs=(\[\[.*?\]\]);/,(_,json)=>'const awJobs='+JSON.stringify(JSON.parse(json).map((j,i)=>[...j.slice(0,3),pairs[i][0],...j.slice(3),pairs[i][1]]))+';')
+  .replaceAll('[l+3]','[l+4]').replace('x.length!==3','x.length<3').replace('content?content[l]:','content?(content[l]??content[0]):')
+  .replace('panel.lang=',"select.setAttribute('aria-label',['İlan seçimi','Select a job','Opdracht kiezen','Auftrag auswählen'][l]);panel.lang=")
+  .replace("overeenkomsten.'\n ][l]","overeenkomsten.',\n 'Um Aufträge auszuschreiben oder Angebote abzugeben, benötigen Sie eine AvWork-Mitgliedschaft. Die Veröffentlichung von Aufträgen und die Annahme von Angeboten erfordern die Zustimmung des AvWork-Teams.'\n ][l]")
+ }
+ if(out!==src)fs.writeFileSync(file,out)
+}
