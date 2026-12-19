@@ -6,7 +6,7 @@ const changes=[
   ],
   [
     "<h1>Hukuk alanında profesyonel iş birliği</h1><p>AvWork, işverenler ile bağımsız hukuk profesyonelleri arasında hukuki araştırma, belge hazırlama ve uzmanlık odaklı iş birliği için tasarlanmıştır.</p><p>İş kapsamı, ücret, süre ve teslim koşulları sözleşmeyle belirlenir; kişisel iletişim bilgileri ilanlarda yayımlanmaz.</p>",
-    "<h1>Hukuki ve idari işlemlerde uzman desteği</h1><p>AvWork, bireyleri ve kuruluşları ihtiyaç duydukları alanda uzman hukukçularla buluşturur. Kamu kurumları ve özel kuruluşlar nezdinde resmî işlemlerin takibi, başvuru ve itirazların hazırlanması, sözleşmelerin düzenlenmesi ve incelenmesi başlıca hizmet alanları arasındadır.</p><p>Hizmet talebinizi ilan olarak yayımlayabilir, hukukçuların önerdiği çalışma yöntemlerini, ücretleri ve süreleri karşılaştırabilirsiniz. Seçtiğiniz hukukçuyla işin kapsamını ve çalışma koşullarını yazılı bir sözleşmeyle belirleyebilirsiniz.</p>"
+    "<h1>Hukuki ve idari işlemleriniz için teklif alın</h1><p>AvWork’te kamu kurumları ve özel kuruluşlar nezdindeki resmî işlemlerinizin takibi, başvuru ve itiraz dilekçelerinin hazırlanması, sözleşmelerin düzenlenmesi ve incelenmesi gibi hizmetler için ilan verebilirsiniz.</p><p>İlanınızda ihtiyaç duyduğunuz hizmeti, bütçenizi ve işin tamamlanmasını istediğiniz tarihi belirtin. Hukukçuların tekliflerini kapsam, ücret ve süre bakımından karşılaştırabilir, seçtiğiniz hukukçuyla çalışma koşullarını yazılı bir sözleşmeyle belirleyebilirsiniz.</p>"
   ],
   [
     "İlgili hukuk alanını açarak alt hizmetleri inceleyin.",
@@ -16,13 +16,13 @@ const changes=[
 for(const name of fs.readdirSync('public').filter(n=>/\.(html|mjs)$/.test(n))){
  const file='public/'+name
  const src=fs.readFileSync(file,'utf8')
- let out=src.replaceAll('aw-five.mjs?v=brief2','aw-five.mjs?v=profile6').replaceAll('aw-intro.mjs?v=brief2','aw-intro.mjs?v=profile6')
+ let out=src.replaceAll('aw-five.mjs?v=brief2','aw-five.mjs?v=profile7').replaceAll('aw-intro.mjs?v=brief2','aw-intro.mjs?v=profile7')
  if(name.endsWith('.html'))for(const [before,after] of changes){
   if(name==='index.html'&&!src.includes(before))throw Error('Missing introduction')
   out=out.replaceAll(before,after)
  }
  if(name==='aw-intro.mjs')out=out.replace(/p\.textContent=\[[\s\S]*?\]\[l\]/,`p.textContent=[
- 'AvWork üyeleri hizmet taleplerini ilan olarak sunabilir. Üye hukukçular uzmanlık alanlarına uygun ilanlara teklif verebilir. İlanların yayımlanması ve tekliflerin kabulü yönetim onayına tabidir.',
+ 'İlan vermek veya uzmanlık alanınızdaki ilanlara teklif sunmak için AvWork üyesi olmanız gerekir. İlanların yayımlanması ve tekliflerin kabulü yönetim onayına tabidir.',
  'AvWork membership is required to post a job or submit a proposal. Publication and acceptance of proposals are subject to approval by the AvWork team. AvWork rules apply to taking on assignments and entering into contracts.',
  'Om een opdracht te plaatsen of een voorstel in te dienen, is een AvWork-lidmaatschap vereist. Het publiceren van opdrachten en het accepteren van voorstellen vereisen goedkeuring van het AvWork-team. De regels van AvWork gelden voor het aannemen van opdrachten en het sluiten van overeenkomsten.'
  ][l]`)
