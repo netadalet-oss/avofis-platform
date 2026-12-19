@@ -6,7 +6,7 @@ const changes=[
   ],
   [
     "<h1>Hukuk alanında profesyonel iş birliği</h1><p>AvWork, işverenler ile bağımsız hukuk profesyonelleri arasında hukuki araştırma, belge hazırlama ve uzmanlık odaklı iş birliği için tasarlanmıştır.</p><p>İş kapsamı, ücret, süre ve teslim koşulları sözleşmeyle belirlenir; kişisel iletişim bilgileri ilanlarda yayımlanmaz.</p>",
-    "<h1>Hukuki ve idari işlemleriniz için teklif alın</h1><p>AvWork’te kamu kurumları ve özel kuruluşlar nezdindeki resmî işlemlerinizin takibi, başvuru ve itiraz dilekçelerinin hazırlanması, sözleşmelerin düzenlenmesi ve incelenmesi gibi hizmetler için ilan verebilirsiniz.</p><p>İlanınızda ihtiyaç duyduğunuz hizmeti, bütçenizi ve işin tamamlanmasını istediğiniz tarihi belirtin. Hukukçuların tekliflerini kapsam, ücret ve süre bakımından karşılaştırabilir, seçtiğiniz hukukçuyla çalışma koşullarını yazılı bir sözleşmeyle belirleyebilirsiniz.</p>"
+    "<h1>Hukuki ve idari işlemleriniz için teklif alın</h1><p>AvWork’te kamu kurumları ve özel kuruluşlar nezdindeki resmî işlemlerinizin takibi, başvuru ve itiraz dilekçelerinin hazırlanması, sözleşmelerin düzenlenmesi ve incelenmesi gibi hizmetler için ilan verebilirsiniz.</p><p>İlanınızda ihtiyaç duyduğunuz hizmeti, bütçenizi ve işin tamamlanmasını istediğiniz tarihi belirtin. Hukukçuların tekliflerini kapsam, ücret ve süre bakımından karşılaştırabilir, seçtiğiniz hukukçuyla çalışma koşullarını AvWork üzerinden düzenleyeceğiniz yazılı bir sözleşme ile belirleyebilirsiniz.</p>"
   ],
   [
     "İlgili hukuk alanını açarak alt hizmetleri inceleyin.",
