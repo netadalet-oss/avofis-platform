@@ -1,6 +1,6 @@
 {
   "production": "https://avofis.com",
-  "deployment": "dpl_61VHpWaWFgLHFviVTUnCbEArYQG4",
+  "deployment": "dpl_EJRS7q9roMi8KTzZf2Nt8DfGo7XM",
   "files": [
     {
       "file": "agency-build.mjs",
@@ -248,7 +248,7 @@
     },
     {
       "file": "visitors.mjs",
-      "sha": "7169b3a69c0615b4ea692cf071f054f8e9310ce9"
+      "sha": "5b501197790d86264b9606df4e1d84c093b98b41"
     },
     {
       "file": "workbench-config.mjs",

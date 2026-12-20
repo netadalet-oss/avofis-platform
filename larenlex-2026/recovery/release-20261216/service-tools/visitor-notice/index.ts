@@ -8,9 +8,30 @@ Deno.serve(async req=>{
    const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(gate))),b=>b.toString(16).padStart(2,'0')).join('');
    const verified=await fetch(url.origin+'/rest/v1/rpc/avofis_scheduler_gate',{method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({p_digest:digest}),redirect:'error',signal:AbortSignal.timeout(8000)});
    if(!verified.ok||await verified.json()!==true)return new Response('denied',{status:403})
+ const probe=(await req.json()).probe
+ let push=false
+ try{
+ const webpush=(await import('npm:web-push@3.6.7')).default
+ async function delivery(body:object){
+ const r=await fetch(url.origin+'/rest/v1/rpc/av_device_delivery',{method:'POST',headers:{apikey:key!,Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify(body)})
+ if(!r.ok)throw Error('delivery')
+ return r.json()
+ }
+ const {keys,batch}=await delivery(probe?{p_init:webpush.generateVAPIDKeys()}:{})
+ if(keys){
+ webpush.setVapidDetails('https://avofis.com/',keys.publicKey,keys.privateKey)
+ push=true
+ if(!probe)await Promise.all(batch.map(async(m:any)=>{
+ try{
+ await webpush.sendNotification(m.subscription,JSON.stringify({thread:m.thread}),{TTL:1800,urgency:'high',timeout:8000})
+ await delivery({p_id:m.id,p_ack:m.sent})
+ }catch(e){if([404,410].includes(e.statusCode))await delivery({p_id:m.id,p_drop:true})}
+ }))
+ }
+ }catch{push=false}
  const sender=env('AVOFIS_NOTICE_FROM'),api=env('AVOFIS_RESEND_API_KEY')
- if(!key||!sender||!api||env('AVOFIS_EMAIL_DELIVERY_ENABLED')!=='true')return new Response(JSON.stringify({sender:!!sender,provider:!!api,enabled:env('AVOFIS_EMAIL_DELIVERY_ENABLED')==='true'}),{status:503})
- if((await req.json()).probe)return new Response('ready')
+ if(!key||!sender||!api||env('AVOFIS_EMAIL_DELIVERY_ENABLED')!=='true')return new Response(JSON.stringify({push,sender:!!sender,provider:!!api,enabled:env('AVOFIS_EMAIL_DELIVERY_ENABLED')==='true'}),{status:push?200:503})
+ if(probe)return new Response('ready')
  async function call(p_done:string|null){
  const r=await fetch(env('SUPABASE_URL')+'/rest/v1/rpc/av_mail_visitor',{method:'POST',headers:{apikey:key!,Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({p_done})})
  if(!r.ok)throw Error('queue')
